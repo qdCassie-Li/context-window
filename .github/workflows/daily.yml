@@ -1,0 +1,65 @@
+name: daily
+
+on:
+  schedule:
+    # 北京时间每日 04:30（UTC 20:30 前一天）
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+    inputs:
+      no_llm:
+        description: "跳过 LLM 点睛（true/false）"
+        required: false
+        default: "false"
+      blog_days:
+        description: "博客回溯天数"
+        required: false
+        default: "14"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          ARGS="--blog-days ${{ github.event.inputs.blog_days || '14' }}"
+          if [ "${{ github.event.inputs.no_llm }}" = "true" ]; then
+            ARGS="$ARGS --no-llm"
+          fi
+          python src/main.py $ARGS
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "data: $(date -u +%Y-%m-%d) 自动更新"
+          git fetch origin main
+          git rebase -X ours origin/main || git rebase --abort
+          git push origin HEAD:main

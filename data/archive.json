@@ -1,0 +1,24 @@
+{
+ "days": [
+  {
+   "date": "2026-12-09",
+   "count": 69,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "NeuroLens: An Evidence-Grounded, Self-Updating Retrieval-Augmented Generation Workbench for Parkinson's Disease Literature",
+     "url": "https://arxiv.org/abs/2612.12791"
+    },
+    {
+     "title": "Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization",
+     "url": "https://arxiv.org/abs/2612.13150"
+    },
+    {
+     "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+     "url": "https://huggingface.co/papers/2612.10884"
+    }
+   ]
+  }
+ ],
+ "updated_at": "2026-12-09 18:11"
+}

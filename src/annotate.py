@@ -1,0 +1,158 @@
+"""LLM 内容层：点睛锐评 + 置信度 + 每日跨源札记。
+
+走 OpenAI 兼容接口，默认 DeepSeek。无 API Key 时整层降级跳过，
+流水线仍能产出论文列表与统计，只是没有解读。
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+
+DEFAULT_BASE = "https://api.deepseek.com"
+DEFAULT_MODEL = "deepseek-chat"
+
+ANNOTATE_SYSTEM = """你是一位挑剔的 AI 研究者，方向是 LLM 智能体记忆与检索。
+你在为自己的论文追踪站写"点睛"——每篇一段话，给未来的自己看。
+
+硬性要求：
+1. 不要复述摘要。读者已经看过标题和摘要了。
+2. 指出**非显然**的那一点：被作者轻描淡写的真实瓶颈、某个数字背后的含义、
+   方法与它声称解决的问题之间的落差、或者这篇为什么现在才出现。
+3. 如果论文平庸，直说平庸在哪，不要客套。
+4. 用中文，60-120 字，一段，不分点，不用"本文""该研究"开头。
+5. 允许带判断和语气，但判断必须落在具体证据上。
+
+同时给出置信度，依据是：方法是否可复现、实验是否充分、结论是否被证据支撑。
+  high   = 证据扎实，结论可信
+  medium = 有价值但实验或论证有缺口
+  low    = 想法有趣但验证薄弱，或明显过度声称
+
+只输出 JSON：{"insight": "...", "confidence": "high|medium|low", "why": "置信度理由，20字内"}"""
+
+DIGEST_SYSTEM = """你是一位 AI 研究者，为自己的论文追踪站写每日札记。
+
+给你今天命中的若干条目（论文/博客）。你要做的不是逐条总结，而是：
+找出其中**两到三条指向同一件事的不同侧面**，把它们串成一个观察。
+
+要求：
+- 中文，150-250 字，一到两段。
+- 开头直接进入观察，不要"今天"之类的铺垫词开场。
+- 必须点名具体条目（用标题里的关键词，不用写全名）。
+- 结尾落在一个判断或一个悬而未决的问题上。
+- 如果今天的条目确实没有共同主线，就诚实说"今天是散的"，然后挑最值得记的一条展开。
+
+只输出正文，不要标题，不要 JSON。"""
+
+
+def _client_cfg() -> dict | None:
+    key = (os.getenv("LLM_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or "").strip()
+    if not key:
+        return None
+    return {
+        "key": key,
+        "base": (os.getenv("LLM_BASE_URL") or DEFAULT_BASE).rstrip("/"),
+        "model": os.getenv("LLM_MODEL") or DEFAULT_MODEL,
+    }
+
+
+def _chat(cfg: dict, system: str, user: str, *, max_tokens: int = 700,
+          retry: int = 3) -> str | None:
+    payload = json.dumps({
+        "model": cfg["model"],
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": 0.7,
+        "max_tokens": max_tokens,
+    }).encode("utf-8")
+
+    for attempt in range(retry):
+        req = urllib.request.Request(
+            f"{cfg['base']}/chat/completions",
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {cfg['key']}",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = json.loads(resp.read())
+            return data["choices"][0]["message"]["content"]
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")[:200]
+            print(f"  [warn] LLM HTTP {e.code}: {body}")
+            if e.code in (429, 500, 502, 503, 529):
+                time.sleep(6 * (attempt + 1))
+                continue
+            return None
+        except Exception as e:  # noqa: BLE001
+            print(f"  [warn] LLM 调用异常: {e}")
+            time.sleep(4 * (attempt + 1))
+    return None
+
+
+def _parse_json(text: str) -> dict | None:
+    if not text:
+        return None
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def annotate_items(items: list[dict], top_n: int) -> int:
+    """对 top_n 篇做点睛。就地修改 items，返回成功条数。"""
+    cfg = _client_cfg()
+    if not cfg:
+        print("  [skip] 未配置 LLM_API_KEY / DEEPSEEK_API_KEY，跳过点睛")
+        return 0
+
+    targets = items[:top_n]
+    ok = 0
+    for i, it in enumerate(targets, 1):
+        dims = "、".join(it.get("dims", []))
+        user = (f"标题：{it['title']}\n"
+                f"来源：{it['source_name']}\n"
+                f"命中维度：{dims}\n"
+                f"摘要：{it['abstract'][:1600]}")
+        raw = _chat(cfg, ANNOTATE_SYSTEM, user, max_tokens=500)
+        parsed = _parse_json(raw or "")
+        if parsed and parsed.get("insight"):
+            it["insight"] = parsed["insight"].strip()
+            it["confidence"] = parsed.get("confidence", "medium")
+            it["confidence_why"] = (parsed.get("why") or "").strip()
+            ok += 1
+        print(f"  点睛 {i}/{len(targets)}: {'ok' if parsed else 'fail'} - {it['title'][:48]}")
+        time.sleep(0.8)
+    return ok
+
+
+def make_digest(items: list[dict], date: str) -> str | None:
+    """生成每日跨源札记。"""
+    cfg = _client_cfg()
+    if not cfg:
+        print("  [skip] 未配置 API Key，跳过札记")
+        return None
+    if len(items) < 2:
+        return None
+
+    lines = []
+    for it in items[:14]:
+        lines.append(f"- [{it['source_name']}] {it['title']}\n  {it['abstract'][:300]}")
+    user = f"日期：{date}\n\n今日条目：\n" + "\n".join(lines)
+
+    text = _chat(cfg, DIGEST_SYSTEM, user, max_tokens=900)
+    if text:
+        print("  札记：生成成功")
+        return text.strip()
+    print("  札记：生成失败")
+    return None

@@ -1,0 +1,84 @@
+{
+ "title": "Context Window",
+ "subtitle": "LLM · Agent Memory · Agentic Search",
+ "tagline": "每日汇总 arXiv / HuggingFace Daily / 官方博客，聚焦智能体记忆与检索。",
+ "owner": "Cassie",
+ "repo_url": "https://github.com/qdCassie-Li/context-window",
+ "dimensions": [
+  {
+   "id": "memory",
+   "name": "Agent Memory",
+   "name_cn": "智能体记忆",
+   "icon": "MEM",
+   "desc": "记忆架构 / 写入遗忘更新 / 情景记忆 / 个性化"
+  },
+  {
+   "id": "search",
+   "name": "Agentic Search",
+   "name_cn": "智能体检索",
+   "icon": "SRCH",
+   "desc": "搜索智能体 / 深度研究 / 多跳 / Web Agent"
+  },
+  {
+   "id": "rag",
+   "name": "RAG",
+   "name_cn": "检索增强生成",
+   "icon": "RAG",
+   "desc": "检索增强 / 知识注入 / 幻觉抑制 / 引用溯源"
+  },
+  {
+   "id": "embedding",
+   "name": "Embedding & Rerank",
+   "name_cn": "嵌入与重排",
+   "icon": "EMB",
+   "desc": "表示学习 / 稠密检索 / 重排序 / 向量索引"
+  },
+  {
+   "id": "agent_rl",
+   "name": "Agent RL",
+   "name_cn": "智能体强化学习",
+   "icon": "RL",
+   "desc": "多轮 RL / 信用分配 / 可验证奖励 / 自我进化"
+  },
+  {
+   "id": "long_context",
+   "name": "Long Context",
+   "name_cn": "长上下文",
+   "icon": "CTX",
+   "desc": "上下文扩展 / KV Cache / 压缩 / 上下文工程"
+  },
+  {
+   "id": "multi_agent",
+   "name": "Multi-Agent",
+   "name_cn": "多智能体",
+   "icon": "MAS",
+   "desc": "协作 / 角色分工 / 通信 / 智能体框架"
+  },
+  {
+   "id": "eval",
+   "name": "Benchmark & Eval",
+   "name_cn": "基准与评测",
+   "icon": "EVAL",
+   "desc": "评测基准 / 诊断分析 / 失败归因"
+  }
+ ],
+ "stats": {
+  "total": 69,
+  "by_dim": {
+   "memory": 15,
+   "search": 7,
+   "rag": 14,
+   "embedding": 9,
+   "agent_rl": 14,
+   "long_context": 15,
+   "multi_agent": 3,
+   "eval": 4
+  },
+  "updated_at": "2026-12-09 18:11"
+ },
+ "today": {
+  "date": "2026-12-09",
+  "count": 69
+ },
+ "archive_days": 1
+}

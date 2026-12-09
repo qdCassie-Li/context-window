@@ -1,0 +1,77 @@
+# 数据源配置
+
+arxiv:
+  # 主通道：rss.arxiv.org 当日新提交（含摘要、作者、分类）
+  rss_base: https://rss.arxiv.org/rss
+  categories:
+    - cs.CL
+    - cs.AI
+    - cs.IR
+    - cs.LG
+  # 备用通道：export API，用于回溯补抓
+  api_base: https://export.arxiv.org/api/query
+  api_max_results: 200
+  # 只保留 new 和 cross，丢弃 replace（改版重复推送）
+  keep_announce_types:
+    - new
+    - cross
+
+hf_daily:
+  api: https://huggingface.co/api/daily_papers
+  limit: 100
+
+blogs:
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+    tag: frontier
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    tag: frontier
+  - name: Google Research
+    url: https://research.google/blog/rss/
+    tag: frontier
+  - name: Meta Engineering
+    url: https://engineering.fb.com/feed/
+    tag: frontier
+  - name: Microsoft Research
+    url: https://www.microsoft.com/en-us/research/feed/
+    tag: frontier
+  - name: Qwen
+    url: https://qwenlm.github.io/blog/index.xml
+    tag: open-model
+  - name: Together AI
+    url: https://www.together.ai/blog/rss.xml
+    tag: open-model
+  - name: Eugene Yan
+    url: https://eugeneyan.com/rss/
+    tag: deep-dive
+  - name: Hugging Face
+    url: https://huggingface.co/blog/feed.xml
+    tag: community
+  - name: Lil'Log
+    url: https://lilianweng.github.io/index.xml
+    tag: deep-dive
+  - name: BAIR
+    url: https://bair.berkeley.edu/blog/feed.xml
+    tag: academic
+  - name: Machine Learning @ CMU
+    url: https://blog.ml.cmu.edu/feed/
+    tag: academic
+  - name: Sebastian Raschka
+    url: https://magazine.sebastianraschka.com/feed
+    tag: deep-dive
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+    tag: deep-dive
+
+runtime:
+  user_agent: "context-window/1.0 (personal research digest; +https://github.com/qdCassie-Li/context-window)"
+  request_timeout: 40
+  retry: 3
+  retry_backoff_seconds: 5
+  # 每日入库上限，防止异常天数据爆炸
+  max_papers_per_day: 400
+  # 送去 LLM 点睛的篇数
+  annotate_top_n: 12
+  # 归档保留天数（0 = 永久）
+  archive_retention_days: 0

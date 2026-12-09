@@ -1,0 +1,266 @@
+# 维度体系：站点骨架。每篇论文按 strong/weak 关键词命中打标签。
+# strong 命中 1 次即入选；weak 需命中 >=2 个不同词才入选。
+# 命中分 = 3*strong_hits + 1*weak_hits，用于排序。
+#
+# role:
+#   primary  —— 准入维度。一篇必须至少命中一个 primary 才会被收录。
+#   modifier —— 附加标签。只能给已被 primary 收录的条目补充标注，
+#               不能单独让一篇入选（否则 "benchmark" 这类裸词会淹没全站）。
+
+site:
+  title: Context Window
+  subtitle: LLM · Agent Memory · Agentic Search
+  tagline: 每日汇总 arXiv / HuggingFace Daily / 官方博客，聚焦智能体记忆与检索。
+  owner: Cassie
+  repo_url: https://github.com/qdCassie-Li/context-window
+
+dimensions:
+  - id: memory
+    role: primary
+    name: Agent Memory
+    name_cn: 智能体记忆
+    icon: MEM
+    desc: 记忆架构 / 写入遗忘更新 / 情景记忆 / 个性化
+    strong:
+      - agent memory
+      - agentic memory
+      - memory-augmented
+      - memory augmented
+      - long-term memory
+      - long term memory
+      - episodic memory
+      - memory bank
+      - memory module
+      - memory retrieval
+      - conversational memory
+      - lifelong memory
+      - memory consolidation
+      - external memory
+    weak:
+      - memory
+      - forgetting
+      - persona
+      - personalization
+      - user profile
+      - continual learning
+      - lifelong learning
+      - knowledge editing
+      - state tracking
+
+  - id: search
+    role: primary
+    name: Agentic Search
+    name_cn: 智能体检索
+    icon: SRCH
+    desc: 搜索智能体 / 深度研究 / 多跳 / Web Agent
+    strong:
+      - agentic search
+      - search agent
+      - deep research
+      - research agent
+      - web agent
+      - browsing agent
+      - agentic retrieval
+      - iterative retrieval
+      - search-r1
+      - deepsearch
+      - tool-augmented retrieval
+    weak:
+      - multi-hop
+      - multi hop
+      - query rewriting
+      - query decomposition
+      - query expansion
+      - web browsing
+      - information seeking
+      - open-domain question answering
+      - evidence gathering
+
+  - id: rag
+    role: primary
+    name: RAG
+    name_cn: 检索增强生成
+    icon: RAG
+    desc: 检索增强 / 知识注入 / 幻觉抑制 / 引用溯源
+    strong:
+      - retrieval-augmented generation
+      - retrieval augmented generation
+      - retrieval-augmented
+      - graphrag
+      - knowledge-augmented generation
+      - rag system
+      - rag pipeline
+    weak:
+      - grounding
+      - attribution
+      - citation
+      - hallucination
+      - knowledge graph
+      - external knowledge
+      - context injection
+      - faithfulness
+
+  - id: embedding
+    role: primary
+    name: Embedding & Rerank
+    name_cn: 嵌入与重排
+    icon: EMB
+    desc: 表示学习 / 稠密检索 / 重排序 / 向量索引
+    strong:
+      - text embedding
+      - sentence embedding
+      - dense retrieval
+      - dense retriever
+      - bi-encoder
+      - dual encoder
+      - cross-encoder
+      - reranker
+      - reranking
+      - embedding model
+      - representation learning for retrieval
+      - contrastive retrieval
+    weak:
+      - contrastive learning
+      - hard negative
+      - nearest neighbor
+      - vector index
+      - vector database
+      - similarity search
+      - mteb
+      - bm25
+      - late interaction
+      - matryoshka
+
+  - id: agent_rl
+    role: primary
+    name: Agent RL
+    name_cn: 智能体强化学习
+    icon: RL
+    desc: 多轮 RL / 信用分配 / 可验证奖励 / 自我进化
+    strong:
+      - agent reinforcement learning
+      - agentic reinforcement learning
+      - multi-turn reinforcement learning
+      - rlvr
+      - verifiable reward
+      - verifiable rewards
+      - trajectory-level reward
+      - self-evolving agent
+      - self-improving agent
+    weak:
+      - credit assignment
+      - reward model
+      - policy optimization
+      - grpo
+      - ppo
+      - preference optimization
+      - rollout
+      - self-play
+      - process reward
+
+  - id: long_context
+    role: primary
+    name: Long Context
+    name_cn: 长上下文
+    icon: CTX
+    desc: 上下文扩展 / KV Cache / 压缩 / 上下文工程
+    strong:
+      - long context
+      - long-context
+      - context length extension
+      - context window
+      - kv cache
+      - context compression
+      - prompt compression
+      - context engineering
+      - infinite context
+    weak:
+      - attention sink
+      - position interpolation
+      - rope
+      - sparse attention
+      - linear attention
+      - needle in a haystack
+      - token budget
+      - sliding window
+
+  - id: multi_agent
+    role: primary
+    name: Multi-Agent
+    name_cn: 多智能体
+    icon: MAS
+    desc: 协作 / 角色分工 / 通信 / 智能体框架
+    strong:
+      - multi-agent system
+      - multi agent system
+      - multi-agent collaboration
+      - agent collaboration
+      - agent communication
+      - agent orchestration
+      - agent framework
+      - role-playing agent
+    weak:
+      - multi-agent
+      - coordination
+      - delegation
+      - debate
+      - workflow automation
+      - planner executor
+      - society of agents
+
+  - id: eval
+    role: modifier
+    name: Benchmark & Eval
+    name_cn: 基准与评测
+    icon: EVAL
+    desc: 评测基准 / 诊断分析 / 失败归因
+    strong:
+      - benchmark for agents
+      - agent benchmark
+      - evaluation benchmark
+      - we introduce a benchmark
+      - new benchmark
+      - leaderboard
+      - evaluation framework
+      - diagnostic benchmark
+    weak:
+      # 注意：不要放 benchmark / evaluation 这类裸词，
+      # 几乎每篇论文摘要都会出现，会让本维度吞掉全站。
+      - failure analysis
+      - error analysis
+      - llm-as-a-judge
+      - llm as a judge
+      - test set contamination
+      - data contamination
+      - evaluation protocol
+      - held-out evaluation
+
+# 全局排除：命中即丢弃，避免被不相关领域淹没
+exclude:
+  - medical image
+  - remote sensing
+  - autonomous driving
+  - point cloud
+  - speech enhancement
+  - protein folding
+  - molecular dynamics
+  - federated learning privacy
+  - 3d generation
+  - 3d reconstruction
+  - mesh generation
+  - novel view synthesis
+  - gaussian splatting
+  - text-to-video generation
+  - image super-resolution
+  - semantic segmentation
+  - object detection
+
+# 加权来源：出现在这些来源的论文额外加分。
+# 不宜过高——社区热度不等于与本站维度相关。
+source_boost:
+  hf_daily: 3
+  blog: 3
+  arxiv: 0
+
+# upvotes 加权上限（开方后截断），防止头部论文碾压维度相关性
+upvote_cap: 5

@@ -48,14 +48,30 @@ DIGEST_SYSTEM = """你是一位 AI 研究者，为自己的论文追踪站写每
 只输出正文，不要标题，不要 JSON。"""
 
 
+def _norm_base(base: str) -> str:
+    """规范化 base_url。
+
+    OpenAI 兼容服务的 chat 端点一律是 <base>/chat/completions，其中 base 通常
+    以 /v1 结尾。但中转站的主域名往往是前端页面（例如 https://api.gpt.ge/
+    返回 HTML），漏掉 /v1 会把请求打到网页上、拿到一堆 HTML 而非 JSON。
+    这里统一补齐，避免配置时踩坑。
+    """
+    base = (base or "").strip().rstrip("/") or DEFAULT_BASE
+    # 已显式带版本段（/v1、/v1beta、/api/v3 等）则原样保留
+    if re.search(r"/v\d+[a-z]*$", base):
+        return base
+    # DeepSeek 官方域名裸用也可以，但补 /v1 同样有效，统一处理
+    return base + "/v1"
+
+
 def _client_cfg() -> dict | None:
     key = (os.getenv("LLM_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or "").strip()
     if not key:
         return None
     return {
         "key": key,
-        "base": (os.getenv("LLM_BASE_URL") or DEFAULT_BASE).rstrip("/"),
-        "model": os.getenv("LLM_MODEL") or DEFAULT_MODEL,
+        "base": _norm_base(os.getenv("LLM_BASE_URL") or DEFAULT_BASE),
+        "model": (os.getenv("LLM_MODEL") or DEFAULT_MODEL).strip(),
     }
 
 

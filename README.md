@@ -57,11 +57,39 @@ python -m http.server 8000         # 浏览 http://localhost:8000
 
 ## Secrets
 
+点睛与札记走 OpenAI 兼容接口，官方 API 和中转站都支持。
+不配 key 则整层降级跳过，仍能正常产出论文列表与统计。
+
 | 名称 | 必需 | 说明 |
 |---|---|---|
-| `DEEPSEEK_API_KEY` | 是 | 点睛与札记。不配则降级跳过，仍能出论文列表 |
-| `LLM_BASE_URL` | 否 | 换其他 OpenAI 兼容服务时设置 |
-| `LLM_MODEL` | 否 | 默认 `deepseek-chat` |
+| `LLM_API_KEY` | 是 | API Key。兼容旧名 `DEEPSEEK_API_KEY` |
+| `LLM_BASE_URL` | 否 | 默认 `https://api.deepseek.com`。中转站填其 API 域名 |
+| `LLM_MODEL` | 否 | 默认 `deepseek-chat`。中转站需填其实际支持的模型名 |
+
+### base_url 的 `/v1`
+
+代码会自动补齐 `/v1`，所以 `https://api.gpt.ge` 和 `https://api.gpt.ge/v1`
+等价。已带版本段的（`/v1`、`/v1beta`、`/api/v3`）原样保留。
+
+这个坑值得记一笔：中转站的主域名通常是**前端页面**而非 API 入口——
+`https://api.gpt.ge/chat/completions` 返回的是 HTML，只有
+`https://api.gpt.ge/v1/chat/completions` 才是真接口。漏掉 `/v1` 会拿到一堆
+HTML 然后 JSON 解析失败，报错信息还很难指向真正的原因。
+
+### 配置前自检
+
+别盲配 Secret——workflow 跑一轮要几分钟，模型名错了还得翻日志。
+先在本地验明三者可用：
+
+```bash
+export LLM_API_KEY=sk-xxx
+export LLM_BASE_URL=https://api.gpt.ge
+python src/check_llm.py                 # 列可用模型 + 试跑一次点睛
+python src/check_llm.py -m gpt-4o-mini  # 指定模型名
+```
+
+脚本会拉 `/models` 列表、比对当前模型名是否在其中，再用一篇真实论文摘要
+试跑点睛，最后打印可直接粘贴的 `gh secret set` 命令。
 
 ## 调优记录
 

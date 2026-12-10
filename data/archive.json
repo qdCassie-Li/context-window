@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-10",
+   "count": 77,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.15364"
+    },
+    {
+     "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+     "url": "https://huggingface.co/papers/2612.10052"
+    },
+    {
+     "title": "GMM-RAG:A Cross-Modal Retrieval-Augmented Generation Framework via Graph Enhancement and Unified Multimodal Embedding",
+     "url": "https://arxiv.org/abs/2612.14382"
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "count": 69,
    "has_digest": false,
@@ -20,5 +39,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-09 18:11"
+ "updated_at": "2026-12-10 16:58"
 }

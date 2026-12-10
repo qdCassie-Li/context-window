@@ -114,15 +114,39 @@ def _chat(cfg: dict, system: str, user: str, *, max_tokens: int = 700,
 
 
 def _parse_json(text: str) -> dict | None:
+    """从模型输出中抠出 JSON。
+
+    兼容三种常见情况：
+      1. 裸 JSON 或 ```json 代码块包裹
+      2. 推理模型（R1 / *-thinking）前置的 <think>…</think> 段
+      3. 思考过程未闭合就被 max_tokens 截断
+    """
     if not text:
         return None
+
+    # 去掉推理模型的思考段（含未闭合的情况）
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    if "<think>" in text:
+        text = text.split("<think>")[0]
+    text = re.sub(r"```(?:json)?|```", "", text)
+
+    # 取最后一个完整的 JSON 对象（思考段里可能有示例 JSON 干扰）
+    candidates = re.findall(r"\{[^{}]*\}", text, re.S)
+    for raw in reversed(candidates):
+        try:
+            obj = json.loads(raw)
+            if isinstance(obj, dict) and obj.get("insight"):
+                return obj
+        except Exception:  # noqa: BLE001
+            continue
+
     m = re.search(r"\{.*\}", text, re.S)
-    if not m:
-        return None
-    try:
-        return json.loads(m.group(0))
-    except Exception:  # noqa: BLE001
-        return None
+    if m:
+        try:
+            return json.loads(m.group(0))
+        except Exception:  # noqa: BLE001
+            pass
+    return None
 
 
 def annotate_items(items: list[dict], top_n: int) -> int:

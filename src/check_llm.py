@@ -55,6 +55,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-m", "--model", help="指定模型名覆盖 LLM_MODEL")
     ap.add_argument("--no-list", action="store_true", help="跳过模型列表")
+    ap.add_argument("-g", "--grep", help="按关键词过滤模型名，逗号分隔")
+    ap.add_argument("--all", action="store_true", help="打印全部模型，不截断")
+    ap.add_argument("--list-only", action="store_true", help="只列模型，不试跑")
     args = ap.parse_args()
 
     cfg = _client_cfg()
@@ -72,23 +75,43 @@ def main() -> int:
     print(f"  api_key  : {masked}")
     print()
 
+    models: list[str] = []
     if not args.no_list:
         print("[1/2] 拉取可用模型")
         models = list_models(cfg)
         if models:
-            print(f"  共 {len(models)} 个。筛选常用的：")
-            pref = [m for m in models if any(
-                k in m.lower() for k in
-                ("deepseek", "gpt-4o", "gpt-5", "gpt-4.1", "claude", "qwen", "gemini"))]
-            for m in (pref or models)[:28]:
+            print(f"  共 {len(models)} 个")
+            if args.grep:
+                keys = [k.strip().lower() for k in args.grep.split(",") if k.strip()]
+                sel = [m for m in models if any(k in m.lower() for k in keys)]
+                print(f"  匹配「{args.grep}」的 {len(sel)} 个：")
+            elif args.all:
+                sel = models
+                print("  全部：")
+            else:
+                sel = [m for m in models if any(
+                    k in m.lower() for k in
+                    ("deepseek", "gpt-4o", "gpt-5", "gpt-4.1",
+                     "haiku", "qwen", "gemini", "glm", "kimi"))]
+                print(f"  适合本任务的候选 {len(sel)} 个"
+                      f"（看全部加 --all，按词过滤加 -g 关键词）：")
+            limit = len(sel) if (args.all or args.grep) else 40
+            for m in sel[:limit]:
                 flag = "  ← 当前配置" if m == cfg["model"] else ""
                 print(f"    {m}{flag}")
+            if len(sel) > limit:
+                print(f"    …还有 {len(sel) - limit} 个，加 --all 看全部")
             if cfg["model"] not in models:
-                print(f"\n  [!] 当前 model「{cfg['model']}」不在列表中，"
-                      f"大概率会报 400。请用 -m 换一个。")
+                print(f"\n  [!] 当前 model「{cfg['model']}」不在列表中，会报 403/400。"
+                      f"\n      用 -m 指定一个上面列出的名字再跑。")
+                if args.list_only:
+                    return 1
         else:
             print("  未能列出模型（部分中转站不开放 /models，可直接试跑）")
         print()
+
+    if args.list_only:
+        return 0
 
     print("[2/2] 试跑一次点睛")
     dims = "、".join(SAMPLE["dims"])

@@ -146,6 +146,21 @@ def _parse_json(text: str) -> dict | None:
             return json.loads(m.group(0))
         except Exception:  # noqa: BLE001
             pass
+
+    # 兜底：JSON 结构坏了（最常见是 insight 内含未转义的英文引号），
+    # 直接按字段名正则抽取，总比整条丢弃强。
+    ins = re.search(
+        r'"insight"\s*:\s*"(.+?)"\s*,\s*"(?:confidence|why)"', text, re.S)
+    if not ins:
+        ins = re.search(r'"insight"\s*:\s*"(.+?)"\s*[,}]', text, re.S)
+    if ins:
+        conf = re.search(r'"confidence"\s*:\s*"(high|medium|low)"', text)
+        why = re.search(r'"why"\s*:\s*"(.+?)"\s*[,}]', text, re.S)
+        return {
+            "insight": ins.group(1).replace('\\"', '"').strip(),
+            "confidence": conf.group(1) if conf else "medium",
+            "why": why.group(1).strip() if why else "",
+        }
     return None
 
 
@@ -164,14 +179,21 @@ def annotate_items(items: list[dict], top_n: int) -> int:
                 f"来源：{it['source_name']}\n"
                 f"命中维度：{dims}\n"
                 f"摘要：{it['abstract'][:1600]}")
-        raw = _chat(cfg, ANNOTATE_SYSTEM, user, max_tokens=500)
+        raw = _chat(cfg, ANNOTATE_SYSTEM, user, max_tokens=800)
         parsed = _parse_json(raw or "")
         if parsed and parsed.get("insight"):
             it["insight"] = parsed["insight"].strip()
             it["confidence"] = parsed.get("confidence", "medium")
             it["confidence_why"] = (parsed.get("why") or "").strip()
             ok += 1
-        print(f"  点睛 {i}/{len(targets)}: {'ok' if parsed else 'fail'} - {it['title'][:48]}")
+            print(f"  点睛 {i}/{len(targets)}: ok - {it['title'][:48]}")
+        else:
+            # 失败时打印原始返回，否则线上只能看到一个 fail，无从排查
+            why = "无响应（HTTP 失败）" if not raw else "JSON 解析失败"
+            print(f"  点睛 {i}/{len(targets)}: fail({why}) - {it['title'][:48]}")
+            if raw:
+                snippet = raw.replace("\n", " ⏎ ")[:260]
+                print(f"      原始返回: {snippet}")
         time.sleep(0.8)
     return ok
 

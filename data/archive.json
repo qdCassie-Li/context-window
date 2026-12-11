@@ -2,7 +2,7 @@
  "days": [
   {
    "date": "2026-12-11",
-   "count": 77,
+   "count": 66,
    "has_digest": true,
    "top": [
     {
@@ -10,12 +10,12 @@
      "url": "https://huggingface.co/papers/2612.10052"
     },
     {
-     "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
-     "url": "https://arxiv.org/abs/2612.15364"
+     "title": "A Four-Layer Neurosymbolic Hyperontology Architecture for Local Retrieval-Augmented Generation: Integrating Syntactic n-Grams, Soft Cosine Similarity, Meaning-Text Lexical Functions, and Arithmetic Congruence Indexing",
+     "url": "https://arxiv.org/abs/2612.16054"
     },
     {
-     "title": "GMM-RAG:A Cross-Modal Retrieval-Augmented Generation Framework via Graph Enhancement and Unified Multimodal Embedding",
-     "url": "https://arxiv.org/abs/2612.14382"
+     "title": "Adaptive Memory-Augmented Large Multimodal Model for Unified Video Segmentation and Understanding",
+     "url": "https://arxiv.org/abs/2612.16148"
     }
    ]
   },
@@ -58,5 +58,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-11 12:27"
+ "updated_at": "2026-12-11 13:20"
 }

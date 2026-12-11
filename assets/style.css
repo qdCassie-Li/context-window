@@ -166,3 +166,48 @@ main{max-width:var(--maxw);margin:0 auto;padding:30px 24px 60px}
   main{padding:22px 16px 50px}
   .nav{padding:0 16px;gap:16px}
 }
+
+/* ---------- Data / Benchmarks ---------- */
+.lede{font-size:13.5px;color:var(--ink-2);line-height:1.75;margin:0 0 18px;max-width:74ch}
+.lede b{color:var(--accent);font-weight:600}
+.dlrow{display:flex;gap:7px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--line-2)}
+.dl{font-size:11.5px;padding:2px 9px;border-radius:5px;border:1px solid var(--line);
+  color:var(--ink-2);font-family:var(--mono)}
+.dl:hover{border-color:var(--accent);color:var(--accent)}
+
+.bklist{display:flex;flex-direction:column;gap:11px}
+.bk{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 17px;transition:.12s}
+.bk:hover{border-color:var(--accent)}
+.bk-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.bk-h h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.bk-meta{font-size:11.5px;color:var(--ink-3);margin-left:auto}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-bottom:9px}
+.bk-grid div{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.bk-k{display:inline-block;font-size:10.5px;color:var(--ink-3);background:var(--line-2);
+  padding:1px 7px;border-radius:4px;margin-right:8px;vertical-align:1px}
+.bk-d{margin:0 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+@media(max-width:700px){.bk-grid{grid-template-columns:1fr}}
+
+/* ---------- 学习路径正文 ---------- */
+.prose{max-width:78ch;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.prose h1{font-size:22px;color:var(--ink);margin:0 0 14px;letter-spacing:-.02em}
+.prose h2{font-size:16.5px;color:var(--ink);margin:34px 0 12px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);font-weight:600}
+.prose h3{font-size:14.5px;color:var(--ink);margin:22px 0 8px;font-weight:600}
+.prose h4{font-size:13.5px;color:var(--ink);margin:18px 0 6px}
+.prose p{margin:0 0 12px}
+.prose ul{margin:0 0 14px;padding-left:20px}
+.prose li{margin-bottom:6px}
+.prose code{font-family:var(--mono);font-size:12.5px;background:var(--line-2);
+  padding:1px 5px;border-radius:4px;color:var(--ink)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose a{color:var(--accent);border-bottom:1px solid transparent}
+.prose a:hover{border-bottom-color:var(--accent)}
+.prose hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+.prose blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 7px 7px 0}
+.tblwrap{overflow-x:auto;margin:0 0 18px}
+.prose table{border-collapse:collapse;font-size:12.5px;min-width:100%}
+.prose th,.prose td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+.prose th{background:var(--line-2);font-weight:600;color:var(--ink);white-space:nowrap}

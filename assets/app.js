@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app');
-  const S = { meta: null, today: null, archive: null, papers: null };
+  const S = { meta: null, today: null, archive: null, papers: null, catalog: null };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -184,10 +184,157 @@
       <div class="arch">${cards}</div>`;
   }
 
+  /* ---------- Data（人工 curated 数据集） ---------- */
+  const trackLabel = { rlvr: '可直训', both: '两者皆可', sft: '仅 SFT', profile: '画像' };
+  const trackCls = { rlvr: 'conf-high', both: 'conf-medium', sft: '', profile: '' };
+  const kindLabel = { memory: '记忆', search: '检索', tool: '工具', env: '环境', code: '代码' };
+
+  let dflt = { track: '' };
+  function viewData() {
+    const c = S.catalog;
+    if (!c) return `<div class="empty">目录数据尚未生成。</div>`;
+    const all = c.datasets || [];
+    const counts = {};
+    all.forEach(d => { const t = d.track || 'sft'; counts[t] = (counts[t] || 0) + 1; });
+    const chips = ['rlvr', 'both', 'sft'].map(t =>
+      `<span class="fchip${dflt.track === t ? ' on' : ''}" data-track="${t}">${trackLabel[t]}<b>${counts[t] || 0}</b></span>`
+    ).join('');
+
+    let list = all;
+    if (dflt.track) list = all.filter(d => (d.track || 'sft') === dflt.track);
+
+    const cards = list.map(d => {
+      const tagss = (d.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
+      const links = Object.entries(d.links || {}).map(([k, v]) =>
+        `<a class="dl" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
+      return `<article class="card">
+        <div class="card-top">
+          <span class="chip ${trackCls[d.track] || ''}">${trackLabel[d.track] || d.track || '—'}</span>
+          <span class="chip src">${esc(d.license || '')}</span>
+          <span class="chip up">${esc(d.org || '')}${d.year ? ' · ' + d.year : ''}</span>
+        </div>
+        <h3>${esc(d.name)}</h3>
+        <p class="card-abs" style="-webkit-line-clamp:6">${esc(d.desc)}</p>
+        <div class="card-foot">${tagss}
+          <span style="margin-left:auto">${esc(d.scale || '')}</span></div>
+        ${links ? `<div class="dlrow">${links}</div>` : ''}
+      </article>`;
+    }).join('');
+
+    return `
+    <div class="sec-head"><h2>Data · 训练数据集</h2><a href="#/">← 首页</a></div>
+    <p class="lede">人工 curated，只收文本 / 智能体任务，不含多模态。
+      优先「可验证奖励」——<b>${c.stats.rlvr}</b> 个可以直接上 RL，
+      <b>${c.stats.commercial_ok}</b> 个 license 允许商用。
+      更新于 ${esc(c.updated_at)}。</p>
+    <div class="filters">
+      <span class="fchip${dflt.track ? '' : ' on'}" data-track="">全部<b>${all.length}</b></span>
+      ${chips}
+    </div>
+    <div class="cards">${cards || '<div class="empty">无匹配</div>'}</div>`;
+  }
+
+  /* ---------- Benchmarks ---------- */
+  let bflt = { kind: '' };
+  function viewBench() {
+    const c = S.catalog;
+    if (!c) return `<div class="empty">目录数据尚未生成。</div>`;
+    const all = c.benchmarks || [];
+    const counts = {};
+    all.forEach(b => counts[b.kind] = (counts[b.kind] || 0) + 1);
+    const chips = ['memory', 'search', 'tool', 'env', 'code'].map(k =>
+      `<span class="fchip${bflt.kind === k ? ' on' : ''}" data-kind="${k}">${kindLabel[k]}<b>${counts[k] || 0}</b></span>`
+    ).join('');
+
+    let list = all;
+    if (bflt.kind) list = all.filter(b => b.kind === bflt.kind);
+
+    const rows = list.map(b => {
+      const tagss = (b.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
+      const links = Object.entries(b.links || {}).map(([k, v]) =>
+        `<a class="dl" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
+      return `<div class="bk">
+        <div class="bk-h">
+          <span class="chip dim-memory">${kindLabel[b.kind] || b.kind}</span>
+          <h3>${esc(b.name)}</h3>
+          <span class="bk-meta">${esc(b.org || '')}${b.year ? ' · ' + b.year : ''}</span>
+        </div>
+        <div class="bk-grid">
+          <div><span class="bk-k">规模</span>${esc(b.scale || '—')}</div>
+          <div><span class="bk-k">验收</span>${esc(b.metric || '—')}</div>
+        </div>
+        <p class="bk-d">${esc(b.desc)}</p>
+        <div class="card-foot">${tagss}${links ? `<span style="margin-left:auto">${links}</span>` : ''}</div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="sec-head"><h2>Benchmarks · 评测基准</h2><a href="#/">← 首页</a></div>
+    <p class="lede">选基准看三条：验收是否可复现、有没有确定性 verifier、有没有成熟 harness。
+      跨家横评时缺一条数字就没意义。已收 <b>${all.length}</b> 个。</p>
+    <div class="filters">
+      <span class="fchip${bflt.kind ? '' : ' on'}" data-kind="">全部<b>${all.length}</b></span>
+      ${chips}
+    </div>
+    <div class="bklist">${rows || '<div class="empty">无匹配</div>'}</div>`;
+  }
+
+
+  /* ---------- 学习路径（轻量 Markdown 渲染） ---------- */
+  function md2html(md) {
+    const lines = md.split('\n');
+    let out = [], inList = false, inTable = false, tblRows = [];
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    const flush = () => {
+      if (inList) { out.push('</ul>'); inList = false; }
+      if (inTable) {
+        const head = tblRows[0] || [];
+        const body = tblRows.slice(2);
+        out.push('<div class="tblwrap"><table><thead><tr>' +
+          head.map(c => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
+          body.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') +
+          '</tbody></table></div>');
+        inTable = false; tblRows = [];
+      }
+    };
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      if (/^\|/.test(line)) {
+        if (inList) { flush(); }
+        inTable = true; tblRows.push(line.replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+        continue;
+      }
+      if (inTable && !/^\|/.test(line)) flush();
+      if (!line.trim()) { flush(); continue; }
+      if (/^---+\s*$/.test(line)) { flush(); out.push('<hr>'); continue; }
+      const h = line.match(/^(#{1,4})\s+(.*)$/);
+      if (h) { flush(); const n = h[1].length; out.push(`<h${n}>${inline(h[2])}</h${n}>`); continue; }
+      const li = line.match(/^[-*]\s+(.*)$/);
+      if (li) { if (!inList) { out.push('<ul>'); inList = true; } out.push(`<li>${inline(li[1])}</li>`); continue; }
+      const ol = line.match(/^\d+\.\s+(.*)$/);
+      if (ol) { if (!inList) { out.push('<ul class="ord">'); inList = true; } out.push(`<li>${inline(ol[1])}</li>`); continue; }
+      flush();
+      out.push(`<p>${inline(line)}</p>`);
+    }
+    flush();
+    return out.join('\n');
+  }
+
+  function viewLearn() {
+    const md = S.pathMd;
+    if (!md) return `<div class="empty">学习路径尚未生成。</div>`;
+    return `<div class="sec-head"><h2>Agentic RL 学习路径</h2><a href="#/">← 首页</a></div>
+      <article class="prose">${md2html(md)}</article>`;
+  }
+
   /* ---------- 路由 ---------- */
   const routes = {
     '': viewHome, '/': viewHome, '/papers': viewPapers,
     '/daily': viewDaily, '/dims': viewDims, '/archive': viewArchive,
+    '/data': viewData, '/benchmarks': viewBench, '/learn': viewLearn,
   };
 
   function render() {
@@ -204,6 +351,12 @@
     app.querySelectorAll('[data-dim]').forEach(el => {
       el.onclick = () => { flt.dim = el.dataset.dim; render(); };
     });
+    app.querySelectorAll('[data-track]').forEach(el => {
+      el.onclick = () => { dflt.track = el.dataset.track; render(); };
+    });
+    app.querySelectorAll('[data-kind]').forEach(el => {
+      el.onclick = () => { bflt.kind = el.dataset.kind; render(); };
+    });
     const q = $('#q');
     if (q) {
       q.oninput = (e) => {
@@ -218,6 +371,9 @@
     S.meta = await getJSON('./data/meta.json');
     S.archive = await getJSON('./data/archive.json');
     S.papers = await getJSON('./data/papers.json');
+    S.catalog = await getJSON('./data/catalog.json');
+    try { const r = await fetch('./config/agentic-rl-path.md'); S.pathMd = r.ok ? await r.text() : ''; }
+    catch { S.pathMd = ''; }
     const latest = S.archive?.days?.[0]?.date;
     if (latest) S.today = await getJSON(`./data/daily/${latest}.json`);
 

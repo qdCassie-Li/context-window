@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import annotate  # noqa: E402
+import build_catalog  # noqa: E402
 import classify  # noqa: E402
 import fetch_arxiv  # noqa: E402
 import fetch_blogs  # noqa: E402
@@ -130,6 +131,9 @@ def main() -> int:
     meta["today"] = {"date": date, "count": len(hits)}
     meta["archive_days"] = len(archive["days"])
     write_json(DATA_DIR / "meta.json", meta)
+
+    # 人工 curated 的数据集 / 基准目录
+    build_catalog.build()
 
     print(f"\n完成：今日 {len(hits)} 篇，累计 {len(merged)} 篇，"
           f"归档 {len(archive['days'])} 天")

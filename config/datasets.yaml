@@ -1,0 +1,175 @@
+# 训练数据集目录（人工 curated）
+#
+# 筛选原则：
+#   1. 只收文本 / 智能体任务，不收多模态
+#   2. 优先「可验证奖励」（RLVR 可直接用），其次轨迹型 SFT 数据
+#   3. license 标注商用可用性，这是决定能不能真用的第一道门槛
+#
+# track: rlvr | sft | both | profile
+#   rlvr    = 有确定性 verifier，可直接做 RL
+#   sft     = 轨迹/标注数据，适合冷启动或蒸馏
+#   both    = 两者皆可
+#   profile = 用于构建兴趣画像/检索库，不直接训练
+
+datasets:
+  # ---------- Agent Memory（本站核心方向） ----------
+  - name: Mem-α
+    org: UCSD / Anuttacon
+    year: 2025
+    scale: 训练集 + MemoryAgentBench
+    track: rlvr
+    license: 见仓库
+    desc: 首个把「记忆构建」形式化为 RL 序列决策的工作。模型自主决定何时写入、
+      写入哪一层（core / episodic / semantic）、何时更新。奖励来自下游问答正确性。
+      开源了 4B 模型与完整训练数据。
+    links:
+      paper: https://arxiv.org/abs/2509.25911
+      code: https://github.com/wangyu-ustc/Mem-alpha
+      data: https://huggingface.co/datasets/YuWangX/Memalpha
+      model: https://huggingface.co/YuWangX/Memalpha-4B
+    tags: [memory, rlvr, 最相关]
+
+  - name: MemComposer Data
+    org: Makr-Xie
+    year: 2026
+    scale: 10K–100K 条 prompt
+    track: both
+    license: CC-BY-4.0
+    desc: 训练一个「选择器」——对每个 query 决定给冻结的 LLM agent 哪些记忆、
+      给几条、以什么顺序。记忆库由各模型自身轨迹 + 事后复盘构建。
+      基于 τ²-bench（retail/airline/telecom）与 ALFWorld。已按 verl 格式打包，可直接训。
+    links:
+      data: https://huggingface.co/datasets/Makrrr/MemComposer-data
+      code: https://github.com/Makr-Xie/memcomposer
+    tags: [memory, rlvr, verl格式]
+
+  - name: PABU-Data
+    org: HunterJiang
+    year: 2026
+    scale: 128,392 步级样本
+    track: sft
+    license: MIT
+    desc: 步级（而非轨迹级）训练数据，每步含观察 / 动作 / 环境反馈 / 任务进度信号。
+      用于学习紧凑的信念状态——选择性保留有效历史、丢弃无关记录。正是「记忆压缩」的可训练形态。
+      覆盖 AgentGym 八个环境（ALFWorld / SciWorld / TextCraft / Maze / Wordle 等）。
+    links:
+      data: https://huggingface.co/datasets/HunterJiang97/PABU-Data
+      code: https://github.com/Hunter-Jiang/Progress-Aware-Belief-Update
+    tags: [memory, belief-state, 步级]
+
+  # ---------- 通用 Agentic RL（可直接上 RLVR） ----------
+  - name: Nemotron-3-Super-RL-Training-Blends
+    org: NVIDIA
+    year: 2026
+    scale: 479,303 条 / 26.3 GB
+    track: rlvr
+    license: CC-BY-4.0
+    desc: 训练 Nemotron-3-Super-120B-A12B 用的 RL 混合集，含 RLVR 三档（数学/工具/代码/指令跟随/安全）、
+      SWE 两档（R2E-Gym + SWE-Gym）、以及 agentic 工具调用与 RLHF 部分。
+      **目前最容易直接拿来跑通全流程的通用 RL 数据**，配比经验也在里面。
+    links:
+      data: https://huggingface.co/datasets/nvidia/Nemotron-3-Super-RL-Training-Blends
+    tags: [rlvr, 通用, 混合配比]
+
+  - name: Nemotron-RL-Agentic-Conversational-Tool-Use
+    org: NVIDIA
+    year: 2026
+    scale: 838 个业务领域轨迹
+    track: both
+    license: 可商用
+    desc: 专家工具调用轨迹，把每步 tool call 作为行为克隆任务。覆盖认证、查询、预订等场景。
+      兼容 NeMo Gym，原生支持 RLVR。做「对话式工具调用」冷启动很合适。
+    links:
+      data: https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-Pivot-v1
+    tags: [tool-use, sft, 可商用]
+
+  - name: Search-R1 训练集（NQ + HotpotQA）
+    org: UIUC 等
+    year: 2025
+    scale: NQ + HotpotQA train 合并
+    track: rlvr
+    license: MIT
+    desc: 搜索智能体的经典起点。奖励只用最终答案 EM，无过程奖励；检索到的 token
+      在策略梯度中被 mask 掉（loss masking）。省事、好复现，单节点 8×H100 跑 500 步即可。
+      适合作为你 agentic search 方向的第一块砖。
+    links:
+      paper: https://arxiv.org/abs/2503.09516
+      code: https://github.com/PeterGriffinJin/Search-R1
+    tags: [search, rlvr, 入门首选]
+
+  - name: CUA-GYM
+    org: HKU / Qwen Team
+    year: 2026
+    scale: 32,112 可验证训练元组 / 110 环境
+    track: rlvr
+    license: 见仓库
+    desc: 用 Generator-Discriminator 双 agent 联合生成「任务指令 + 环境状态 + 奖励函数」，
+      经执行验证后才入库。同时开源了 CUA-GYM-HUB 模拟应用集。
+      价值不在数据本身，而在**这条自动造可验证数据的流水线**，可迁移到自己的领域。
+    links:
+      paper: https://arxiv.org/abs/2605.25624
+      data: https://huggingface.co/datasets/xlangai/CUA-Gym
+      code: https://github.com/xlang-ai/CUA-Gym
+    tags: [环境合成, 流水线, 可迁移]
+
+  - name: SWE-Gym / R2E-Gym
+    org: UIUC / 多校
+    year: 2025
+    scale: 数千实例
+    track: rlvr
+    license: MIT
+    desc: 真实 GitHub 仓库的可执行任务环境，带单元测试作为 verifier。
+      软件工程智能体的标准训练底座，也是 Nemotron SWE 分支的主料。
+    links:
+      code: https://github.com/SWE-Gym/SWE-Gym
+    tags: [code, verifier, 环境]
+
+  - name: AgentGym
+    org: Fudan 等
+    year: 2025
+    scale: 多环境统一接口
+    track: both
+    license: 见仓库
+    desc: 把 ALFWorld / WebShop / TextCraft / SciWorld 等十来个环境统一成同一套 API，
+      省去自己写环境适配器的功夫。PABU-Data 就建在它上面。
+    links:
+      code: https://github.com/WooooDyy/AgentGym
+    tags: [环境, 统一接口]
+
+  # ---------- 检索 / Embedding（本站另一条主线） ----------
+  - name: MS MARCO Passage
+    org: Microsoft
+    year: 2018
+    scale: 880 万 passages
+    track: both
+    license: 非商用条款
+    desc: 检索训练与评测的老底座。做 reranker / 稠密检索的难负例挖掘仍然绕不开它。
+      注意 license 限制商用。
+    links:
+      data: https://microsoft.github.io/msmarco/
+    tags: [retrieval, 经典, 非商用]
+
+  - name: NQ / TriviaQA / PopQA / 2WikiMultiHopQA / Bamboogle
+    org: 多源
+    year: 2019-2022
+    scale: 逐数据集不同
+    track: rlvr
+    license: 多为 CC-BY / Apache
+    desc: Search-R1 用的七个评测集里的六个。都是短答案 QA，天然带 verifier，
+      可直接算 EM。做多跳检索实验的标准组合。
+    links:
+      note: https://github.com/PeterGriffinJin/Search-R1
+    tags: [qa, verifier, 多跳]
+
+  # ---------- 通用语料 / 后训练底座 ----------
+  - name: Nemotron-CC / FineWeb-Edu
+    org: NVIDIA / HuggingFace
+    year: 2024-2025
+    scale: 万亿 token 级
+    track: sft
+    license: 多为 CC-BY-4.0 / ODC
+    desc: 高质量预训练语料。做继续预训练或领域适配时的通用底座，
+      不适合直接做 RL，但配比经验值得参考。
+    links:
+      data: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+    tags: [pretrain, 通用]

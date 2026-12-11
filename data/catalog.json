@@ -1,0 +1,467 @@
+{
+ "updated_at": "2026-12-11 13:17",
+ "datasets": [
+  {
+   "name": "CUA-GYM",
+   "org": "HKU / Qwen Team",
+   "year": 2026,
+   "scale": "32,112 可验证训练元组 / 110 环境",
+   "track": "rlvr",
+   "license": "见仓库",
+   "desc": "用 Generator-Discriminator 双 agent 联合生成「任务指令 + 环境状态 + 奖励函数」， 经执行验证后才入库。同时开源了 CUA-GYM-HUB 模拟应用集。 价值不在数据本身，而在**这条自动造可验证数据的流水线**，可迁移到自己的领域。",
+   "links": {
+    "paper": "https://arxiv.org/abs/2605.25624",
+    "data": "https://huggingface.co/datasets/xlangai/CUA-Gym",
+    "code": "https://github.com/xlang-ai/CUA-Gym"
+   },
+   "tags": [
+    "环境合成",
+    "流水线",
+    "可迁移"
+   ]
+  },
+  {
+   "name": "Mem-α",
+   "org": "UCSD / Anuttacon",
+   "year": 2025,
+   "scale": "训练集 + MemoryAgentBench",
+   "track": "rlvr",
+   "license": "见仓库",
+   "desc": "首个把「记忆构建」形式化为 RL 序列决策的工作。模型自主决定何时写入、 写入哪一层（core / episodic / semantic）、何时更新。奖励来自下游问答正确性。 开源了 4B 模型与完整训练数据。",
+   "links": {
+    "paper": "https://arxiv.org/abs/2509.25911",
+    "code": "https://github.com/wangyu-ustc/Mem-alpha",
+    "data": "https://huggingface.co/datasets/YuWangX/Memalpha",
+    "model": "https://huggingface.co/YuWangX/Memalpha-4B"
+   },
+   "tags": [
+    "memory",
+    "rlvr",
+    "最相关"
+   ]
+  },
+  {
+   "name": "NQ / TriviaQA / PopQA / 2WikiMultiHopQA / Bamboogle",
+   "org": "多源",
+   "year": "2019-2022",
+   "scale": "逐数据集不同",
+   "track": "rlvr",
+   "license": "多为 CC-BY / Apache",
+   "desc": "Search-R1 用的七个评测集里的六个。都是短答案 QA，天然带 verifier， 可直接算 EM。做多跳检索实验的标准组合。",
+   "links": {
+    "note": "https://github.com/PeterGriffinJin/Search-R1"
+   },
+   "tags": [
+    "qa",
+    "verifier",
+    "多跳"
+   ]
+  },
+  {
+   "name": "Nemotron-3-Super-RL-Training-Blends",
+   "org": "NVIDIA",
+   "year": 2026,
+   "scale": "479,303 条 / 26.3 GB",
+   "track": "rlvr",
+   "license": "CC-BY-4.0",
+   "desc": "训练 Nemotron-3-Super-120B-A12B 用的 RL 混合集，含 RLVR 三档（数学/工具/代码/指令跟随/安全）、 SWE 两档（R2E-Gym + SWE-Gym）、以及 agentic 工具调用与 RLHF 部分。 **目前最容易直接拿来跑通全流程的通用 RL 数据**，配比经验也在里面。",
+   "links": {
+    "data": "https://huggingface.co/datasets/nvidia/Nemotron-3-Super-RL-Training-Blends"
+   },
+   "tags": [
+    "rlvr",
+    "通用",
+    "混合配比"
+   ]
+  },
+  {
+   "name": "SWE-Gym / R2E-Gym",
+   "org": "UIUC / 多校",
+   "year": 2025,
+   "scale": "数千实例",
+   "track": "rlvr",
+   "license": "MIT",
+   "desc": "真实 GitHub 仓库的可执行任务环境，带单元测试作为 verifier。 软件工程智能体的标准训练底座，也是 Nemotron SWE 分支的主料。",
+   "links": {
+    "code": "https://github.com/SWE-Gym/SWE-Gym"
+   },
+   "tags": [
+    "code",
+    "verifier",
+    "环境"
+   ]
+  },
+  {
+   "name": "Search-R1 训练集（NQ + HotpotQA）",
+   "org": "UIUC 等",
+   "year": 2025,
+   "scale": "NQ + HotpotQA train 合并",
+   "track": "rlvr",
+   "license": "MIT",
+   "desc": "搜索智能体的经典起点。奖励只用最终答案 EM，无过程奖励；检索到的 token 在策略梯度中被 mask 掉（loss masking）。省事、好复现，单节点 8×H100 跑 500 步即可。 适合作为你 agentic search 方向的第一块砖。",
+   "links": {
+    "paper": "https://arxiv.org/abs/2503.09516",
+    "code": "https://github.com/PeterGriffinJin/Search-R1"
+   },
+   "tags": [
+    "search",
+    "rlvr",
+    "入门首选"
+   ]
+  },
+  {
+   "name": "AgentGym",
+   "org": "Fudan 等",
+   "year": 2025,
+   "scale": "多环境统一接口",
+   "track": "both",
+   "license": "见仓库",
+   "desc": "把 ALFWorld / WebShop / TextCraft / SciWorld 等十来个环境统一成同一套 API， 省去自己写环境适配器的功夫。PABU-Data 就建在它上面。",
+   "links": {
+    "code": "https://github.com/WooooDyy/AgentGym"
+   },
+   "tags": [
+    "环境",
+    "统一接口"
+   ]
+  },
+  {
+   "name": "MS MARCO Passage",
+   "org": "Microsoft",
+   "year": 2018,
+   "scale": "880 万 passages",
+   "track": "both",
+   "license": "非商用条款",
+   "desc": "检索训练与评测的老底座。做 reranker / 稠密检索的难负例挖掘仍然绕不开它。 注意 license 限制商用。",
+   "links": {
+    "data": "https://microsoft.github.io/msmarco/"
+   },
+   "tags": [
+    "retrieval",
+    "经典",
+    "非商用"
+   ]
+  },
+  {
+   "name": "MemComposer Data",
+   "org": "Makr-Xie",
+   "year": 2026,
+   "scale": "10K–100K 条 prompt",
+   "track": "both",
+   "license": "CC-BY-4.0",
+   "desc": "训练一个「选择器」——对每个 query 决定给冻结的 LLM agent 哪些记忆、 给几条、以什么顺序。记忆库由各模型自身轨迹 + 事后复盘构建。 基于 τ²-bench（retail/airline/telecom）与 ALFWorld。已按 verl 格式打包，可直接训。",
+   "links": {
+    "data": "https://huggingface.co/datasets/Makrrr/MemComposer-data",
+    "code": "https://github.com/Makr-Xie/memcomposer"
+   },
+   "tags": [
+    "memory",
+    "rlvr",
+    "verl格式"
+   ]
+  },
+  {
+   "name": "Nemotron-RL-Agentic-Conversational-Tool-Use",
+   "org": "NVIDIA",
+   "year": 2026,
+   "scale": "838 个业务领域轨迹",
+   "track": "both",
+   "license": "可商用",
+   "desc": "专家工具调用轨迹，把每步 tool call 作为行为克隆任务。覆盖认证、查询、预订等场景。 兼容 NeMo Gym，原生支持 RLVR。做「对话式工具调用」冷启动很合适。",
+   "links": {
+    "data": "https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-Pivot-v1"
+   },
+   "tags": [
+    "tool-use",
+    "sft",
+    "可商用"
+   ]
+  },
+  {
+   "name": "Nemotron-CC / FineWeb-Edu",
+   "org": "NVIDIA / HuggingFace",
+   "year": "2024-2025",
+   "scale": "万亿 token 级",
+   "track": "sft",
+   "license": "多为 CC-BY-4.0 / ODC",
+   "desc": "高质量预训练语料。做继续预训练或领域适配时的通用底座， 不适合直接做 RL，但配比经验值得参考。",
+   "links": {
+    "data": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+   },
+   "tags": [
+    "pretrain",
+    "通用"
+   ]
+  },
+  {
+   "name": "PABU-Data",
+   "org": "HunterJiang",
+   "year": 2026,
+   "scale": "128,392 步级样本",
+   "track": "sft",
+   "license": "MIT",
+   "desc": "步级（而非轨迹级）训练数据，每步含观察 / 动作 / 环境反馈 / 任务进度信号。 用于学习紧凑的信念状态——选择性保留有效历史、丢弃无关记录。正是「记忆压缩」的可训练形态。 覆盖 AgentGym 八个环境（ALFWorld / SciWorld / TextCraft / Maze / Wordle 等）。",
+   "links": {
+    "data": "https://huggingface.co/datasets/HunterJiang97/PABU-Data",
+    "code": "https://github.com/Hunter-Jiang/Progress-Aware-Belief-Update"
+   },
+   "tags": [
+    "memory",
+    "belief-state",
+    "步级"
+   ]
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "BEAM",
+   "org": "—",
+   "year": 2026,
+   "kind": "memory",
+   "scale": "2,000+ 题 / 128K–10M token 四档",
+   "metric": "分能力维度 + token 分桶",
+   "desc": "目前最硬的长程记忆基准。公开最高分约 64，说明真正的百万级记忆仍未解决—— **即使优秀系统也会随历史增长而退化**。想找 gap 做研究，从这里入手。",
+   "tags": [
+    "memory",
+    "未饱和",
+    "研究机会"
+   ]
+  },
+  {
+   "name": "LoCoMo",
+   "org": "USC 等",
+   "year": 2024,
+   "kind": "memory",
+   "scale": "1,540 题（cat 1-4）/ 10 段超长对话",
+   "metric": "LLM 裁判为主，配 BLEU / ROUGE-L / Token F1",
+   "desc": "最广泛引用的长期对话记忆基准。cat1 单跳 / cat2 多跳 / cat3 时序 / cat4 开放域， cat5 对抗性通常跳过。CLAUDE.md 式的追问：**生产级系统已经普遍到 90% 以上**， 所以它现在更像回归测试而非能力上限。",
+   "links": {
+    "paper": "https://arxiv.org/abs/2402.17753",
+    "code": "https://github.com/snap-research/locomo"
+   },
+   "tags": [
+    "memory",
+    "已饱和",
+    "必看"
+   ]
+  },
+  {
+   "name": "LongMemEval",
+   "org": "UCLA 等",
+   "year": 2024,
+   "kind": "memory",
+   "scale": "500 题 / 每段历史 40–500 会话",
+   "metric": "LLM 裁判 + 分维度聚合",
+   "desc": "比 LoCoMo 硬。六类能力：单会话信息抽取、偏好推断、多会话推理、**知识更新** （旧事实被新事实取代）、时序推理、**拒答**（信息不存在时要承认不知道）。 知识更新和拒答这两项正是多数 agent 翻车的地方，做 memory 实验必测。",
+   "links": {
+    "paper": "https://arxiv.org/abs/2410.10813",
+    "code": "https://github.com/xiaowu0162/LongMemEval"
+   },
+   "tags": [
+    "memory",
+    "知识更新",
+    "拒答"
+   ]
+  },
+  {
+   "name": "MemoryAgentBench",
+   "org": "随 Mem-α 发布",
+   "year": 2025,
+   "kind": "memory",
+   "scale": "—",
+   "metric": "下游问答正确性",
+   "desc": "与 Mem-α 配套，专测「记忆构建策略」而非「检索命中」。适合评估 RL 训出来的记忆策略。",
+   "links": {
+    "data": "https://huggingface.co/datasets/YuWangX/Memalpha-Memoryagentbench"
+   },
+   "tags": [
+    "memory",
+    "策略评测"
+   ]
+  },
+  {
+   "name": "STATE-Bench",
+   "org": "Microsoft",
+   "year": 2026,
+   "kind": "memory",
+   "scale": "450 个任务 / 客服·旅行·购物",
+   "metric": "任务完成质量（非检索准确率）",
+   "desc": "换了个角度——不问「检索得准不准」，而问「记忆有没有真的让任务做得更好」。 这类把记忆与下游效用挂钩的评测，比纯召回指标更有说服力。",
+   "tags": [
+    "memory",
+    "任务导向"
+   ]
+  },
+  {
+   "name": "BrowseComp",
+   "org": "OpenAI",
+   "year": 2025,
+   "kind": "search",
+   "scale": "1,266 题",
+   "metric": "精确匹配",
+   "desc": "专门挑「难以查找、但找到了就能验证」的信息。测的是深挖能力而非泛泛浏览。",
+   "tags": [
+    "deep-research",
+    "硬"
+   ]
+  },
+  {
+   "name": "GAIA",
+   "org": "Meta / HuggingFace",
+   "year": 2023,
+   "kind": "search",
+   "scale": "466 题 / 三档难度",
+   "metric": "精确匹配（唯一正确答案）",
+   "desc": "通用助手任务，L3 需要串联网页浏览、文件解析、计算与多文档推理。 人类 92%，当前最强 agent 约 75%——差距还在。 优点是有唯一答案、无需主观评分。",
+   "links": {
+    "data": "https://huggingface.co/datasets/gaia-benchmark/GAIA"
+   },
+   "tags": [
+    "deep-research",
+    "必看"
+   ]
+  },
+  {
+   "name": "NQ / TriviaQA / PopQA / HotpotQA / 2WikiMultiHopQA / Musique / Bamboogle",
+   "org": "多源",
+   "year": "2019-2022",
+   "kind": "search",
+   "scale": "逐数据集不同",
+   "metric": "EM / F1",
+   "desc": "检索增强推理的七件套，Search-R1 的标准评测组合。短答案、可自动验分， **最适合作为你自己 agentic search 实验的主战场**。HotpotQA 与 2Wiki 负责多跳。",
+   "tags": [
+    "search",
+    "verifier",
+    "实验首选"
+   ]
+  },
+  {
+   "name": "BFCL V4",
+   "org": "Berkeley",
+   "year": 2025,
+   "kind": "tool",
+   "scale": "2,000+ 题 / 六维度",
+   "metric": "AST 参数匹配 + 执行结果 + 拒调判定",
+   "desc": "函数调用标准榜。V4 新增了 agentic 类目，包含**带多跳推理的 web search** 与 **agent memory management**——正好覆盖本站两个方向。 单轮全对但多轮崩，是它揭示的最尖锐问题。",
+   "links": {
+    "code": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard"
+   },
+   "tags": [
+    "tool-use",
+    "含memory子项"
+   ]
+  },
+  {
+   "name": "MCP-Atlas",
+   "org": "—",
+   "year": 2026,
+   "kind": "tool",
+   "scale": "—",
+   "metric": "综合分",
+   "desc": "针对 MCP 工具生态的评测。如果你的 agent 走 MCP 接外部工具，这个比 BFCL 更贴实际。",
+   "tags": [
+    "tool-use",
+    "mcp"
+   ]
+  },
+  {
+   "name": "τ²-bench",
+   "org": "Sierra Research",
+   "year": 2025,
+   "kind": "tool",
+   "scale": "retail / airline / telecom 三域",
+   "metric": "Pass@k（多次运行的一致成功率）",
+   "desc": "双控制多轮业务对话——一个 LLM 扮演用户，agent 必须遵守公司政策（退货窗口、 票价规则、账户验证）调用 API 解决。验收看**模拟数据库的终态**，不看话术。 可靠性惩罚很重：单轮 80% 成功率的模型，多轮下来失败率远高于直觉。",
+   "links": {
+    "code": "https://github.com/sierra-research/tau2-bench"
+   },
+   "tags": [
+    "tool-use",
+    "多轮",
+    "看终态"
+   ]
+  },
+  {
+   "name": "ALFWorld / TextCraft / SciWorld",
+   "org": "多源",
+   "year": "2021-2022",
+   "kind": "env",
+   "scale": "数千局",
+   "metric": "任务完成率",
+   "desc": "纯文本交互环境，无需渲染，**训练成本低、迭代快**。做记忆与信念状态实验的 理想沙盒——PABU 与 MemComposer 都选了 ALFWorld 不是偶然。",
+   "tags": [
+    "env",
+    "纯文本",
+    "实验首选"
+   ]
+  },
+  {
+   "name": "OSWorld",
+   "org": "港大 / 多校",
+   "year": 2024,
+   "kind": "env",
+   "scale": "369 任务（Verified 子集更小）",
+   "metric": "虚拟机文件/状态断言",
+   "desc": "真实桌面软件操作。CUA-Gym 用它验收（A3B 62.1% / A17B 72.6%）。 偏 GUI，若不做多模态可暂缓。",
+   "links": {
+    "code": "https://github.com/xlang-ai/OSWorld"
+   },
+   "tags": [
+    "env",
+    "gui",
+    "暂不需要"
+   ]
+  },
+  {
+   "name": "WebArena",
+   "org": "CMU",
+   "year": 2023,
+   "kind": "env",
+   "scale": "812 任务 / 5 个自托管站点",
+   "metric": "网站后端状态（无部分分）",
+   "desc": "自建电商、CMS、论坛、GitLab、地图五个站点，agent 自然语言操作。 验收看后端真实状态，不看截图。人类约 78%，当前最优 agent 71.6%。",
+   "links": {
+    "code": "https://github.com/web-arena-x/webarena"
+   },
+   "tags": [
+    "env",
+    "浏览器"
+   ]
+  },
+  {
+   "name": "SWE-bench Verified / Pro",
+   "org": "Princeton / OpenAI",
+   "year": 2024,
+   "kind": "code",
+   "scale": "500 / 更难的 Pro 子集",
+   "metric": "Fail-to-Pass + Pass-to-Pass 单测",
+   "desc": "真实仓库 Issue 修复的黄金子集。验收靠单测双向锁死，非常干净。 与 agentic RL 的关系：它是目前最成功的 RLVR 落地场景之一。",
+   "links": {
+    "code": "https://github.com/SWE-bench/SWE-bench"
+   },
+   "tags": [
+    "code",
+    "verifier"
+   ]
+  },
+  {
+   "name": "Terminal-Bench",
+   "org": "开源社区",
+   "year": 2025,
+   "kind": "code",
+   "scale": "容器化任务集",
+   "metric": "容器内确定性状态断言",
+   "desc": "Linux shell、编译、运维排障。适合评估「长命令序列 + 错误恢复」， 比 SWE-bench 更接近 agent 真实工作形态。",
+   "tags": [
+    "code",
+    "terminal"
+   ]
+  }
+ ],
+ "stats": {
+  "datasets": 12,
+  "benchmarks": 16,
+  "rlvr": 10,
+  "commercial_ok": 8
+ }
+}

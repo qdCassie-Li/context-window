@@ -1,0 +1,199 @@
+# 评测基准目录（人工 curated）
+#
+# 选基准的标准：验收方式是否可复现、是否有确定性 verifier、
+# 是否有成熟的 harness。跨家横评时这三条缺一个数字就没意义。
+#
+# kind:
+#   memory     —— 记忆能力
+#   search     —— 检索 / 深度研究
+#   tool       —— 工具调用 / 多轮对话
+#   env        —— 交互环境 / 环境终态验收
+#   code       —— 代码 / 仓库级
+
+benchmarks:
+  # ---------- Memory ----------
+  - name: LoCoMo
+    org: USC 等
+    year: 2024
+    kind: memory
+    scale: 1,540 题（cat 1-4）/ 10 段超长对话
+    metric: LLM 裁判为主，配 BLEU / ROUGE-L / Token F1
+    desc: 最广泛引用的长期对话记忆基准。cat1 单跳 / cat2 多跳 / cat3 时序 / cat4 开放域，
+      cat5 对抗性通常跳过。CLAUDE.md 式的追问：**生产级系统已经普遍到 90% 以上**，
+      所以它现在更像回归测试而非能力上限。
+    links:
+      paper: https://arxiv.org/abs/2402.17753
+      code: https://github.com/snap-research/locomo
+    tags: [memory, 已饱和, 必看]
+
+  - name: LongMemEval
+    org: UCLA 等
+    year: 2024
+    kind: memory
+    scale: 500 题 / 每段历史 40–500 会话
+    metric: LLM 裁判 + 分维度聚合
+    desc: 比 LoCoMo 硬。六类能力：单会话信息抽取、偏好推断、多会话推理、**知识更新**
+      （旧事实被新事实取代）、时序推理、**拒答**（信息不存在时要承认不知道）。
+      知识更新和拒答这两项正是多数 agent 翻车的地方，做 memory 实验必测。
+    links:
+      paper: https://arxiv.org/abs/2410.10813
+      code: https://github.com/xiaowu0162/LongMemEval
+    tags: [memory, 知识更新, 拒答]
+
+  - name: BEAM
+    org: —
+    year: 2026
+    kind: memory
+    scale: 2,000+ 题 / 128K–10M token 四档
+    metric: 分能力维度 + token 分桶
+    desc: 目前最硬的长程记忆基准。公开最高分约 64，说明真正的百万级记忆仍未解决——
+      **即使优秀系统也会随历史增长而退化**。想找 gap 做研究，从这里入手。
+    tags: [memory, 未饱和, 研究机会]
+
+  - name: STATE-Bench
+    org: Microsoft
+    year: 2026
+    kind: memory
+    scale: 450 个任务 / 客服·旅行·购物
+    metric: 任务完成质量（非检索准确率）
+    desc: 换了个角度——不问「检索得准不准」，而问「记忆有没有真的让任务做得更好」。
+      这类把记忆与下游效用挂钩的评测，比纯召回指标更有说服力。
+    tags: [memory, 任务导向]
+
+  - name: MemoryAgentBench
+    org: 随 Mem-α 发布
+    year: 2025
+    kind: memory
+    scale: —
+    metric: 下游问答正确性
+    desc: 与 Mem-α 配套，专测「记忆构建策略」而非「检索命中」。适合评估 RL 训出来的记忆策略。
+    links:
+      data: https://huggingface.co/datasets/YuWangX/Memalpha-Memoryagentbench
+    tags: [memory, 策略评测]
+
+  # ---------- Search / Deep Research ----------
+  - name: GAIA
+    org: Meta / HuggingFace
+    year: 2023
+    kind: search
+    scale: 466 题 / 三档难度
+    metric: 精确匹配（唯一正确答案）
+    desc: 通用助手任务，L3 需要串联网页浏览、文件解析、计算与多文档推理。
+      人类 92%，当前最强 agent 约 75%——差距还在。
+      优点是有唯一答案、无需主观评分。
+    links:
+      data: https://huggingface.co/datasets/gaia-benchmark/GAIA
+    tags: [deep-research, 必看]
+
+  - name: BrowseComp
+    org: OpenAI
+    year: 2025
+    kind: search
+    scale: 1,266 题
+    metric: 精确匹配
+    desc: 专门挑「难以查找、但找到了就能验证」的信息。测的是深挖能力而非泛泛浏览。
+    tags: [deep-research, 硬]
+
+  - name: NQ / TriviaQA / PopQA / HotpotQA / 2WikiMultiHopQA / Musique / Bamboogle
+    org: 多源
+    year: 2019-2022
+    kind: search
+    scale: 逐数据集不同
+    metric: EM / F1
+    desc: 检索增强推理的七件套，Search-R1 的标准评测组合。短答案、可自动验分，
+      **最适合作为你自己 agentic search 实验的主战场**。HotpotQA 与 2Wiki 负责多跳。
+    tags: [search, verifier, 实验首选]
+
+  # ---------- Tool use ----------
+  - name: τ²-bench
+    org: Sierra Research
+    year: 2025
+    kind: tool
+    scale: retail / airline / telecom 三域
+    metric: Pass@k（多次运行的一致成功率）
+    desc: 双控制多轮业务对话——一个 LLM 扮演用户，agent 必须遵守公司政策（退货窗口、
+      票价规则、账户验证）调用 API 解决。验收看**模拟数据库的终态**，不看话术。
+      可靠性惩罚很重：单轮 80% 成功率的模型，多轮下来失败率远高于直觉。
+    links:
+      code: https://github.com/sierra-research/tau2-bench
+    tags: [tool-use, 多轮, 看终态]
+
+  - name: BFCL V4
+    org: Berkeley
+    year: 2025
+    kind: tool
+    scale: 2,000+ 题 / 六维度
+    metric: AST 参数匹配 + 执行结果 + 拒调判定
+    desc: 函数调用标准榜。V4 新增了 agentic 类目，包含**带多跳推理的 web search**
+      与 **agent memory management**——正好覆盖本站两个方向。
+      单轮全对但多轮崩，是它揭示的最尖锐问题。
+    links:
+      code: https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard
+    tags: [tool-use, 含memory子项]
+
+  - name: MCP-Atlas
+    org: —
+    year: 2026
+    kind: tool
+    scale: —
+    metric: 综合分
+    desc: 针对 MCP 工具生态的评测。如果你的 agent 走 MCP 接外部工具，这个比 BFCL 更贴实际。
+    tags: [tool-use, mcp]
+
+  # ---------- Environment ----------
+  - name: WebArena
+    org: CMU
+    year: 2023
+    kind: env
+    scale: 812 任务 / 5 个自托管站点
+    metric: 网站后端状态（无部分分）
+    desc: 自建电商、CMS、论坛、GitLab、地图五个站点，agent 自然语言操作。
+      验收看后端真实状态，不看截图。人类约 78%，当前最优 agent 71.6%。
+    links:
+      code: https://github.com/web-arena-x/webarena
+    tags: [env, 浏览器]
+
+  - name: OSWorld
+    org: 港大 / 多校
+    year: 2024
+    kind: env
+    scale: 369 任务（Verified 子集更小）
+    metric: 虚拟机文件/状态断言
+    desc: 真实桌面软件操作。CUA-Gym 用它验收（A3B 62.1% / A17B 72.6%）。
+      偏 GUI，若不做多模态可暂缓。
+    links:
+      code: https://github.com/xlang-ai/OSWorld
+    tags: [env, gui, 暂不需要]
+
+  - name: ALFWorld / TextCraft / SciWorld
+    org: 多源
+    year: 2021-2022
+    kind: env
+    scale: 数千局
+    metric: 任务完成率
+    desc: 纯文本交互环境，无需渲染，**训练成本低、迭代快**。做记忆与信念状态实验的
+      理想沙盒——PABU 与 MemComposer 都选了 ALFWorld 不是偶然。
+    tags: [env, 纯文本, 实验首选]
+
+  # ---------- Code ----------
+  - name: SWE-bench Verified / Pro
+    org: Princeton / OpenAI
+    year: 2024
+    kind: code
+    scale: 500 / 更难的 Pro 子集
+    metric: Fail-to-Pass + Pass-to-Pass 单测
+    desc: 真实仓库 Issue 修复的黄金子集。验收靠单测双向锁死，非常干净。
+      与 agentic RL 的关系：它是目前最成功的 RLVR 落地场景之一。
+    links:
+      code: https://github.com/SWE-bench/SWE-bench
+    tags: [code, verifier]
+
+  - name: Terminal-Bench
+    org: 开源社区
+    year: 2025
+    kind: code
+    scale: 容器化任务集
+    metric: 容器内确定性状态断言
+    desc: Linux shell、编译、运维排障。适合评估「长命令序列 + 错误恢复」，
+      比 SWE-bench 更接近 agent 真实工作形态。
+    tags: [code, terminal]

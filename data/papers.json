@@ -1,6 +1,190 @@
 {
  "items": [
   {
+   "id": "2612.14093",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
+   "abstract": "Long-lived agent memory fails after indexing, not only during retrieval: sources go stale or get retracted, shared entities bridge conflicting eras, flat entity graphs lose thematic structure, and schemas drift unchecked. Destructive overwrites erase historical recall, while SQL DELETE breaks least-privilege audit databases. post-graph-rag (v1.23-v1.27) adds three strictly additive lifecycle layers inside one PostgreSQL database. Continuous-time Signals store unbounded latent direct and propagated accumulators with exact half-life decay, bounded tanh readout, bi-temporal and hub-safe ripples, and zero-residual retraction. A three-layer Concept overlay builds acyclic taxonomic DAGs and risk-tiered self-auditing ontologies. UPDATE-only tombstoning and batched provenance enforce least-privilege governance. Across seven paired PostgreSQL 18 suites (frontier gemini-3.6-flash with an independent three-judge panel plus local models), we isolate each mechanism on fixed graphs. On all 78 LongMemEval knowledge-update instances, relation signals reach 97.44 percent accuracy with 100 percent rank neutrality, while hard chunk filtering reveals a destructive-overwrite cliff on historical/comparative queries (100.0 percent to 28.6 percent, McNemar p = 0.0020). Across five Boeing 10-K filings, naive retraction poisons 63.9 percent of shared hubs and cuts relations by 91.0 percent; hub-safe protection spares 36/36 hubs, and pre-top-k UPDATE-only tombstoning reaches 100.0 percent unanimous accuracy with 1.0000 provenance accuracy and zero deletes. Concept overlays add +12.5 points on thematic synthesis (64.9 percent blind pairwise win rate) with 100 percent dossier suppression, safe-tier ontology promotion flags 12 signature violations, and six-partition retrieval sustains 14.62 QPS with 0.0 percent leakage. Code: https://github.com/crajah/post-graph-rag, https://github.com/crajah/post-graph",
+   "url": "https://huggingface.co/papers/2612.14093",
+   "date": "2026-12-10",
+   "authors": [
+    "Chandan Rajah"
+   ],
+   "categories": [],
+   "upvotes": 2,
+   "num_comments": 2,
+   "github_repo": "https://github.com/crajah/post-graph-rag",
+   "project_page": "https://crajah.github.io/post-graph-rag/",
+   "arxiv_url": "https://arxiv.org/abs/2612.14093",
+   "also_in": [
+    "cs.AI"
+   ],
+   "dims": [
+    "memory"
+   ],
+   "primary_dims": [
+    "memory"
+   ],
+   "dim_detail": {
+    "memory": {
+     "score": 12.0,
+     "matched": [
+      "agent memory",
+      "memory"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 16.4,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2612.09588",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+   "abstract": "Sparse attention makes long-context LLM inference tractable, yet multi-turn agent workflows still accumulate massive KV histories across tool calls and reasoning turns. With relevant blocks shifting dynamically across steps, retaining the full KV state remains essential, quickly exhausting GPU HBM and costly host DRAM. Offloading cold KV to a disaggregated SSD pool offers scalable, low-cost capacity, but incurs long cross-node read latency. As existing sparse-attention offloading systems treat the model as a black box, they lose the opportunity to hide this latency behind inference computation. We present MFlashKV, a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, saving the cost of additional host DRAM. Its key insight is to make KV selection timing a model design choice. Specifically, a trained 2-layer lookahead produces the actual selections that attention consumes, eliminating prediction-induced corrections and creating separate windows for selection and fetching. Learned index compression and a shared, page-aligned KV representation reduce the work within these windows: the index stays in HBM, and each missing KV block requires one 4 KiB SSD read. To bound misses per window, a cache planner shares one exact-LRU HBM pool per GPU across layers and requests and warms it from prefill selections. A GPU-driven transport then batches asynchronous accesses for the remaining misses to local and remote SSDs without per-I/O CPU work at either endpoint. We apply MFlashKV to the 3T-parameter-class production model MiniMax-M4. MFlashKV preserves model accuracy and achieves HBM-level throughput while storing KV on SSDs. Compared with Janus, the state-of-the-art speculative prefetching system, MFlashKV delivers 1.5--1.8times the output throughput and reduces latency per output token by 48-52%.",
+   "url": "https://huggingface.co/papers/2612.09588",
+   "date": "2026-12-10",
+   "authors": [
+    "Weiqi Xu",
+    "Weiwei Chen",
+    "Xunhao Lai",
+    "Linxuan Li",
+    "Jize Guo",
+    "Simin Xiong",
+    "Yusen Zhang",
+    "Jiaqi Zhuang",
+    "Jie Zhang",
+    "Shengwen Liang",
+    "Junbin Ruan",
+    "Yanxi Wu"
+   ],
+   "categories": [],
+   "upvotes": 5,
+   "num_comments": 1,
+   "github_repo": "",
+   "project_page": "",
+   "arxiv_url": "https://arxiv.org/abs/2612.09588",
+   "also_in": [],
+   "dims": [
+    "long_context"
+   ],
+   "primary_dims": [
+    "long_context"
+   ],
+   "dim_detail": {
+    "long_context": {
+     "score": 9.0,
+     "matched": [
+      "long context",
+      "long-context",
+      "sparse attention"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 14.2,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2612.14377",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+   "abstract": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
+   "url": "https://huggingface.co/papers/2612.14377",
+   "date": "2026-12-11",
+   "authors": [
+    "Zetian Song",
+    "Yijin Wang",
+    "Qize Yu",
+    "Yue Chen",
+    "Minghua He",
+    "Wenxuan Song",
+    "Hongming Chen",
+    "Yan Qin",
+    "Lianrui Fan",
+    "Haocheng Tang",
+    "Lihui Niu",
+    "Shiyu Huang"
+   ],
+   "categories": [],
+   "upvotes": 12,
+   "num_comments": 0,
+   "github_repo": "https://github.com/kaname-madoka18/MobileRUA",
+   "project_page": "https://kaname-madoka18.github.io/mobilerua-page/",
+   "arxiv_url": "https://arxiv.org/abs/2612.14377",
+   "also_in": [],
+   "dims": [
+    "multi_agent"
+   ],
+   "primary_dims": [
+    "multi_agent"
+   ],
+   "dim_detail": {
+    "multi_agent": {
+     "score": 6.0,
+     "matched": [
+      "agent framework"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 12.5,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2612.10052",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+   "abstract": "Memory in Transformers is passively retained: key-value pairs grow linearly with context, dominating peak memory and latency in training and inference. Human and chip memory, by contrast, survives only when actively refreshed. Existing methods either re-assess the whole memory at every step, which does not scale, or evict tokens regardless of future information. We propose Refreshable Memory (RefMem): every key-value pair is re-assessed against the latest query, per layer and head, each time it crosses a window boundary. This turns the KV cache into an adaptive-size recurrent state, with a policy learnt first by self-distillation and then from task rewards, under a penalty enforcing sub-linear memory growth. The same recurrence applies in training: sequences are processed chunk by chunk and the compressed memory is carried across them, while the gradient flows throughout the sequence. When Qwen3-4B-Thinking is post-trained by RLVR on prompts up to 160k tokens, RefMem's accuracy is statistically indistinguishable from that of full memory on six long-context benchmarks, whereas one-shot eviction (DMS) and compaction into text (inspired by MemAgent) are markedly inferior. At the same time, RefMem fits sim3times more context in a training step on an H200, and serves up to 6times more requests at once on SGLang, with 2.2times the throughput. Hence, RefMem holds promise for training on longer contexts with fewer accelerators.",
+   "url": "https://huggingface.co/papers/2612.10052",
+   "date": "2026-12-10",
+   "authors": [
+    "Farid Adilazuarda",
+    "Piotr Nawrot",
+    "Edoardo M. Ponti"
+   ],
+   "categories": [],
+   "upvotes": 11,
+   "num_comments": 3,
+   "github_repo": "https://github.com/atom-llm/atom",
+   "project_page": "https://atom-llm.github.io/blog/refmem/",
+   "arxiv_url": "https://arxiv.org/abs/2612.10052",
+   "also_in": [],
+   "dims": [
+    "agent_rl",
+    "long_context"
+   ],
+   "primary_dims": [
+    "agent_rl",
+    "long_context"
+   ],
+   "dim_detail": {
+    "agent_rl": {
+     "score": 3.0,
+     "matched": [
+      "rlvr"
+     ],
+     "role": "primary"
+    },
+    "long_context": {
+     "score": 21.0,
+     "matched": [
+      "kv cache",
+      "long context",
+      "long-context"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 32.3,
+   "first_seen": "2026-12-10"
+  },
+  {
    "id": "2612.15364",
    "source": "arxiv",
    "source_name": "cs.AI",
@@ -51,55 +235,9 @@
     }
    },
    "score": 32.0,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "id": "2612.10052",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
-   "abstract": "Memory in Transformers is passively retained: key-value pairs grow linearly with context, dominating peak memory and latency in training and inference. Human and chip memory, by contrast, survives only when actively refreshed. Existing methods either re-assess the whole memory at every step, which does not scale, or evict tokens regardless of future information. We propose Refreshable Memory (RefMem): every key-value pair is re-assessed against the latest query, per layer and head, each time it crosses a window boundary. This turns the KV cache into an adaptive-size recurrent state, with a policy learnt first by self-distillation and then from task rewards, under a penalty enforcing sub-linear memory growth. The same recurrence applies in training: sequences are processed chunk by chunk and the compressed memory is carried across them, while the gradient flows throughout the sequence. When Qwen3-4B-Thinking is post-trained by RLVR on prompts up to 160k tokens, RefMem's accuracy is statistically indistinguishable from that of full memory on six long-context benchmarks, whereas one-shot eviction (DMS) and compaction into text (inspired by MemAgent) are markedly inferior. At the same time, RefMem fits sim3times more context in a training step on an H200, and serves up to 6times more requests at once on SGLang, with 2.2times the throughput. Hence, RefMem holds promise for training on longer contexts with fewer accelerators.",
-   "url": "https://huggingface.co/papers/2612.10052",
-   "date": "2026-12-10",
-   "authors": [
-    "Farid Adilazuarda",
-    "Piotr Nawrot",
-    "Edoardo M. Ponti"
-   ],
-   "categories": [],
-   "upvotes": 2,
-   "num_comments": 1,
-   "github_repo": "https://github.com/atom-llm/atom",
-   "project_page": "https://atom-llm.github.io/blog/refmem/",
-   "arxiv_url": "https://arxiv.org/abs/2612.10052",
-   "also_in": [],
-   "dims": [
-    "agent_rl",
-    "long_context"
-   ],
-   "primary_dims": [
-    "agent_rl",
-    "long_context"
-   ],
-   "dim_detail": {
-    "agent_rl": {
-     "score": 3.0,
-     "matched": [
-      "rlvr"
-     ],
-     "role": "primary"
-    },
-    "long_context": {
-     "score": 21.0,
-     "matched": [
-      "kv cache",
-      "long context",
-      "long-context"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 30.4,
+   "insight": "框架本身很完整，但核心问题是：9.6% 的投毒比例在现实中难以达成。论文假设攻击者能以发布学术文档的方式将恶意内容植入向量库，但没有说明如何突破文档审核、版本控制或数据来源验证——这些在实际 RAG 部署中往往存在。91.5% 的成功率主要来自对检索排序的直接操纵，而非语义层面的隐蔽性，实战威胁被夸大了。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现且实验完整，但威胁模型假设过强，未充分论证现实可行性。",
    "first_seen": "2026-12-10"
   },
   {
@@ -142,6 +280,9 @@
     }
    },
    "score": 28.0,
+   "insight": "框架本质是现成多模态编码器+知识图谱的组装，真正的瓶颈在跨模态检索时如何处理模态间的语义不对齐——论文用「统一嵌入空间」掩盖了这个问题，但没有说明在同一空间中文本-图像-视频三者的相似度计算是否可靠，以及图增强对不同模态混合查询的具体收益是多少。实验缺少消融分析和具体案例。",
+   "confidence": "low",
+   "confidence_why": "方法拼接已有技术，缺乏原创性；实验细节不足，跨模态对齐效果未量化验证",
    "first_seen": "2026-12-10"
   },
   {
@@ -181,6 +322,9 @@
     }
    },
    "score": 27.0,
+   "insight": "核心洞察在负载均衡与自适应搜索的权衡：micro-cluster方案通过解耦语义与物理分区解决了传统分片的stragglers问题，但adaptive nprobe依赖轻量ML模型预测查询难度，这个预测本身的准确性和延迟开销未充分论证。1.61x加速看似可观，但与8x相比的巨大落差暗示主要收益来自对monolithic系统的优化而非分布式基准的真正突破。",
+   "confidence": "medium",
+   "confidence_why": "负载均衡方案合理且可复现，但adaptive model的有效性和真实成本缺乏详细分析；baseline选择导致性能数字可比性存疑。",
    "first_seen": "2026-12-10"
   },
   {
@@ -264,6 +408,9 @@
     }
    },
    "score": 27.0,
+   "insight": "核心价值在缓存策略而非方法创新：精确请求复用本质上是个工程技巧，通过哈希匹配避免重复生成。但真实瓶颈被掩盖了——47.1%的复用率看似不错，实际说明大多数文档更新会改变检索结果，使缓存失效。HoH实验中仅9.4%匹配率暴露了这一点，即便降低上下文长度也只到66/128。方法对RAG的实际帮助有限，更多是成本优化而非能力提升。",
+   "confidence": "medium",
+   "confidence_why": "实验充分但结论超声称。缓存策略有效但适用范围窄（9.4%-51.6%依赖场景）。准确性波动大（±25%）提示上下文敏感性未深入分析",
    "first_seen": "2026-12-10"
   },
   {
@@ -314,6 +461,9 @@
     }
    },
    "score": 27.0,
+   "insight": "核心创新其实很薄——就是在RAG前加NER筛选，把噪声信息过滤掉。性能提升看起来显著（F1从0.6到0.8），但这反映的是baseline太弱：直接用LLM做这个任务本身就不合理，加个信息抽取前置自然更好。真正的瓶颈是医学文本的多样性和歧义性，论文没展示跨医院、跨病种的泛化能力，只用单一数据集。工程化思路不错，科学贡献有限。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现但增量有限；实验缺跨域评估；baseline选择可商榷。",
    "first_seen": "2026-12-10"
   },
   {
@@ -370,6 +520,64 @@
     }
    },
    "score": 25.0,
+   "insight": "核心创新是显式维护跨轮的证据记忆（DEG），但真正的瓶颈在于如何从海量候选中高效筛选相关三元组——论文用查询感知的关系图加权，这仍是启发式的，未从根本上解决多轮推理中证据爆炸问题。DEG压缩检索历史的效果依赖于early turns的召回质量，一次失误会级联传播。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现，三基准实验充分，但缺乏对失败case和证据污染的系统分析；动态权重学习细节模糊。",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "2612.03679",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
+   "abstract": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression framework that optimizes this triad of objectives through a tailored reward design and document-level inference. LEAN undergoes supervised warm-up to establish an evidence-aware policy and achieves a favorable balance through goal-aligned reinforcement learning, which employs answer quality and compression rate as a unified feedback signal. Empirical evaluations across various setups show that LEAN consistently achieves competitive RAG performance with high compression rates and extremely low compression latency compared to major baselines. Notably, these benefits become more evident as retrieval depth increases, as it discards a large portion of irrelevant content while maintaining essential cues. Furthermore, evidence-level analyses demonstrate LEAN's capacity to discriminate between supporting evidence and misleading distractors in noise-intensive environments. Our code and model are available at https://github.com/dltmddbs100/LEAN.",
+   "url": "https://huggingface.co/papers/2612.03679",
+   "date": "2026-12-10",
+   "authors": [
+    "Seungyoon Lee",
+    "Seongtae Hong",
+    "Sungbin Han",
+    "Jungseob Lee",
+    "Chanjun Park",
+    "Heuiseok Lim"
+   ],
+   "categories": [],
+   "upvotes": 2,
+   "num_comments": 2,
+   "github_repo": "https://github.com/dltmddbs100/LEAN",
+   "project_page": "",
+   "arxiv_url": "https://arxiv.org/abs/2612.03679",
+   "also_in": [],
+   "dims": [
+    "rag",
+    "long_context"
+   ],
+   "primary_dims": [
+    "rag",
+    "long_context"
+   ],
+   "dim_detail": {
+    "rag": {
+     "score": 9.0,
+     "matched": [
+      "retrieval augmented generation",
+      "retrieval-augmented",
+      "retrieval-augmented generation"
+     ],
+     "role": "primary"
+    },
+    "long_context": {
+     "score": 9.0,
+     "matched": [
+      "context compression"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 24.4,
+   "insight": "核心创新在于奖励设计——将答案质量和压缩率统一为单一反馈信号，避免了多目标优化的权衡问题。但关键缺陷是：文档级推理的假设过强，实际RAG中相关证据常跨越多文档，压缩时易割裂信息链；论文未披露不同压缩率下答案质量的衰减曲线，\"competitive performance\"可能掩盖了压缩到极限时的显著性能崖。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现、实验覆盖面广，但核心假设（文档独立性）与RAG实践脱节，性能声称缺乏细致消融证据",
    "first_seen": "2026-12-10"
   },
   {
@@ -413,58 +621,9 @@
     }
    },
    "score": 24.0,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "id": "2612.03679",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
-   "abstract": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression framework that optimizes this triad of objectives through a tailored reward design and document-level inference. LEAN undergoes supervised warm-up to establish an evidence-aware policy and achieves a favorable balance through goal-aligned reinforcement learning, which employs answer quality and compression rate as a unified feedback signal. Empirical evaluations across various setups show that LEAN consistently achieves competitive RAG performance with high compression rates and extremely low compression latency compared to major baselines. Notably, these benefits become more evident as retrieval depth increases, as it discards a large portion of irrelevant content while maintaining essential cues. Furthermore, evidence-level analyses demonstrate LEAN's capacity to discriminate between supporting evidence and misleading distractors in noise-intensive environments. Our code and model are available at https://github.com/dltmddbs100/LEAN.",
-   "url": "https://huggingface.co/papers/2612.03679",
-   "date": "2026-12-10",
-   "authors": [
-    "Seungyoon Lee",
-    "Seongtae Hong",
-    "Sungbin Han",
-    "Jungseob Lee",
-    "Chanjun Park",
-    "Heuiseok Lim"
-   ],
-   "categories": [],
-   "upvotes": 1,
-   "num_comments": 1,
-   "github_repo": "https://github.com/dltmddbs100/LEAN",
-   "project_page": "",
-   "arxiv_url": "https://arxiv.org/abs/2612.03679",
-   "also_in": [],
-   "dims": [
-    "rag",
-    "long_context"
-   ],
-   "primary_dims": [
-    "rag",
-    "long_context"
-   ],
-   "dim_detail": {
-    "rag": {
-     "score": 9.0,
-     "matched": [
-      "retrieval augmented generation",
-      "retrieval-augmented",
-      "retrieval-augmented generation"
-     ],
-     "role": "primary"
-    },
-    "long_context": {
-     "score": 9.0,
-     "matched": [
-      "context compression"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 24.0,
+   "insight": "核心创新在于分离工作记忆与证据记忆的职能，但关键问题被掩盖了：query-dependent检索如何在长序列中保证找到真正相关帧？实验仅在RMBench单一基准验证，未见跨域泛化或长度极限测试。15.8点提升看似显著，但对比基线的具体内存机制设计差异未清楚说明，难以判断收益是来自架构本身还是容量增加。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现但检索机制的有效性验证不足；实验深度单一；改进数字缺乏细粒度对照分析",
    "first_seen": "2026-12-10"
   },
   {
@@ -509,6 +668,63 @@
     }
    },
    "score": 21.0,
+   "insight": "核心创新是**离线训练ranker避免目标模型参与**，但这反而暴露了真问题：chunk-level独立评分本身就很难捕捉证据的相互依赖性。论文用「state-dependent」掩盖了ranker仍在局部优化，只是把依赖关系从attention转移到训练数据的oracle preference上——这能否真正替代在线attention仍无定论。速度收益主要来自剪枝而非选择算法本身。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现，实验覆盖广，但缺少与在线选择器的直接对比及oracle质量分析。ranker泛化性未充分验证。",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "2612.14415",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
+   "abstract": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking and +19.33 over LLMLingua-2 at identical token counts; the gains hold on a 14B decoder. Removing one link at equal bytes costs 10.6-15.6 F1 across MuSiQue, HotpotQA, and 2WikiMultiHopQA. Reusing the index across queries makes end-to-end serving 1.16-1.84x faster than full context.",
+   "url": "https://huggingface.co/papers/2612.14415",
+   "date": "2026-12-10",
+   "authors": [
+    "Xingjian Zhang"
+   ],
+   "categories": [],
+   "upvotes": 2,
+   "num_comments": 2,
+   "github_repo": "",
+   "project_page": "",
+   "arxiv_url": "https://arxiv.org/abs/2612.14415",
+   "also_in": [
+    "cs.CL"
+   ],
+   "dims": [
+    "search",
+    "long_context"
+   ],
+   "primary_dims": [
+    "search",
+    "long_context"
+   ],
+   "dim_detail": {
+    "search": {
+     "score": 2.0,
+     "matched": [
+      "multi hop",
+      "multi-hop"
+     ],
+     "role": "primary"
+    },
+    "long_context": {
+     "score": 12.0,
+     "matched": [
+      "kv cache",
+      "long context",
+      "long-context",
+      "prompt compression"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 20.4,
+   "insight": "核心洞察被隐没在实验设计里：独立评分证据片段时，即使保留90.5%的金标记，完整证据链的保留率仅27%，说明长链推理的脆弱性不在单token重要性，而在链的**拓扑结构**。ProofKV通过显式构建完整链而非贪心压缩，在512token预算下达到46%的完整链率，但这个数字仍然意味着一半问题无法得到完整证据支撑——改进空间巨大，也暴露了现有长文本模型对结构化推理的根本适配不足。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现、对比充分，但完整链率仍偏低，实际可用性需更多验证",
    "first_seen": "2026-12-10"
   },
   {
@@ -661,57 +877,6 @@
       "long context",
       "long-context",
       "sliding window"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 19.0,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "id": "2612.14415",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
-   "abstract": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking and +19.33 over LLMLingua-2 at identical token counts; the gains hold on a 14B decoder. Removing one link at equal bytes costs 10.6-15.6 F1 across MuSiQue, HotpotQA, and 2WikiMultiHopQA. Reusing the index across queries makes end-to-end serving 1.16-1.84x faster than full context.",
-   "url": "https://huggingface.co/papers/2612.14415",
-   "date": "2026-12-10",
-   "authors": [
-    "Xingjian Zhang"
-   ],
-   "categories": [],
-   "upvotes": 0,
-   "num_comments": 1,
-   "github_repo": "",
-   "project_page": "",
-   "arxiv_url": "https://arxiv.org/abs/2612.14415",
-   "also_in": [
-    "cs.CL"
-   ],
-   "dims": [
-    "search",
-    "long_context"
-   ],
-   "primary_dims": [
-    "search",
-    "long_context"
-   ],
-   "dim_detail": {
-    "search": {
-     "score": 2.0,
-     "matched": [
-      "multi hop",
-      "multi-hop"
-     ],
-     "role": "primary"
-    },
-    "long_context": {
-     "score": 12.0,
-     "matched": [
-      "kv cache",
-      "long context",
-      "long-context",
-      "prompt compression"
      ],
      "role": "primary"
     }
@@ -987,8 +1152,8 @@
     "Xingjian Zhang"
    ],
    "categories": [],
-   "upvotes": 0,
-   "num_comments": 1,
+   "upvotes": 3,
+   "num_comments": 2,
    "github_repo": "https://github.com/XingjianZhang-dev/AuthorityKV",
    "project_page": "",
    "arxiv_url": "https://arxiv.org/abs/2612.14376",
@@ -1010,7 +1175,7 @@
      "role": "primary"
     }
    },
-   "score": 12.0,
+   "score": 13.7,
    "first_seen": "2026-12-10"
   },
   {
@@ -1151,8 +1316,8 @@
     "Jing Lyu"
    ],
    "categories": [],
-   "upvotes": 41,
-   "num_comments": 1,
+   "upvotes": 54,
+   "num_comments": 2,
    "github_repo": "https://github.com/Tencent/WeMM-Embedding",
    "project_page": "",
    "arxiv_url": "https://arxiv.org/abs/2612.15097",
@@ -1177,6 +1342,51 @@
     }
    },
    "score": 12.0,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "2612.01540",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents",
+   "abstract": "Biomedical software can pass its tests and still produce a scientifically invalid result. Existing benchmarks offer limited coverage of this failure mode. Coding tasks drawn from public pull requests may expose solutions during pretraining, while biomedical agent benchmarks rarely test repository-level changes across languages against independent checks of scientific correctness. We introduce MedSWE-Bench, a benchmark of 81 feature-level tasks drawn from 33 open-source repositories across eight biomedical domains and eight programming languages. We construct the tasks with MedCarve, a multi-agent framework that derives tasks from repository source code, omits governing formulas from prompts, and tests whether hidden checks catch plausible scientific errors. Agents work in offline containers with repository history removed. Of the six reasoning models evaluated, GPT-6.2 Sol and Claude Fable 5 achieved the highest solve rates at 49.4% and 45.7%, respectively. All six models failed on 27 of the 81 tasks (33.3%). The two proprietary models averaged 3.1 times the solve rate of the four open-source models, which used 27 times as many prompt tokens per verified solution. Agents attempted to recover reference code in 75.1% of runs. An audit of 359 genuine failures found that 86.1% arose when agents misidentified a scientific requirement or implemented it incorrectly. More than 80% of patches in each of these two categories passed the agents' own tests, showing how a local test can reproduce the same scientific mistake as the code it checks.",
+   "url": "https://huggingface.co/papers/2612.01540",
+   "date": "2026-12-10",
+   "authors": [
+    "Zhaoyang Zhu",
+    "Sicong Li",
+    "Zihan Liao",
+    "Luyao Ma",
+    "Zhihua Zhang",
+    "Lei Liu",
+    "Yue Shen",
+    "Jian Wang",
+    "Jinjie Gu"
+   ],
+   "categories": [],
+   "upvotes": 17,
+   "num_comments": 2,
+   "github_repo": "",
+   "project_page": "",
+   "arxiv_url": "https://arxiv.org/abs/2612.01540",
+   "also_in": [],
+   "dims": [
+    "multi_agent"
+   ],
+   "primary_dims": [
+    "multi_agent"
+   ],
+   "dim_detail": {
+    "multi_agent": {
+     "score": 4.0,
+     "matched": [
+      "agent framework",
+      "multi-agent"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 11.1,
    "first_seen": "2026-12-10"
   },
   {
@@ -1219,51 +1429,6 @@
      "matched": [
       "long context",
       "long-context"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 11.0,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "id": "2612.01540",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents",
-   "abstract": "Biomedical software can pass its tests and still produce a scientifically invalid result. Existing benchmarks offer limited coverage of this failure mode. Coding tasks drawn from public pull requests may expose solutions during pretraining, while biomedical agent benchmarks rarely test repository-level changes across languages against independent checks of scientific correctness. We introduce MedSWE-Bench, a benchmark of 81 feature-level tasks drawn from 33 open-source repositories across eight biomedical domains and eight programming languages. We construct the tasks with MedCarve, a multi-agent framework that derives tasks from repository source code, omits governing formulas from prompts, and tests whether hidden checks catch plausible scientific errors. Agents work in offline containers with repository history removed. Of the six reasoning models evaluated, GPT-6.2 Sol and Claude Fable 5 achieved the highest solve rates at 49.4% and 45.7%, respectively. All six models failed on 27 of the 81 tasks (33.3%). The two proprietary models averaged 3.1 times the solve rate of the four open-source models, which used 27 times as many prompt tokens per verified solution. Agents attempted to recover reference code in 75.1% of runs. An audit of 359 genuine failures found that 86.1% arose when agents misidentified a scientific requirement or implemented it incorrectly. More than 80% of patches in each of these two categories passed the agents' own tests, showing how a local test can reproduce the same scientific mistake as the code it checks.",
-   "url": "https://huggingface.co/papers/2612.01540",
-   "date": "2026-12-10",
-   "authors": [
-    "Zhaoyang Zhu",
-    "Sicong Li",
-    "Zihan Liao",
-    "Luyao Ma",
-    "Zhihua Zhang",
-    "Lei Liu",
-    "Yue Shen",
-    "Jian Wang",
-    "Jinjie Gu"
-   ],
-   "categories": [],
-   "upvotes": 16,
-   "num_comments": 1,
-   "github_repo": "",
-   "project_page": "",
-   "arxiv_url": "https://arxiv.org/abs/2612.01540",
-   "also_in": [],
-   "dims": [
-    "multi_agent"
-   ],
-   "primary_dims": [
-    "multi_agent"
-   ],
-   "dim_detail": {
-    "multi_agent": {
-     "score": 4.0,
-     "matched": [
-      "agent framework",
-      "multi-agent"
      ],
      "role": "primary"
     }
@@ -1321,7 +1486,7 @@
     "Tardelli Ronan Coelho Stekel"
    ],
    "categories": [],
-   "upvotes": 2,
+   "upvotes": 3,
    "num_comments": 2,
    "github_repo": "https://github.com/tardellirs/dozero-embed",
    "project_page": "https://huggingface.co/collections/tardellirs/dozero-tiny-portuguese-embeddings-6b15d36c1921e6cad792ff42",
@@ -1352,7 +1517,7 @@
      "role": "modifier"
     }
    },
-   "score": 10.3,
+   "score": 10.6,
    "first_seen": "2026-12-10"
   },
   {
@@ -3847,6 +4012,57 @@
    "first_seen": "2026-12-09"
   },
   {
+   "id": "2612.10395",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents",
+   "abstract": "AutoResearch Arena benchmarks end-to-end computational research using shared task specifications and adapters that preserve each agent framework's native workflow. Unlike evaluations that rely heavily on fixed baselines, our suite includes four from-scratch tasks and one with PPO starter code, preserving each framework's native workflow. The benchmark reports final-artifact scores, trajectories from logged measurements, and six-dimensional process assessments grounded in plans, experiment traces, reports, and execution logs. Across seven frameworks and four model configurations, 125 of 140 evaluation conditions yielded valid task scores. Where scores were comparable, the leading framework varied by task and model. An audit of one run uncovered an unsupported sensitivity claim and a change to the final estimator with no recorded retest. Separate measurement audits found that trajectory metrics were sensitive to logging choices and that agreement between two judges varied by process dimension. Code and benchmark results are available in the GitHub repository and on the live leaderboard.",
+   "url": "https://huggingface.co/papers/2612.10395",
+   "date": "2026-12-09",
+   "authors": [
+    "Jianbiao He",
+    "Dawei Wang",
+    "Ruofeng Yang",
+    "Haoyuan Hu",
+    "Mengru Wang",
+    "Haifeng Bai",
+    "Lei Yang",
+    "Linyi Yang"
+   ],
+   "categories": [],
+   "upvotes": 20,
+   "num_comments": 3,
+   "github_repo": "https://github.com/agentos-openlab/researchclaweval-arena",
+   "project_page": "https://betterrrrr.github.io/researchclaweval-arena/leaderboard/",
+   "arxiv_url": "https://arxiv.org/abs/2612.10395",
+   "also_in": [],
+   "dims": [
+    "multi_agent",
+    "eval"
+   ],
+   "primary_dims": [
+    "multi_agent"
+   ],
+   "dim_detail": {
+    "multi_agent": {
+     "score": 3.0,
+     "matched": [
+      "agent framework"
+     ],
+     "role": "primary"
+    },
+    "eval": {
+     "score": 0.9,
+     "matched": [
+      "leaderboard"
+     ],
+     "role": "modifier"
+    }
+   },
+   "score": 11.4,
+   "first_seen": "2026-12-09"
+  },
+  {
    "id": "2612.11533",
    "source": "hf_daily",
    "source_name": "HF Daily",
@@ -3929,57 +4145,6 @@
     }
    },
    "score": 11.0,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "id": "2612.10395",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents",
-   "abstract": "AutoResearch Arena benchmarks end-to-end computational research using shared task specifications and adapters that preserve each agent framework's native workflow. Unlike evaluations that rely heavily on fixed baselines, our suite includes four from-scratch tasks and one with PPO starter code, preserving each framework's native workflow. The benchmark reports final-artifact scores, trajectories from logged measurements, and six-dimensional process assessments grounded in plans, experiment traces, reports, and execution logs. Across seven frameworks and four model configurations, 125 of 140 evaluation conditions yielded valid task scores. Where scores were comparable, the leading framework varied by task and model. An audit of one run uncovered an unsupported sensitivity claim and a change to the final estimator with no recorded retest. Separate measurement audits found that trajectory metrics were sensitive to logging choices and that agreement between two judges varied by process dimension. Code and benchmark results are available in the GitHub repository and on the live leaderboard.",
-   "url": "https://huggingface.co/papers/2612.10395",
-   "date": "2026-12-09",
-   "authors": [
-    "Jianbiao He",
-    "Dawei Wang",
-    "Ruofeng Yang",
-    "Haoyuan Hu",
-    "Mengru Wang",
-    "Haifeng Bai",
-    "Lei Yang",
-    "Linyi Yang"
-   ],
-   "categories": [],
-   "upvotes": 14,
-   "num_comments": 3,
-   "github_repo": "https://github.com/agentos-openlab/researchclaweval-arena",
-   "project_page": "https://betterrrrr.github.io/researchclaweval-arena/leaderboard/",
-   "arxiv_url": "https://arxiv.org/abs/2612.10395",
-   "also_in": [],
-   "dims": [
-    "multi_agent",
-    "eval"
-   ],
-   "primary_dims": [
-    "multi_agent"
-   ],
-   "dim_detail": {
-    "multi_agent": {
-     "score": 3.0,
-     "matched": [
-      "agent framework"
-     ],
-     "role": "primary"
-    },
-    "eval": {
-     "score": 0.9,
-     "matched": [
-      "leaderboard"
-     ],
-     "role": "modifier"
-    }
-   },
-   "score": 10.6,
    "first_seen": "2026-12-09"
   },
   {
@@ -6053,5 +6218,5 @@
    "first_seen": "2026-12-09"
   }
  ],
- "updated_at": "2026-12-10 16:58"
+ "updated_at": "2026-12-11 12:23"
 }

@@ -22,8 +22,8 @@
    ],
    "announce_type": "new",
    "also_in": [
-    "cs.IR",
-    "cs.AI"
+    "cs.AI",
+    "cs.IR"
    ],
    "dims": [
     "search",
@@ -56,7 +56,6 @@
    "score": 32.0,
    "insight": "架构名字豪华但缺实质验证。核心问题未解决：四层符号系统如何避免 flat lexical chunking 的失败，论文用 MTT 词汇函数和 CRT 同余索引包装了老问题。PubMedQA 评测数字被截断且未与基线对比，五模型消融也不清楚每层贡献度。多层符号操作的计算成本、实际检索效率、在真实 RAG 管道中的端到端收益都没测。",
    "confidence": "low",
-   "confidence_why": "方法可复现性低，核心指标未完整报告，缺乏与 baseline 的直接对比，工程复杂度与收益失衡",
    "first_seen": "2026-12-11"
   },
   {
@@ -105,9 +104,9 @@
     }
    },
    "score": 27.0,
-   "insight": "核心创新仅是在多模态模型上加了对象级内存库+稀疏检索，但真正的瓶颈——如何在开放世界视频中准确识别\"相关历史特征\"——被轻描淡写地甩给了\"任务条件引导\"。稀疏检索的相关性判断机制没有详细阐述，难以判断这套方案是否真正解决了记忆利用的困难案例，还是只是换了个存储形式。",
-   "confidence": "medium",
-   "confidence_why": "方法可复现但检索策略核心细节缺失，硬案例改进的来源（记忆质量vs融合设计）不清楚。",
+   "insight": "核心创新仅是在MLLM上接一个对象中心的记忆库加稀疏检索——这套路在视觉跟踪里早就有了。真实瓶颈被掩盖：作者没说明为什么现有MLLM的隐式时序建模失效，也没有消融实验对比\"记忆检索\"vs\"更长的上下文窗口\"的收益。自适应门控融合听起来合理，但从摘要看不出是关键组件还是微调。",
+   "confidence": "low",
+   "confidence_why": "方法本质是已知技术组合，缺乏对失效机制的诊断，消融设计不清晰",
    "first_seen": "2026-12-11"
   },
   {
@@ -145,9 +144,9 @@
     }
    },
    "score": 27.0,
-   "insight": "用RAG做few-shot示例选择本质上还是prompt engineering，与其说检索增强了生成，不如说稠密编码器的相似度匹配替代了随机抽样。第三名的成绩说明这套方法在低资源场景可行，但论文没有消融实验对比随机示例选择的基线，无法证明检索的实际收益。",
+   "insight": "用RAG做few-shot演示选择是合理的，但关键问题被掩盖了：XML vs CoNLL格式差异究竟来自prompt结构还是模型能力？第三名的成绩说明了什么——是方法天花板还是演示选择不当？论文没有消融实验区分这些，只展示了最优配置，这正是共享任务论文的常见问题。",
    "confidence": "low",
-   "confidence_why": "缺少ablation study验证RAG的必要性，结论依赖于单一排名而非对照实验",
+   "confidence_why": "缺乏消融实验，第三名成绩未与baseline对比分析，格式影响未隔离验证",
    "first_seen": "2026-12-11"
   },
   {
@@ -187,9 +186,9 @@
     }
    },
    "score": 21.0,
-   "insight": "核心创新是用固定大小的语义场替代KV缓存，但关键问题被掩盖了：orbital recall的磁盘I/O延迟未量化，实际推理速度对比缺失。在RULER基准上4M tokens性能从128K的87.1跌至82.4，衰减虽声称\"无法区分\"但已是5%，真实场景中频繁orbital recall的成本能否抵消内存收益成疑。",
+   "insight": "SGF通过离线轨道存储+动态召回规避了KV缓存的线性增长，但核心权衡被掩盖：固定大小的\"重力场\"必然丢弃信息，1M→4M的性能衰减虽声称\"不可区分\"，实则从86.3降至82.4；与微调模型(9B, 2T tokens)比较也暗示计算成本转移到磁盘I/O，真实推理速度和延迟数据缺失。",
    "confidence": "medium",
-   "confidence_why": "方法可复现但缺少延迟测试；性能数字清晰但长上下文衰减事实与声称有偏差",
+   "confidence_why": "性能指标详尽但缺少延迟/吞吐对比；磁盘召回成本未量化；未与同等参数量模型横向对比",
    "first_seen": "2026-12-11"
   },
   {
@@ -230,7 +229,6 @@
    "score": 21.0,
    "insight": "核心创新不在多智能体而在信息隔离：通过让LLM只处理结构化药物知识、完全隔离表达数据和标签，规避了LLM直接学习生物信号的陷阱。但0.35的相关系数在差异基因上仍算弱预测，且三个基准差异巨大（0.8444突兀），暗示任务异质性强、泛化能力存疑。教师审计流程的实际效果未量化对比。",
    "confidence": "medium",
-   "confidence_why": "方法可复现、实验充分，但结果不一致性大；关键创新点（信息隔离）的贡献度未ablation论证；预测精度本身有限",
    "first_seen": "2026-12-11"
   },
   {
@@ -290,9 +288,9 @@
     }
    },
    "score": 19.0,
-   "insight": "金融RAG中幻觉检测器的性能对上下文长度高度敏感，这才是真正的瓶颈——演示驱动的方法在短文本中表现好但长文本快速衰退，而GEPA等方法稳定性更优。论文用PHANTOM构造了填充位置变化的测试集来揭示这点，但没有深入解释为什么这种衰退会发生，以及金融领域特有的推理逻辑（如数值对比、时间序列）是否需要专门设计。",
-   "confidence": "medium",
-   "confidence_why": "方法充分对比、benchmark构造完整，但对长上下文衰退原因的机制分析不足，实践指导有限",
+   "insight": "金融RAG中幻觉检测器的性能对上下文长度极度敏感——演示驱动的方法在短文本中表现好但长文本中严重衰退，而GEPA等方法稳定性更强。这暴露了现有检测器本质上是短文本优化的产物，金融应用的真实瓶颈不在检测算法本身，而在能否应对数百页财务文件的鲁棒性。",
+   "confidence": "high",
+   "confidence_why": "构建了金融特定基准FinDER-HD和长文本基准PHANTOM，系统性测试了关键变量（文本长度、证据位置、文件类型），实验设计充分，结论有明确数据支撑。",
    "first_seen": "2026-12-11"
   },
   {
@@ -334,7 +332,6 @@
    "score": 18.0,
    "insight": "核心洞察被包装得很深：长上下文下单样本优化的噪声问题，本质上是梯度估计方差过高。MEMO用频率过滤和误差累积来模拟动量，但这套机制能否真正捕捉长文本中的系统性错误模式，还是只是在噪声中找规律？1-4%的收益在Oolong基准上意义有限，特别是没有对比单纯增加批量大小（如分片处理）的成本-效益分析。",
    "confidence": "medium",
-   "confidence_why": "方法可复现但缺乏理论支撑；改进幅度边际且基准单一；未排除简单基线",
    "first_seen": "2026-12-11"
   },
   {
@@ -375,9 +372,9 @@
     }
    },
    "score": 18.0,
-   "insight": "论文用量子态编码关系信息、声称超越经典内存界限，但关键问题被掩盖：64人场景下0.965精度对应的\"经典上界\"如何得出？任务人为设计、只测单次查询、无对比实际transformer长文本检索性能。量子系统噪声与纠错成本未量化，\"百万token拟合数十逻辑比特\"的推外推缺乏实验支撑。这是概念验证而非可用方案。",
-   "confidence": "low",
-   "confidence_why": "经典对标不清、任务过度简化、缺乏实际baseline对比、扩展性论证基于理论推断",
+   "insight": "论文用量子态存储关系信息来突破经典内存容量限制，但核心问题被掩盖了：量子读出的\"自然语言答案\"实际上依赖冻结语言模型的推理，而非量子存储本身提供答案。真正的瓶颈不是存储容量（经典检索增强也能做到），而是量子读出能否给出任意复杂查询的答案——论文只在受控的关系任务上验证，远未触及通用长上下文的难点。",
+   "confidence": "medium",
+   "confidence_why": "实验在受控场景成功但泛化性未知；量子与语言模型的真实协同机制不清晰；缺少与现代检索方法的直接对比",
    "first_seen": "2026-12-11"
   },
   {
@@ -428,7 +425,59 @@
    "score": 17.0,
    "insight": "多语言指令数据合成的真正瓶颈不在单个样本质量，而在跨语言任务覆盖的不对称性——论文用四智能体循环反馈解决这点值得关注，但盲评只涉及十位语言专家，样本量偏小；更关键的是，8%的质量提升幅度相对于引入的系统复杂度是否足够经济，论文未有成本-收益分析。",
    "confidence": "medium",
-   "confidence_why": "方法可复现性好，但盲评规模小（N=10专家），缺乏对比基线的充分细节和成本分析",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2612.16984",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Can Coding Agents Build Search Engines?",
+   "abstract": "Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.",
+   "url": "https://huggingface.co/papers/2612.16984",
+   "date": "2026-12-11",
+   "authors": [
+    "Jianlyu Chen",
+    "Bingyu Yan",
+    "Haoran Jin",
+    "Niklas Muennighoff",
+    "Jianjin Zhang",
+    "Nan Wang",
+    "Jiahao Wang",
+    "Lei Xiong",
+    "Siqi Bao",
+    "Chaozhuo Li",
+    "Qiwei Ye",
+    "Defu Lian"
+   ],
+   "categories": [],
+   "upvotes": 25,
+   "num_comments": 2,
+   "github_repo": "https://github.com/VectorSpaceLab/Search-Engine-Bench",
+   "project_page": "https://search-engine-bench.github.io",
+   "arxiv_url": "https://arxiv.org/abs/2612.16984",
+   "also_in": [
+    "cs.AI",
+    "cs.IR",
+    "cs.CL"
+   ],
+   "dims": [
+    "rag"
+   ],
+   "primary_dims": [
+    "rag"
+   ],
+   "dim_detail": {
+    "rag": {
+     "score": 9.0,
+     "matched": [
+      "retrieval augmented generation",
+      "retrieval-augmented",
+      "retrieval-augmented generation"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 17.0,
    "first_seen": "2026-12-11"
   },
   {
@@ -518,59 +567,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "id": "2612.16984",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "Can Coding Agents Build Search Engines?",
-   "abstract": "Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.",
-   "url": "https://huggingface.co/papers/2612.16984",
-   "date": "2026-12-11",
-   "authors": [
-    "Jianlyu Chen",
-    "Bingyu Yan",
-    "Haoran Jin",
-    "Niklas Muennighoff",
-    "Jianjin Zhang",
-    "Nan Wang",
-    "Jiahao Wang",
-    "Lei Xiong",
-    "Siqi Bao",
-    "Chaozhuo Li",
-    "Qiwei Ye",
-    "Defu Lian"
-   ],
-   "categories": [],
-   "upvotes": 4,
-   "num_comments": 1,
-   "github_repo": "https://github.com/VectorSpaceLab/Search-Engine-Bench",
-   "project_page": "https://search-engine-bench.github.io",
-   "arxiv_url": "https://arxiv.org/abs/2612.16984",
-   "also_in": [
-    "cs.IR",
-    "cs.CL",
-    "cs.AI"
-   ],
-   "dims": [
-    "rag"
-   ],
-   "primary_dims": [
-    "rag"
-   ],
-   "dim_detail": {
-    "rag": {
-     "score": 9.0,
-     "matched": [
-      "retrieval augmented generation",
-      "retrieval-augmented",
-      "retrieval-augmented generation"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 14.0,
-   "first_seen": "2026-12-11"
-  },
-  {
    "id": "2612.16864",
    "source": "arxiv",
    "source_name": "cs.AI",
@@ -618,6 +614,53 @@
       "long context",
       "long-context",
       "sparse attention"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 14.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2612.14377",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+   "abstract": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
+   "url": "https://huggingface.co/papers/2612.14377",
+   "date": "2026-12-11",
+   "authors": [
+    "Zetian Song",
+    "Yijin Wang",
+    "Qize Yu",
+    "Yue Chen",
+    "Minghua He",
+    "Wenxuan Song",
+    "Hongming Chen",
+    "Yan Qin",
+    "Lianrui Fan",
+    "Haocheng Tang",
+    "Lihui Niu",
+    "Shiyu Huang"
+   ],
+   "categories": [],
+   "upvotes": 25,
+   "num_comments": 0,
+   "github_repo": "https://github.com/kaname-madoka18/MobileRUA",
+   "project_page": "https://kaname-madoka18.github.io/mobilerua-page/",
+   "arxiv_url": "https://arxiv.org/abs/2612.14377",
+   "also_in": [],
+   "dims": [
+    "multi_agent"
+   ],
+   "primary_dims": [
+    "multi_agent"
+   ],
+   "dim_detail": {
+    "multi_agent": {
+     "score": 6.0,
+     "matched": [
+      "agent framework"
      ],
      "role": "primary"
     }
@@ -734,50 +777,51 @@
    "first_seen": "2026-12-11"
   },
   {
-   "id": "2612.14377",
+   "id": "2612.13730",
    "source": "hf_daily",
    "source_name": "HF Daily",
-   "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
-   "abstract": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
-   "url": "https://huggingface.co/papers/2612.14377",
+   "title": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning",
+   "abstract": "Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE execution. KT-FT combines a layout-aware memory engine with skew-tolerant scheduling to eliminate repacking overheads, sustain efficient CPU execution, and avoid out-of-memory failures at long context lengths. To further improve utility under tight GPU memory budgets, KT-FT introduces LoRA Experts, which use residual VRAM to accelerate convergence and improve final model quality. Across frontier MoE models, KT-FT delivers 4.0 to 16.1 times the fine-tuning throughput of prior offloading systems and scales to 128K-token contexts without OOMs. It also enables the fine-tuning of the 671B-parameter DeepSeek model with a 2K-token context in BF16 precision using merely 10 GB of GPU VRAM alongside the host CPU. As a drop-in backend for existing fine-tuning stacks, KT-FT has already seen adoption in open-source communities, small- and medium-sized enterprises, and foundation-model teams, making privacy-preserving adaptation of trillion-parameter MoE models practical and cost-effective.",
+   "url": "https://huggingface.co/papers/2612.13730",
    "date": "2026-12-11",
    "authors": [
-    "Zetian Song",
-    "Yijin Wang",
-    "Qize Yu",
-    "Yue Chen",
-    "Minghua He",
-    "Wenxuan Song",
-    "Hongming Chen",
-    "Yan Qin",
-    "Lianrui Fan",
-    "Haocheng Tang",
-    "Lihui Niu",
-    "Shiyu Huang"
+    "Peilin Li",
+    "Xingxing Hao",
+    "Hongtao Chen",
+    "Weiyu Xie",
+    "Yaowei Zheng",
+    "Bowen Wu",
+    "Yujie Yang",
+    "Huanming Shen",
+    "Qingliang Ou",
+    "Boxin Zhang",
+    "Jingqi Tang",
+    "Ziwei Yuan"
    ],
    "categories": [],
-   "upvotes": 12,
-   "num_comments": 0,
-   "github_repo": "https://github.com/kaname-madoka18/MobileRUA",
-   "project_page": "https://kaname-madoka18.github.io/mobilerua-page/",
-   "arxiv_url": "https://arxiv.org/abs/2612.14377",
+   "upvotes": 14,
+   "num_comments": 2,
+   "github_repo": "https://github.com/kvcache-ai/ktransformers",
+   "project_page": "",
+   "arxiv_url": "https://arxiv.org/abs/2612.13730",
    "also_in": [],
    "dims": [
-    "multi_agent"
+    "long_context"
    ],
    "primary_dims": [
-    "multi_agent"
+    "long_context"
    ],
    "dim_detail": {
-    "multi_agent": {
+    "long_context": {
      "score": 6.0,
      "matched": [
-      "agent framework"
+      "long context",
+      "long-context"
      ],
      "role": "primary"
     }
    },
-   "score": 12.5,
+   "score": 12.7,
    "first_seen": "2026-12-11"
   },
   {
@@ -901,6 +945,47 @@
     }
    },
    "score": 11.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2612.15230",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+   "abstract": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering complicate failure attribution, and long, noisy execution trajectories make edit effects difficult to predict. We introduce SearchEvo, comprising two components: (1) a seven-layer decomposition that separates three Locked Evaluation Layers (sandbox, zero-cache gateway, and judge) from four causally ordered Evolvable Execution Layers (retrieval tools, evidence memory, loop control, and research planning); and (2) an evolution loop restricted to practice tasks that performs bottom-up diagnosis from judge-independent execution signals, applies ledger-guided single-layer edits, and filters candidates via a three-state acceptance gate. We evaluate SearchEvo on DRACO, ResearchRubrics, BrowseComp, and WideSearch using frozen DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen3.5-9B backbones. SearchEvo outperforms six external harnesses across model scales, improving DRACO scores by up to 10.1 points over the strongest external baseline, reducing tool calls by a factor of up to 6.9, and lowering end-to-end cost by up to 57%. Under uncapped evolution, DeepSeek-V4.1-Flash-1017 reaches 82.4 on ResearchRubrics and 88.3% accuracy on the full BrowseComp benchmark. These gains also generalize to unseen tasks. Harnesses evolved solely on the DRACO practice set transfer unchanged to ResearchRubrics, yielding zero-shot gains of up to 15.9 points.",
+   "url": "https://huggingface.co/papers/2612.15230",
+   "date": "2026-12-11",
+   "authors": [
+    "Xikai Liu",
+    "Chunyang Li",
+    "Yingxin Li",
+    "Kaiyu Jiang",
+    "Bin Wen",
+    "Tingting Gao"
+   ],
+   "categories": [],
+   "upvotes": 24,
+   "num_comments": 1,
+   "github_repo": "",
+   "project_page": "https://searchevo-ai.github.io/?theme=ink-v-dusk&lang=en",
+   "arxiv_url": "https://arxiv.org/abs/2612.15230",
+   "also_in": [],
+   "dims": [
+    "search"
+   ],
+   "primary_dims": [
+    "search"
+   ],
+   "dim_detail": {
+    "search": {
+     "score": 3.0,
+     "matched": [
+      "search agent"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 10.9,
    "first_seen": "2026-12-11"
   },
   {
@@ -1094,6 +1179,63 @@
     }
    },
    "score": 9.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2611.40844",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+   "abstract": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchmarks for LLM personalization lack real user data spanning extended periods across various domains in real-world agentic settings, and typically reduce personalization to simplified tasks such as recommendation and fact retrieval. We introduce JARVIS-Bench, a new benchmark for evaluating personal intelligence agents, curated from real users' daily traces and augmented with synthetic trajectory expansions grounded in implicit-preference insights from surveys and structured personas. Specifically, JARVIS-Bench is built from participants who contributed 28 to 44 days of multimodal self-tracking logs, structured personas, and a 100-question implicit-preference survey spanning eight domains. JARVIS-Bench supports four downstream task surfaces: Implicit Preference Reasoning, Proactive Help Prediction, Emotion-Aware Modeling, and Cross-Domain Transfer, all consumed through a single uniform event iterator and evaluation pipeline with long-horizon user memory. We benchmark 54 LLMs from 11 model families (e.g., GPT, Claude, Gemini, Qwen, Grok) across a five-condition input ladder, ranging from no memory to lifelong memory. Results show that memory and model scaling improve personalization, yet current frontier models remain far from robust personal intelligence within the population covered by our dataset.",
+   "url": "https://huggingface.co/papers/2611.40844",
+   "date": "2026-12-11",
+   "authors": [
+    "Weizhi Zhang",
+    "Wei-Chieh Huang",
+    "Yueqing Liang",
+    "Liwei Jiang",
+    "Zhengxiang Wang",
+    "Liangwei Yang",
+    "Zechen Li",
+    "Yuchen Wu",
+    "Haozhen Zhang",
+    "Yu Wang",
+    "Yuanchen Bei",
+    "Yue Zhou"
+   ],
+   "categories": [],
+   "upvotes": 0,
+   "num_comments": 1,
+   "github_repo": "",
+   "project_page": "https://agentmemoryworld.github.io/jarvis-bench/",
+   "arxiv_url": "https://arxiv.org/abs/2611.40844",
+   "also_in": [],
+   "dims": [
+    "memory",
+    "eval"
+   ],
+   "primary_dims": [
+    "memory"
+   ],
+   "dim_detail": {
+    "memory": {
+     "score": 5.0,
+     "matched": [
+      "lifelong memory",
+      "memory",
+      "personalization"
+     ],
+     "role": "primary"
+    },
+    "eval": {
+     "score": 0.9,
+     "matched": [
+      "new benchmark"
+     ],
+     "role": "modifier"
+    }
+   },
+   "score": 8.9,
    "first_seen": "2026-12-11"
   },
   {
@@ -1422,8 +1564,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.LG",
-    "cs.AI"
+    "cs.AI",
+    "cs.LG"
    ],
    "dims": [
     "agent_rl"
@@ -1782,8 +1924,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.LG",
-    "cs.AI"
+    "cs.AI",
+    "cs.LG"
    ],
    "dims": [
     "memory"
@@ -1869,8 +2011,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.IR",
-    "cs.AI"
+    "cs.AI",
+    "cs.IR"
    ],
    "dims": [
     "search"
@@ -1913,8 +2055,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.LG",
-    "cs.AI"
+    "cs.AI",
+    "cs.LG"
    ],
    "dims": [
     "multi_agent"
@@ -2355,8 +2497,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.LG",
-    "cs.AI"
+    "cs.AI",
+    "cs.LG"
    ],
    "dims": [
     "agent_rl"
@@ -2426,7 +2568,6 @@
    "score": 32.3,
    "insight": "核心创新是让KV缓存成为可学习的递归状态而非被动积累，通过窗口边界处的动态重评估实现亚线性增长。但实验只在单一模型（Qwen3-4B）和特定任务（RLVR）上验证，缺乏跨架构泛化性证据；对比基线（DMS、MemAgent）的选择也相对保守，未与更强的压缩方法对标。性能提升主要来自显存优化而非记忆质量本身。",
    "confidence": "medium",
-   "confidence_why": "方法可复现且有理论基础，但验证范围窄、对标不充分、实际收益的本质未充分剖析",
    "first_seen": "2026-12-10"
   },
   {
@@ -2790,7 +2931,7 @@
     "Heuiseok Lim"
    ],
    "categories": [],
-   "upvotes": 2,
+   "upvotes": 3,
    "num_comments": 2,
    "github_repo": "https://github.com/dltmddbs100/LEAN",
    "project_page": "",
@@ -2822,10 +2963,9 @@
      "role": "primary"
     }
    },
-   "score": 24.4,
+   "score": 24.7,
    "insight": "核心创新在于目标对齐的奖励设计（answer quality + compression rate联合信号），但实验缺乏对\"goal alignment\"的直接消融——无法确认这种联合奖励相比独立优化两个目标的真实收益。压缩延迟改进令人瞩目，然而与LLM baseline的对比可能不够公平（LLM通常未针对延迟优化），削弱了\"lightweight\"的相对价值主张。",
    "confidence": "medium",
-   "confidence_why": "方法论清晰可复现，但关键设计选择（联合奖励）的有效性证据不足；对比baseline选择存疑",
    "first_seen": "2026-12-10"
   },
   {
@@ -2970,7 +3110,6 @@
    "score": 20.4,
    "insight": "核心洞察被掩盖在实验设计里：即使保留90.5%的金标证据token，独立评分仍只达14.3 F1，说明multi-hop QA的真正瓶颈不是token稀缺而是**链的完整性约束**。ProofKV通过显式构建证据链才解决这个问题，但方法依赖离线链索引和小规模评分器，实际部署时链的自动识别和组合成本未被讨论，generalization到无标注数据集的能力也未验证。",
    "confidence": "medium",
-   "confidence_why": "方法可复现，MuSiQue实验充分，但链索引构造的自动化程度和开放域应用的可行性证据不足",
    "first_seen": "2026-12-10"
   },
   {
@@ -3560,7 +3699,7 @@
     "Jing Lyu"
    ],
    "categories": [],
-   "upvotes": 55,
+   "upvotes": 58,
    "num_comments": 2,
    "github_repo": "https://github.com/Tencent/WeMM-Embedding",
    "project_page": "",
@@ -8459,5 +8598,5 @@
    "first_seen": "2026-12-09"
   }
  ],
- "updated_at": "2026-12-11 13:20"
+ "updated_at": "2026-12-11 18:34"
 }

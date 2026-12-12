@@ -63,9 +63,9 @@
   }
  ],
  "stats": {
-  "total": 199,
+  "total": 200,
   "by_dim": {
-   "memory": 33,
+   "memory": 34,
    "search": 24,
    "rag": 43,
    "embedding": 23,
@@ -74,11 +74,11 @@
    "multi_agent": 16,
    "eval": 9
   },
-  "updated_at": "2026-12-11 18:34"
+  "updated_at": "2026-12-12 18:43"
  },
  "today": {
-  "date": "2026-12-11",
-  "count": 65
+  "date": "2026-12-12",
+  "count": 48
  },
- "archive_days": 3
+ "archive_days": 4
 }

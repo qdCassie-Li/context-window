@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-12",
+   "count": 48,
+   "has_digest": true,
+   "top": [
+    {
+     "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+     "url": "https://huggingface.co/papers/2612.10052"
+    },
+    {
+     "title": "A Four-Layer Neurosymbolic Hyperontology Architecture for Local Retrieval-Augmented Generation: Integrating Syntactic n-Grams, Soft Cosine Similarity, Meaning-Text Lexical Functions, and Arithmetic Congruence Indexing",
+     "url": "https://arxiv.org/abs/2612.16054"
+    },
+    {
+     "title": "Adaptive Memory-Augmented Large Multimodal Model for Unified Video Segmentation and Understanding",
+     "url": "https://arxiv.org/abs/2612.16148"
+    }
+   ]
+  },
+  {
    "date": "2026-12-11",
    "count": 65,
    "has_digest": true,
@@ -58,5 +77,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-11 18:34"
+ "updated_at": "2026-12-12 18:43"
 }

@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-13",
+   "count": 142,
+   "has_digest": true,
+   "top": [
+    {
+     "title": "Benchmarking Small Language Models for Legal Retrieval-Augmented Generation: Structural Validity, Citation Compliance, and Inference Efficiency",
+     "url": "https://arxiv.org/abs/2612.01130v2"
+    },
+    {
+     "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+     "url": "https://huggingface.co/papers/2612.10052"
+    },
+    {
+     "title": "A Four-Layer Neurosymbolic Hyperontology Architecture for Local Retrieval-Augmented Generation: Integrating Syntactic n-Grams, Soft Cosine Similarity, Meaning-Text Lexical Functions, and Arithmetic Congruence Indexing",
+     "url": "https://arxiv.org/abs/2612.16054v1"
+    }
+   ]
+  },
+  {
    "date": "2026-12-12",
    "count": 48,
    "has_digest": true,
@@ -77,5 +96,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-12 18:43"
+ "updated_at": "2026-12-13 16:51"
 }

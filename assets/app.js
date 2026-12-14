@@ -340,25 +340,36 @@
       return `<div class="sec-head"><h2>中文速递</h2><a href="#/">← 首页</a></div>
         <div class="empty">今日尚未生成速递。可能是未配置 LLM，或今日无 memory 维度论文。</div>`;
     }
-    const cards = list.map(it => {
+    const vCls = { '新范式': 'v-new', '增量': 'v-inc', '存疑': 'v-doubt' };
+    const order = { '新范式': 0, '存疑': 1, '增量': 2 };
+    const sorted = [...list].sort((a, b) =>
+      (order[a.brief.verdict] ?? 3) - (order[b.brief.verdict] ?? 3));
+    const vCount = {};
+    list.forEach(i => { const v = i.brief.verdict || '增量'; vCount[v] = (vCount[v] || 0) + 1; });
+
+    const cards = sorted.map(it => {
       const b = it.brief;
       const dims = chipDims(it.dims);
+      const v = b.verdict || '增量';
       return `<article class="brief">
         <div class="brief-h">
+          <span class="vtag ${vCls[v] || 'v-inc'}">${esc(v)}</span>
           <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(b.title_cn)}</a></h3>
           <span class="chip src">${esc(it.source_name)}</span>
         </div>
         <div class="brief-orig">${esc(it.title)}</div>
         <p class="brief-s">${esc(b.summary_cn)}</p>
-        ${b.why ? `<div class="brief-why"><b>值得看</b>${esc(b.why)}</div>` : ''}
+        ${b.why ? `<div class="brief-why ${vCls[v] || 'v-inc'}"><b>判断</b>${esc(b.why)}</div>` : ''}
         <div class="card-foot">${dims}<span style="margin-left:auto">${esc(it.date)}</span></div>
       </article>`;
     }).join('');
+    const vSummary = ['新范式', '存疑', '增量']
+      .filter(v => vCount[v]).map(v => `${v} ${vCount[v]}`).join(' · ');
     return `
     <div class="sec-head"><h2>中文速递 · ${esc(t.date)}</h2><a href="#/">← 首页</a></div>
     <p class="lede">聚焦 memory 方向的 ${list.length} 篇，中文标题 + 摘要转述。
       与「点睛」的分工：速递回答<b>这篇讲了什么</b>，点睛回答<b>这篇值不值得信</b>。
-      原题保留在下方，方便核对。</p>
+      按判断排序：<b>${vSummary}</b>。新范式与存疑排在前面，增量沉底。</p>
     <div class="brieflist">${cards}</div>`;
   }
 

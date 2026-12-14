@@ -226,3 +226,15 @@ main{max-width:var(--maxw);margin:0 auto;padding:30px 24px 60px}
 .brief-why{background:var(--accent-soft);border-radius:7px;padding:8px 12px;
   font-size:12.5px;line-height:1.7;color:var(--ink);margin-bottom:11px}
 .brief-why b{color:var(--accent);font-weight:600;margin-right:7px;font-size:11.5px}
+
+/* verdict 标签 */
+.vtag{font-size:11px;font-weight:600;padding:2px 9px;border-radius:5px;white-space:nowrap}
+.vtag.v-new{background:var(--ok-bg);color:var(--ok)}
+.vtag.v-doubt{background:var(--low-bg);color:var(--low)}
+.vtag.v-inc{background:var(--line-2);color:var(--ink-3)}
+.brief-why.v-new{background:var(--ok-bg)}
+.brief-why.v-new b{color:var(--ok)}
+.brief-why.v-doubt{background:var(--low-bg)}
+.brief-why.v-doubt b{color:var(--low)}
+.brief-why.v-inc{background:var(--line-2)}
+.brief-why.v-inc b{color:var(--ink-3)}

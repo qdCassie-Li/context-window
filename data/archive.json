@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-14",
+   "count": 62,
+   "has_digest": true,
+   "top": [
+    {
+     "title": "Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards",
+     "url": "https://arxiv.org/abs/2612.17422"
+    },
+    {
+     "title": "FitKV: Fitting the KV Cache Budget to Each Inputfor Long Context Inference",
+     "url": "https://arxiv.org/abs/2612.17470"
+    },
+    {
+     "title": "Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs",
+     "url": "https://arxiv.org/abs/2612.18616"
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "count": 142,
    "has_digest": true,
@@ -96,5 +115,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-13 16:51"
+ "updated_at": "2026-12-14 14:16"
 }

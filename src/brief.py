@@ -31,8 +31,11 @@ BRIEF_SYSTEM = """你在为一个中文 AI 研究速递写卡片。读者是研�
    · 专有名词保留英文（LoCoMo / τ²-bench / RLVR 不要翻）
    · 150–220 字
 
-3. why —— 一句话说明为什么值得看，或者不值得看。不超过 30 字。
-   如果只是增量改进，就说「增量，可暂缓」这类判断，不要硬吹。
+3. why —— 一句话判断，不超过 30 字。**必须给真实的取舍判断，不是夸奖**。
+   · 真正有新范式的：说出它打破的旧假设
+   · 只是增量/工程优化：直接说「增量」「工程向」，不要用「值得关注」「充分」这类空话
+   · 方法可疑或实验不足：指出缺口
+   禁止使用：值得关注、值得一看、效果显著、充分、有价值 等泛泛褒扬。
 
 只输出 JSON：{"title_cn": "...", "summary_cn": "...", "why": "..."}"""
 
@@ -60,14 +63,37 @@ def _parse(raw: str) -> dict | None:
     return None
 
 
-def run(items: list[dict], top_n: int = 10, focus_dims: tuple[str, ...] = ("memory",)) -> int:
+# 多模态标记词：命中则排到队尾（不硬排除——部分多模态记忆工作的方法仍然可借鉴）
+_MM_MARKS = (
+    "multimodal", "multi-modal", "omnimodal", "vision-language", "vlm",
+    "image", "images", "video", "videos", "visual", "pdf", "screenshot",
+    "gui", "audio", "speech", "3d",
+)
+
+
+def _is_multimodal(it: dict) -> bool:
+    blob = ((it.get("title") or "") + " " + (it.get("abstract") or "")).lower()
+    hits = sum(1 for m in _MM_MARKS if re.search(rf"(?<![a-z]){re.escape(m)}(?![a-z])", blob))
+    return hits >= 2
+
+
+def run(items: list[dict], top_n: int = 10, focus_dims: tuple[str, ...] = ("memory",),
+        prefer_text_only: bool = True) -> int:
     """为指定维度的论文生成中文速递，就地写入 item['brief']。"""
     cfg = _client_cfg()
     if not cfg:
         print("  [skip] 未配置 API Key，跳过中文速递")
         return 0
 
-    targets = [i for i in items if set(i.get("dims", [])) & set(focus_dims)][:top_n]
+    pool = [i for i in items if set(i.get("dims", [])) & set(focus_dims)]
+    if prefer_text_only:
+        text_only = [i for i in pool if not _is_multimodal(i)]
+        others = [i for i in pool if _is_multimodal(i)]
+        pool = text_only + others
+        n_mm = len(others)
+        if n_mm:
+            print(f"  [info] 候选 {len(pool)} 篇，其中 {n_mm} 篇含多模态，已排到队尾")
+    targets = pool[:top_n]
     if not targets:
         print(f"  [skip] 无 {'/'.join(focus_dims)} 维度论文")
         return 0

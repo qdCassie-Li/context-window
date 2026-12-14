@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import annotate  # noqa: E402
+import brief  # noqa: E402
 import build_catalog  # noqa: E402
 import classify  # noqa: E402
 import fetch_arxiv  # noqa: E402
@@ -79,6 +80,8 @@ def main() -> int:
     else:
         n = annotate.annotate_items(hits, rt.get("annotate_top_n", 12))
         print(f"  点睛完成 {n} 篇")
+        nb = brief.run(hits, top_n=rt.get("brief_top_n", 10))
+        print(f"  中文速递完成 {nb} 篇")
         digest = annotate.make_digest(hits, date)
 
     print("[5/5] 写产物")

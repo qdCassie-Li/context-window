@@ -330,11 +330,43 @@
       <article class="prose">${md2html(md)}</article>`;
   }
 
+
+  /* ---------- 中文速递 ---------- */
+  function viewBrief() {
+    const t = S.today;
+    if (!t) return `<div class="empty">今日暂无数据。</div>`;
+    const list = (t.items || []).filter(i => i.brief);
+    if (!list.length) {
+      return `<div class="sec-head"><h2>中文速递</h2><a href="#/">← 首页</a></div>
+        <div class="empty">今日尚未生成速递。可能是未配置 LLM，或今日无 memory 维度论文。</div>`;
+    }
+    const cards = list.map(it => {
+      const b = it.brief;
+      const dims = chipDims(it.dims);
+      return `<article class="brief">
+        <div class="brief-h">
+          <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(b.title_cn)}</a></h3>
+          <span class="chip src">${esc(it.source_name)}</span>
+        </div>
+        <div class="brief-orig">${esc(it.title)}</div>
+        <p class="brief-s">${esc(b.summary_cn)}</p>
+        ${b.why ? `<div class="brief-why"><b>值得看</b>${esc(b.why)}</div>` : ''}
+        <div class="card-foot">${dims}<span style="margin-left:auto">${esc(it.date)}</span></div>
+      </article>`;
+    }).join('');
+    return `
+    <div class="sec-head"><h2>中文速递 · ${esc(t.date)}</h2><a href="#/">← 首页</a></div>
+    <p class="lede">聚焦 memory 方向的 ${list.length} 篇，中文标题 + 摘要转述。
+      与「点睛」的分工：速递回答<b>这篇讲了什么</b>，点睛回答<b>这篇值不值得信</b>。
+      原题保留在下方，方便核对。</p>
+    <div class="brieflist">${cards}</div>`;
+  }
+
   /* ---------- 路由 ---------- */
   const routes = {
     '': viewHome, '/': viewHome, '/papers': viewPapers,
     '/daily': viewDaily, '/dims': viewDims, '/archive': viewArchive,
-    '/data': viewData, '/benchmarks': viewBench, '/learn': viewLearn,
+    '/data': viewData, '/benchmarks': viewBench, '/learn': viewLearn, '/brief': viewBrief,
   };
 
   function render() {

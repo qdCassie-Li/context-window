@@ -73,5 +73,7 @@ runtime:
   max_papers_per_day: 400
   # 送去 LLM 点睛的篇数
   annotate_top_n: 12
+  # 生成中文速递的篇数（聚焦 memory 维度）
+  brief_top_n: 10
   # 归档保留天数（0 = 永久）
   archive_retention_days: 0

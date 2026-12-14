@@ -1,37 +1,9 @@
 {
  "date": "2026-12-14",
- "generated_at": "2026-12-14 14:30",
- "digest": "看到这组条目，主线相当清晰：**长上下文LLM推理中的KV缓存管理正在从单一的\"保留什么\"问题演变为多维度的\"如何组织和理解\"问题**。\n\nFitKV、Treecode Attention、MFlashKV 等方法都在争夺同一个资源瓶颈——显存带宽。它们的共同观察是：每个输入的缓存需求差异巨大，统一预算既浪费又低效。但更有趣的转变出现在 ProofKV 和 R3Trace 中：它们指出简单的token级评分不足以捕捉**证据链的完整性**。多跳问答需要保护整条推理路径，而不仅仅是单个高分token。再加上 SEISMOS 对语义分块的反思、HarnessKG 对持久化记忆结构的强调，以及 Living Governed Agent Memory 对源数据衰减和版本漂移的处理——这些都暗示问题正在从\"如何压缩\"升级到\"如何组织成可审计、可维护的知识结构\"。真正的瓶颈可能不是缓存大小本身，而是**我们对什么样的证据关系值得保留一无所知**。",
- "count": 62,
+ "generated_at": "2026-12-14 17:10",
+ "digest": "长上下文推理中的\"记忆容量\"困境正从多个维度被重新定义。**FitKV** 和 **Treecode Attention** 都在解决 KV 缓存的瓶颈，但角度不同：前者主张动态分配预算，承认不同输入需求差异；后者用数学近似绕过内存带宽限制。而 **R3Trace** 和 **SEISMOS** 把问题往前推——指出真正的瓶颈不在缓存本身，而在如何把原始文本切分成\"可追溯的证据单元\"。这暗示一个关键转变：我们不该优化缓存来适应固定的分块方式，而是应该从源头重新设计分块逻辑。\n\n**EffiMem** 的多模态记忆优化进一步表明，这个问题是跨模态的通病。但各个方案都在各自的层面修补，真正的瓶颈是否其实在系统设计的某个更高层？是否存在一个统一的原理能同时优化分块、缓存和多模态记忆？",
+ "count": 61,
  "dim_stats": [
-  {
-   "id": "long_context",
-   "name": "Long Context",
-   "name_cn": "长上下文",
-   "icon": "CTX",
-   "desc": "上下文扩展 / KV Cache / 压缩 / 上下文工程",
-   "count": 18,
-   "top": [
-    {
-     "title": "FitKV: Fitting the KV Cache Budget to Each Inputfor Long Context Inference",
-     "url": "https://arxiv.org/abs/2612.17470",
-     "score": 24.0,
-     "source": "cs.CL"
-    },
-    {
-     "title": "Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs",
-     "url": "https://arxiv.org/abs/2612.18616",
-     "score": 21.0,
-     "source": "cs.LG"
-    },
-    {
-     "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
-     "url": "https://huggingface.co/papers/2612.14415",
-     "score": 20.4,
-     "source": "HF Daily"
-    }
-   ]
-  },
   {
    "id": "agent_rl",
    "name": "Agent RL",
@@ -57,6 +29,34 @@
      "url": "https://huggingface.co/papers/2612.17179",
      "score": 9.0,
      "source": "HF Daily"
+    }
+   ]
+  },
+  {
+   "id": "long_context",
+   "name": "Long Context",
+   "name_cn": "长上下文",
+   "icon": "CTX",
+   "desc": "上下文扩展 / KV Cache / 压缩 / 上下文工程",
+   "count": 16,
+   "top": [
+    {
+     "title": "FitKV: Fitting the KV Cache Budget to Each Inputfor Long Context Inference",
+     "url": "https://arxiv.org/abs/2612.17470",
+     "score": 24.0,
+     "source": "cs.CL"
+    },
+    {
+     "title": "Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs",
+     "url": "https://arxiv.org/abs/2612.18616",
+     "score": 21.0,
+     "source": "cs.LG"
+    },
+    {
+     "title": "Gordian: Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids",
+     "url": "https://arxiv.org/abs/2612.18111",
+     "score": 17.0,
+     "source": "cs.CL"
     }
    ]
   },
@@ -122,14 +122,8 @@
    "name_cn": "智能体检索",
    "icon": "SRCH",
    "desc": "搜索智能体 / 深度研究 / 多跳 / Web Agent",
-   "count": 8,
+   "count": 7,
    "top": [
-    {
-     "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
-     "url": "https://huggingface.co/papers/2612.14415",
-     "score": 20.4,
-     "source": "HF Daily"
-    },
     {
      "title": "R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution",
      "url": "https://arxiv.org/abs/2612.18709",
@@ -141,6 +135,12 @@
      "url": "https://arxiv.org/abs/2612.18472",
      "score": 13.0,
      "source": "cs.CL"
+    },
+    {
+     "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+     "url": "https://huggingface.co/papers/2612.15230",
+     "score": 11.0,
+     "source": "HF Daily"
     }
    ]
   },
@@ -178,7 +178,7 @@
    "name_cn": "多智能体",
    "icon": "MAS",
    "desc": "协作 / 角色分工 / 通信 / 智能体框架",
-   "count": 5,
+   "count": 6,
    "top": [
     {
      "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
@@ -187,15 +187,15 @@
      "source": "HF Daily"
     },
     {
+     "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+     "url": "https://huggingface.co/papers/2612.03355",
+     "score": 12.9,
+     "source": "HF Daily"
+    },
+    {
      "title": "From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems",
      "url": "https://arxiv.org/abs/2612.17804",
      "score": 5.0,
-     "source": "cs.AI"
-    },
-    {
-     "title": "A$\\tau$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
-     "url": "https://arxiv.org/abs/2612.19026",
-     "score": 4.0,
      "source": "cs.AI"
     }
    ]
@@ -206,8 +206,14 @@
    "name_cn": "基准与评测",
    "icon": "EVAL",
    "desc": "评测基准 / 诊断分析 / 失败归因",
-   "count": 2,
+   "count": 3,
    "top": [
+    {
+     "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+     "url": "https://huggingface.co/papers/2612.03355",
+     "score": 12.9,
+     "source": "HF Daily"
+    },
     {
      "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
      "url": "https://huggingface.co/papers/2611.40844",
@@ -261,9 +267,9 @@
     }
    },
    "score": 28.0,
-   "insight": "答案正确≠能提供可验证的引用。这篇揭示了RAG系统的隐藏陷阱：微调模型在答案准确率80%时，可追溯性仅4%，瓶颈不在生成质量而在格式合规性。作者将问题分解为证据可得性、答案正确性、来源完整性三层，提出让LM只返回本地引用ID、由软件层解析的确定性设计。这是务实的工程视角，直指生产系统的真实痛点。",
+   "insight": "RAG系统的答案正确率和可溯源率是两个独立维度，不能用前者推断后者。论文揭示的真实瓶颈是：微调模型即使答案质量未降，也因训练分布偏移而无法稳定遵循结构化引用格式，导致可溯源率从90%崩到4%。这不是RAG失效，而是微调破坏了模型对引用协议的一致性——问题出在训练策略而非检索本身。",
    "confidence": "high",
-   "confidence_why": "2x2对照实验设计清晰，数据差异鲜明（80%vs 4%），问题诊断具体，解决方案可复现，针对真实工程场景"
+   "confidence_why": "2x2对照实验设计严谨，定量对比充分（答案正确率vs溯源率的反差明确），根本原因分析聚焦于微调导致的协议不合规，而非模型能力本身。"
   },
   {
    "id": "2612.17470",
@@ -302,9 +308,9 @@
     }
    },
    "score": 24.0,
-   "insight": "核心洞察被自己埋没了：FitKV的收益主要来自绝对缓存容量更大（2048 token固定预算已接近其效果），而非更聪明的分配。注意力一致性信号对输入需求无预测力，说明启发式方法触及了天花板——真正的瓶颈是动态预算缺乏对输入复杂度的感知，不是注意力模式读数不够精细。",
+   "insight": "FitKV通过attention agreement动态分配KV缓存，但论文自己的分析表明：获益主要来自允许更大的平均缓存（65-87%提示保留），而非更优分配；驱动信号本身在输入间波动极小且不跟踪实际需求，暗示方法的收益可能被夸大了。",
    "confidence": "high",
-   "confidence_why": "消融清晰，数据对比充分（65-87% retention vs 2048 token baseline仅差0.5点），承认信号局限。"
+   "confidence_why": "论文详尽披露了自己的ablation结果，准确量化了缓存保留率和固定预算对比，直接证实了这一矛盾"
   },
   {
    "id": "2612.18616",
@@ -342,60 +348,9 @@
     }
    },
    "score": 21.0,
-   "insight": "核心创新不在算法而在工程：用Barnes-Hut树码替代稀疏丢弃，通过多层次近似（精确P2P+谱象限极子+单极）在GPU上完全驻留。但关键问题被隐没——为何需要如此复杂的四层评估？简单的低秩近似或聚类方法能否达成相近压缩率？论文强调硬件吞吐率（98.2% GDDR7峰值），却未充分论证这套方法相对于更直白的稀疏策略的本质优势，只是在8.4% KV预算下work而已。",
+   "insight": "核心创新在于用多极展开替代硬剪枝：通过Barnes-Hut树编码和Stein恒等式，将远域注意力分解为多层近似（从P2P精确到P0单极），避免了稀疏方法在长程依赖上的困境。但关键瓶颈被掩盖：8.4%-8.6% KV字节预算下的针测精度（3/3）接近作者自己声称的\"低于15-20%预算会降质\"的阈值，暗示实际收益可能因任务而脆弱；端到端1.45x加速虽可观，却严重依赖H100/RTX5090的硬件特性，通用性受限。",
    "confidence": "medium",
-   "confidence_why": "工程细节充分（CUDA优化可信），但缺乏消融实验对比多层近似的必要性；稀疏方法基准较弱（15-20%预算说法不够量化）"
-  },
-  {
-   "id": "2612.14415",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
-   "abstract": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking and +19.33 over LLMLingua-2 at identical token counts; the gains hold on a 14B decoder. Removing one link at equal bytes costs 10.6-15.6 F1 across MuSiQue, HotpotQA, and 2WikiMultiHopQA. Reusing the index across queries makes end-to-end serving 1.16-1.84x faster than full context.",
-   "url": "https://huggingface.co/papers/2612.14415",
-   "date": "2026-12-10",
-   "authors": [
-    "Xingjian Zhang"
-   ],
-   "categories": [],
-   "upvotes": 2,
-   "num_comments": 2,
-   "github_repo": "https://github.com/XingjianZhang-dev/ProofKV",
-   "project_page": "",
-   "arxiv_url": "https://arxiv.org/abs/2612.14415",
-   "also_in": [],
-   "dims": [
-    "search",
-    "long_context"
-   ],
-   "primary_dims": [
-    "search",
-    "long_context"
-   ],
-   "dim_detail": {
-    "search": {
-     "score": 2.0,
-     "matched": [
-      "multi hop",
-      "multi-hop"
-     ],
-     "role": "primary"
-    },
-    "long_context": {
-     "score": 12.0,
-     "matched": [
-      "kv cache",
-      "long context",
-      "long-context",
-      "prompt compression"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 20.4,
-   "insight": "核心洞察被隐没在对比里：传统逐token/chunk评分的cache eviction本质上是贪心的，对多跳推理致命。ProofKV的真正突破不是\"完整链\"这个目标——那是显然的——而是**先离线构建evidence index，再用小型scorer合成链**这个两阶段设计如何规避了在线评分的组合爆炸。但实验只在5个结构化QA任务验证，未见对\"自然\"多跳问题（需要模型自己识别关键链）的泛化能力。",
-   "confidence": "medium",
-   "confidence_why": "方法可复现，对比充分，但评估限于高结构化任务。泛化性和冷启动成本未探讨。"
+   "confidence_why": "方法可复现，核心想法扎实；但压缩率与精度权衡的充分性、跨硬件泛化性、和真实长文本任务表现均未充分验证。"
   },
   {
    "id": "2612.18117",
@@ -444,10 +399,13 @@
     }
    },
    "score": 18.0,
+   "insight": "虽然号称「多模态」,但核心瓶颈是推理而非检索——完全获得证据的情况下准确率仅40%,说明问题不在记忆框架找不到相关信息,而在LLM处理跨模态、跨时间的复杂推理时仍然脆弱。这个基准实际上在测试智能体的「理解能力」而非「记忆能力」。",
+   "confidence": "high",
+   "confidence_why": "70%检索率vs 40%准确率的对比数据直接揭示问题所在;任务设计覆盖11个细粒度维度,避免了宽泛评估的陷阱;人工审核流程保证了证据接地性",
    "brief": {
-    "title_cn": "Beyond Recall：跨图像、视频、文档的智能体长期记忆基准",
-    "summary_cn": "现有智能体记忆基准主要测试文本事实回忆，缺乏跨会话、分布式的多模态证据评估。本文提出Beyond Recall基准，包含1,865张图像、85份多页PDF和314个视频，组织为检索、推理、管理三个维度的11项任务，共1,163条长期对话轨迹和23,775个时间戳会话。通过人工标注+LLM辅助的流程构建，确保问题需要多模态证据。评估显示，即使完整获取证据（70.0%平均覆盖率），准确率仅40.7%，表明现有系统在多模态证据利用和跨会话信息融合上存在显著瓶颈。",
-    "why": "工程向。揭示系统弱点但方法上仍是已知框架的评估组合，缺新机制。"
+    "title_cn": "Beyond Recall：多模态长期记忆基准，跨图像、视频和文档",
+    "summary_cn": "现有智能体记忆基准多为纯文本事实回忆，缺乏多模态证据跨会话分布的评估。本文提出 Beyond Recall，包含 1,865 张图像、85 份多页 PDF 和 314 段视频的细粒度长期记忆基准，包括检索、推理、管理三大维度的 11 个任务和 1,163 条多轮对话。评估发现，即使智能体可完整获取证据（70%），实际回答准确率仅 40.7%，显示当前系统在多模态证据利用和跨会话信息整合上存在显著差距。",
+    "why": "工程向：补足多模态长期记忆评估的空白，但系统能力差距的原因仍需探索。"
    }
   },
   {
@@ -538,7 +496,10 @@
      "role": "primary"
     }
    },
-   "score": 17.0
+   "score": 17.0,
+   "insight": "真实瓶颈不是attention移除RoPE，而是线性层开始编码位置信息后在超长上下文中失效。论文巧妙利用移除时机的不同成本（早期7.3分vs晚期可恢复）和训练无关的记忆校正规则解决，但对比基线选择不够严格——超长上下文的性能提升主要来自vs密集模型，而非vs等量RoPE混合。",
+   "confidence": "medium",
+   "confidence_why": "方法原理清晰且有据可查，但实验对比的选择对结论有利，核心trade-off（trained window内性能下降vs超长收益）的量化不够透彻"
   },
   {
    "id": "2612.19018",
@@ -587,10 +548,13 @@
     }
    },
    "score": 17.0,
+   "insight": "核心创新在进化循环的自验证性——让模型本身评估记忆修改效果，避免了外部指标与LLM实际偏好的失配。但关键弱点是评估成本未披露，演化收敛性、超图结构的可转移性边界不明确，特别是跨域转移成功率数据缺失，难判断这套机制是在学习真实知识还是过拟合任务特定的检索模式。",
+   "confidence": "medium",
+   "confidence_why": "方法可复现且有多基准验证，但演化过程的计算开销、收敛特性、泛化边界的关键细节缺失，限制了实际可用性判断。",
    "brief": {
-    "title_cn": "HarnessKG：通过知识超图演化优化语言模型外部记忆",
-    "summary_cn": "LLM 缺乏持续学习和持久记忆机制，其性能依赖于推理时的信息组织方式（harness）。本文提出 HarnessKG，通过演化算法自动优化 LLM 的外部记忆结构——知识超图，在验证集上由模型自身评估候选记忆的修改，仅当改进有实证支持时才选中。在医学、化学、检索法律等基准上，HarnessKG 超越无记忆的提示基线，在检索方法中达到最高准确率，在统一协议下超越其他 harness 优化方法。演化得到的知识超图可直接迁移到其他冻结模型，说明任务知识可被检查和复用。",
-    "why": "工程向。用演化算法自动搜索外部记忆，但缺乏对为何该结构有效的理论解释。"
+    "title_cn": "HarnessKG：通过进化超图记忆优化语言模型推理",
+    "summary_cn": "LLM 缺乏持续学习和持久记忆能力，其性能受外部记忆结构（harness）影响。本文提出 HarnessKG，以知识超图表示外部记忆，通过进化循环自动优化记忆的结构和内容：候选记忆经模型在验证集上评估，仅当性能提升时才被保留。在医学、化学、检索法律三个基准上，HarnessKG 超过无记忆提示基线，在检索方法和 harness 优化方法中均获最高精度。优化后的超图迁移到另一冻结模型时仍保持性能提升，表明任务知识可被检验和跨模型复用。",
+    "why": "工程向。用进化算法自动设计记忆结构，但核心创新在优化流程而非记忆表示本身。"
    }
   },
   {
@@ -647,9 +611,9 @@
     }
    },
    "score": 17.0,
-   "insight": "重点不在长文本推理本身，而在attribution pipeline的工程设计——通过分解为per-document任务来解决evidence分散问题。但真正瓶颈隐而未现：即使attribution精度提升，如何保证高风险领域（医疗、法律）的证据追踪够严格？基准测试用的新闻QA远未触及这些场景的复杂性。",
+   "insight": "核心创新不在推理而在归因——通过把证据匹配分解为逐文档子任务，避免了长上下文中「大海捞针」的失效。但评测只在QA这一狭域验证，高精度是否源自方法本身还是Gemma-4的能力边界未清晰区分。多模态实际工作的可用性缺乏真实用户验证。",
    "confidence": "medium",
-   "confidence_why": "方法可复现且有开源承诺，但在医疗/法律等高风险应用中的真实表现未被验证；评测仅限QA场景"
+   "confidence_why": "方法可复现且代码开源；但跨域泛化性未测，baseline选择（RAG vs深度智能体）有偏向性，缺乏消融实验"
   },
   {
    "id": "2612.17483",
@@ -701,10 +665,7 @@
      "role": "primary"
     }
    },
-   "score": 17.0,
-   "insight": "把分块从工程启发式提升到统计框架很有吸引力，但核心洞察其实是离散拉普拉斯算子能捕捉文本的局部方差跳变——这在嵌入空间早被观察到。真正的瓶颈不在检测器设计，而在SEISMOS需要文档级统计特性（双峰结构、自相关性）这些假设在域外数据上多脆弱，以及与固定长度baseline的性能差异其实很边际。",
-   "confidence": "medium",
-   "confidence_why": "方法可复现且实验覆盖广，但缺少域外泛化分析、没有对假设失效场景的讨论、改进幅度接近噪声水平"
+   "score": 17.0
   },
   {
    "id": "2612.14093",
@@ -741,11 +702,9 @@
     }
    },
    "score": 16.7,
-   "brief": {
-    "title_cn": "post-graph-rag：PostgreSQL中的智能体长期记忆治理——衰减信号、概念分层与自审计本体",
-    "summary_cn": "长期智能体记忆在索引失效、来源陈旧、实体冲突、模式漂移时崩溃。post-graph-rag在单个PostgreSQL数据库中引入三层严格追加的生命周期机制：连续时间信号层支持精确半衰期衰减与零残差撤销，三层概念覆盖层构建无环分类DAG与自审计本体。在78个LongMemEval知识更新任务上，关系信号达到97.44%精度；在Boeing 10-K文件测试中，仅用追加式UPDATE替代DELETE，撤销准确率达100%且完全保护共享枢纽；概念分层在主题综合上提升12.5个百分点，同时保证零删除操作和完整审计追踪。",
-    "why": "工程向：解决RAG记忆系统的实际治理需求，但核心机制（衰减、分层、追加式撤销）均为增量优化，无根本范式突破。"
-   }
+   "insight": "声称解决记忆衰退和审计问题，实际核心创新只有三层：信号衰减、概念分类、只读墓碑。但关键问题未触及——如何在百亿级知识图谱中保持衰减精度、如何避免分类本身成为新瓶颈。实验在固定小图上跑，Boeing 10-K只有五份，扩展性证据严重不足。McNemar p=0.002的显著性是在极小样本（78条）上达成，统计意义存疑。",
+   "confidence": "low",
+   "confidence_why": "方法可复现性强，但实验规模与声称的\"long-lived\"严重脱节；外推性弱。"
   },
   {
    "id": "2612.18227",
@@ -787,54 +746,6 @@
    "score": 15.0
   },
   {
-   "id": "2612.09588",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
-   "abstract": "Sparse attention makes long-context LLM inference tractable, yet multi-turn agent workflows still accumulate massive KV histories across tool calls and reasoning turns. With relevant blocks shifting dynamically across steps, retaining the full KV state remains essential, quickly exhausting GPU HBM and costly host DRAM. Offloading cold KV to a disaggregated SSD pool offers scalable, low-cost capacity, but incurs long cross-node read latency. As existing sparse-attention offloading systems treat the model as a black box, they lose the opportunity to hide this latency behind inference computation. We present MFlashKV, a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, saving the cost of additional host DRAM. Its key insight is to make KV selection timing a model design choice. Specifically, a trained 2-layer lookahead produces the actual selections that attention consumes, eliminating prediction-induced corrections and creating separate windows for selection and fetching. Learned index compression and a shared, page-aligned KV representation reduce the work within these windows: the index stays in HBM, and each missing KV block requires one 4 KiB SSD read. To bound misses per window, a cache planner shares one exact-LRU HBM pool per GPU across layers and requests and warms it from prefill selections. A GPU-driven transport then batches asynchronous accesses for the remaining misses to local and remote SSDs without per-I/O CPU work at either endpoint. We apply MFlashKV to the 3T-parameter-class production model MiniMax-M4. MFlashKV preserves model accuracy and achieves HBM-level throughput while storing KV on SSDs. Compared with Janus, the state-of-the-art speculative prefetching system, MFlashKV delivers 1.5--1.8times the output throughput and reduces latency per output token by 48-52%.",
-   "url": "https://huggingface.co/papers/2612.09588",
-   "date": "2026-12-10",
-   "authors": [
-    "Weiqi Xu",
-    "Weiwei Chen",
-    "Xunhao Lai",
-    "Linxuan Li",
-    "Jize Guo",
-    "Simin Xiong",
-    "Yusen Zhang",
-    "Jiaqi Zhuang",
-    "Jie Zhang",
-    "Shengwen Liang",
-    "Junbin Ruan",
-    "Yanxi Wu"
-   ],
-   "categories": [],
-   "upvotes": 6,
-   "num_comments": 2,
-   "github_repo": "",
-   "project_page": "",
-   "arxiv_url": "https://arxiv.org/abs/2612.09588",
-   "also_in": [],
-   "dims": [
-    "long_context"
-   ],
-   "primary_dims": [
-    "long_context"
-   ],
-   "dim_detail": {
-    "long_context": {
-     "score": 9.0,
-     "matched": [
-      "long context",
-      "long-context",
-      "sparse attention"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 14.4
-  },
-  {
    "id": "2612.08451",
    "source": "hf_daily",
    "source_name": "HF Daily",
@@ -874,9 +785,9 @@
    },
    "score": 14.0,
    "brief": {
-    "title_cn": "EffiMem：多模态智能体的记忆压缩与缓存联合优化",
-    "summary_cn": "多模态智能体在长视界决策中需要保留历史视觉观测，但完整记忆导致上下文、KV缓存和执行成本剧增。EffiMem通过压缩自适应、损失引导的记忆分配和缓存感知执行的联合优化，在多个表示层级上动态管理记忆保真度和缓存更新边界。在AndroTMem-Bench和MMLongBench-Doc上，固定批次控制器在保持性能的同时将执行时间降低61-87%，联合规划进一步减少历史记忆token 50.2%和非缓存计算57.1%。",
-    "why": "工程向。压缩+缓存优化的组合方案，未涉及记忆管理的新原理。"
+    "title_cn": "EffiMem：多模态智能体的联合保真度与缓存优化",
+    "summary_cn": "多模态智能体在长视野决策中需要保留历史视觉观测，但完整保存会导致上下文、KV缓存和执行成本快速增长。EffiMem提出联合优化记忆保真度和缓存重写边界的方法，通过压缩自适应、损失引导的内存分配和缓存感知执行来实现。在AndroTMem-Bench和MMLongBench-Doc上，固定批量控制器在保持性能的同时将执行时间降低61-87%，联合规划进一步减少50.2%的历史记忆tokens和57.1%的非缓存计算。",
+    "why": "工程向：通过精细化内存分层和缓存感知调度降低成本，但未触及多模态记忆的本质问题。"
    }
   },
   {
@@ -1022,6 +933,54 @@
     }
    },
    "score": 13.0
+  },
+  {
+   "id": "2612.03355",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+   "abstract": "While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although existing studies report accuracy gains and speedups, these gains are difficult to interpret, primarily because the evaluations lack consistent reference baselines, unified cost accounting, and causal attribution of message content. In this study, we introduce LatentCommBench, an evaluation benchmark with targeted mechanism analyses that compares seven representative training-free and learned latent communication methods. Experiments are conducted in two distinct settings: shared-input collaboration and private-evidence transfer. Specifically, we report task performance together with end-to-end latency and communication payload, thereby placing accuracy and efficiency under a unified accounting. Under these controlled comparisons, no latent method surpasses the single-model or text-based baselines in average score in either setting, and the top-performing learned interface trails text communication between the same agents by 11.81 points while transmitting approximately 12,700 times its payload. Furthermore, targeted mechanism analyses identify four factors that partially explain these shortfalls, i.e., receivers that largely ignore sample-specific message content, contextual contamination from transferred caches, numerical fragility of continuous recursion, and a low signal-to-noise ratio of the transmitted evidence. These findings call for text-anchored and causally verified evaluation of latent communication in scenarios where multi-agent collaboration is itself beneficial, and provide guidance for designing future latent channels.",
+   "url": "https://huggingface.co/papers/2612.03355",
+   "date": "2026-12-14",
+   "authors": [
+    "Yicheng Tao",
+    "Yitian Wang",
+    "Haotian Liu",
+    "Hongteng Xu"
+   ],
+   "categories": [],
+   "upvotes": 0,
+   "num_comments": 1,
+   "github_repo": "https://github.com/timechess/LatentCommBench",
+   "project_page": "https://timechess.github.io/LatentCommBench/",
+   "arxiv_url": "https://arxiv.org/abs/2612.03355",
+   "also_in": [],
+   "dims": [
+    "multi_agent",
+    "eval"
+   ],
+   "primary_dims": [
+    "multi_agent"
+   ],
+   "dim_detail": {
+    "multi_agent": {
+     "score": 9.0,
+     "matched": [
+      "agent collaboration",
+      "multi-agent",
+      "multi-agent collaboration"
+     ],
+     "role": "primary"
+    },
+    "eval": {
+     "score": 0.9,
+     "matched": [
+      "evaluation benchmark"
+     ],
+     "role": "modifier"
+    }
+   },
+   "score": 12.9
   },
   {
    "id": "https://engineering.fb.com/?p=25176",
@@ -1184,9 +1143,9 @@
    },
    "score": 11.7,
    "brief": {
-    "title_cn": "JARVIS-Bench：长期真实用户日志上的个人智能体评估基准",
-    "summary_cn": "个人智能体需要从长期交互中学习用户偏好、习惯和情感状态，以支持日常任务。现有LLM个性化基准缺乏跨领域、长周期的真实用户数据，往往将个性化简化为推荐和事实检索。本文引入JARVIS-Bench，基于28-44天的真实用户多模态追踪日志、结构化画像和100问隐性偏好问卷构建，覆盖8个领域。基准支持隐性偏好推理、主动帮助预测、情感感知建模和跨域迁移四类任务，通过统一的事件迭代器和长期用户记忆评估管道消费。对54个模型的评测显示，记忆和模型规模改进个性化效果，但现有前沿模型距离可靠的个人智能体仍有显著差距。",
-    "why": "补齐真实长期数据缺口，但评估结果表明主要挑战未解决，工程向。"
+    "title_cn": "JARVIS-Bench：用真实日志评估长期个人智能体",
+    "summary_cn": "个人智能体需从长期交互中学习用户偏好、日常习惯和情感状态，但现有个性化基准缺乏真实用户的长期跨域数据。本文提出JARVIS-Bench，从28-44天的用户多模态自追踪日志、结构化角色和100题隐性偏好问卷构建，支持隐性偏好推理、主动帮助预测、情感感知建模和跨域迁移四类任务。在54个模型（包括GPT、Claude、Gemini等）的测试中，记忆和模型规模改进个性化效果，但现有前沿模型仍远未达到鲁棒的个人智能水平。",
+    "why": "首个用真实长期用户日志的个人智能体基准，但结果显示现模型普遍不足，更多验证问题而非提出方案。"
    }
   },
   {
@@ -1483,6 +1442,52 @@
    "score": 9.0
   },
   {
+   "id": "2612.18943",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+   "abstract": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+   "url": "https://huggingface.co/papers/2612.18943",
+   "date": "2026-12-14",
+   "authors": [
+    "Shengming Yin",
+    "Zhening Liu",
+    "Ningyuan Tang",
+    "Zekai Zhang",
+    "Yanran Zhang",
+    "Chenyang Zhu",
+    "Kun Yan",
+    "Xiao Xu",
+    "Jiahao Li",
+    "Kaiyuan Gao",
+    "Yuxiang Chen",
+    "Jie Zhang"
+   ],
+   "categories": [],
+   "upvotes": 9,
+   "num_comments": 1,
+   "github_repo": "https://github.com/QwenLM/Qwen-Image-2.1",
+   "project_page": "https://qwen.ai/blog?id=qwen-image-2.1",
+   "arxiv_url": "https://arxiv.org/abs/2612.18943",
+   "also_in": [],
+   "dims": [
+    "long_context"
+   ],
+   "primary_dims": [
+    "long_context"
+   ],
+   "dim_detail": {
+    "long_context": {
+     "score": 3.0,
+     "matched": [
+      "kv cache"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 9.0
+  },
+  {
    "id": "2612.18394",
    "source": "arxiv",
    "source_name": "cs.LG",
@@ -1570,45 +1575,46 @@
    "score": 9.0
   },
   {
-   "id": "2612.18943",
+   "id": "2612.18324",
    "source": "hf_daily",
    "source_name": "HF Daily",
-   "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
-   "abstract": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
-   "url": "https://huggingface.co/papers/2612.18943",
+   "title": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
+   "abstract": "Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in acoustic expressiveness. Transferring specialized TTS capabilities to LALMs is therefore an important direction for improving speech expressiveness. On-policy distillation (OPD) offers a promising approach to this transfer by leveraging teacher feedback on the student's outputs. However, conventional token-level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. We propose WaveRL, a reinforcement learning framework that uses waveforms as a common interface to distill expressive speech generation capabilities from specialized TTS models into LALMs without requiring shared speech vocabularies or explicit token alignment. Specifically, WaveRL decodes student-generated speech into waveforms and encodes them using a frozen TTS teacher. Given the response text and target expressive conditions, the teacher computes the candidate speech's conditional log likelihood as an acoustic reward. We combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student policy. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini show relative improvements of 8.4\\% and 9.1\\% in VStyle Overall, and 5.6\\% and 4.4\\% in EchoMind VES, respectively, over their respective base models. VoiceBench results further show that WaveRL largely preserves general speech understanding and interaction capabilities while improving speech expressiveness.",
+   "url": "https://huggingface.co/papers/2612.18324",
    "date": "2026-12-14",
    "authors": [
-    "Shengming Yin",
-    "Zhening Liu",
-    "Ningyuan Tang",
-    "Zekai Zhang",
-    "Yanran Zhang",
-    "Chenyang Zhu",
-    "Kun Yan",
-    "Xiao Xu",
-    "Jiahao Li",
-    "Kaiyuan Gao",
-    "Yuxiang Chen",
-    "Jie Zhang"
+    "Tianle Liang",
+    "Chong Deng",
+    "Yifu Chen",
+    "Shengpeng Ji",
+    "Yijun Chen",
+    "Jingyu Lu",
+    "Qian Chen",
+    "Xiangang Li",
+    "Xiaoda Yang",
+    "Changhao Pan",
+    "Yangzhuo Li",
+    "Fan Zhuo"
    ],
    "categories": [],
-   "upvotes": 5,
+   "upvotes": 10,
    "num_comments": 1,
-   "github_repo": "https://github.com/QwenLM/Qwen-Image-2.1",
-   "project_page": "https://qwen.ai/blog?id=qwen-image-2.1",
-   "arxiv_url": "https://arxiv.org/abs/2612.18943",
+   "github_repo": "https://github.com/MM-Speech/WaveRL",
+   "project_page": "https://mm-speech.github.io/WaveRL/",
+   "arxiv_url": "https://arxiv.org/abs/2612.18324",
    "also_in": [],
    "dims": [
-    "long_context"
+    "agent_rl"
    ],
    "primary_dims": [
-    "long_context"
+    "agent_rl"
    ],
    "dim_detail": {
-    "long_context": {
-     "score": 3.0,
+    "agent_rl": {
+     "score": 2.0,
      "matched": [
-      "kv cache"
+      "grpo",
+      "policy optimization"
      ],
      "role": "primary"
     }
@@ -1668,53 +1674,6 @@
    "score": 8.0
   },
   {
-   "id": "2612.18324",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
-   "abstract": "Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in acoustic expressiveness. Transferring specialized TTS capabilities to LALMs is therefore an important direction for improving speech expressiveness. On-policy distillation (OPD) offers a promising approach to this transfer by leveraging teacher feedback on the student's outputs. However, conventional token-level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. We propose WaveRL, a reinforcement learning framework that uses waveforms as a common interface to distill expressive speech generation capabilities from specialized TTS models into LALMs without requiring shared speech vocabularies or explicit token alignment. Specifically, WaveRL decodes student-generated speech into waveforms and encodes them using a frozen TTS teacher. Given the response text and target expressive conditions, the teacher computes the candidate speech's conditional log likelihood as an acoustic reward. We combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student policy. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini show relative improvements of 8.4\\% and 9.1\\% in VStyle Overall, and 5.6\\% and 4.4\\% in EchoMind VES, respectively, over their respective base models. VoiceBench results further show that WaveRL largely preserves general speech understanding and interaction capabilities while improving speech expressiveness.",
-   "url": "https://huggingface.co/papers/2612.18324",
-   "date": "2026-12-14",
-   "authors": [
-    "Tianle Liang",
-    "Chong Deng",
-    "Yifu Chen",
-    "Shengpeng Ji",
-    "Yijun Chen",
-    "Jingyu Lu",
-    "Qian Chen",
-    "Xiangang Li",
-    "Xiaoda Yang",
-    "Changhao Pan",
-    "Yangzhuo Li",
-    "Fan Zhuo"
-   ],
-   "categories": [],
-   "upvotes": 9,
-   "num_comments": 1,
-   "github_repo": "https://github.com/MM-Speech/WaveRL",
-   "project_page": "https://mm-speech.github.io/WaveRL/",
-   "arxiv_url": "https://arxiv.org/abs/2612.18324",
-   "also_in": [],
-   "dims": [
-    "agent_rl"
-   ],
-   "primary_dims": [
-    "agent_rl"
-   ],
-   "dim_detail": {
-    "agent_rl": {
-     "score": 2.0,
-     "matched": [
-      "grpo",
-      "policy optimization"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 8.0
-  },
-  {
    "id": "2612.18022",
    "source": "arxiv",
    "source_name": "cs.CL",
@@ -1736,8 +1695,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.AI",
-    "cs.LG"
+    "cs.LG",
+    "cs.AI"
    ],
    "dims": [
     "agent_rl"
@@ -1798,9 +1757,9 @@
    },
    "score": 6.0,
    "brief": {
-    "title_cn": "ADMIT：文档QA智能体的证据门控记忆写入",
-    "summary_cn": "文档QA智能体容易在最终验证前复用未经证实的中间答案，导致错误传播。本文提出ADMIT机制，将答案输出与自动复用分离，对每个拟写入值进行证据检查——验证其是否出现在可读文本中，并最多允许一次重读。未通过检查的值被阻止写入可复用记忆，原始答案仍作为暂定输出。在三种代表性智能体设计上，ADMIT将词汇污染从13.67%降至零，相比零污染的拒绝策略高5.56个百分点。在下游QA任务中，证据选择相比继续存储和随机阻止分别提升3.50和3.33个百分点。该规则在18条检索管道和5个数据集设置上保持零污染的同时可迁移。",
-    "why": "解决真实问题但方法简化为规则启发式，缺少对为何证据检查足以根治问题的理论说明。"
+    "title_cn": "ADMIT：文档QA智能体的证据门控记忆写入准入机制",
+    "summary_cn": "文档QA智能体容易在最终答案验证前就复用未确认的中间答案，导致错误传播。本文提出ADMIT框架，通过证据约束的记忆准入（ECMA）机制，检查每个拟写入值是否在可读文本中出现，仅允许单次复读机会。未通过检查的值被阻止写入可复用记忆但保留作试探输出。在三种智能体设计上，ADMIT将词汇污染从13.67%降至零，相比零污染的拒绝策略高5.56个百分点。下游QA任务中相比继续存储和随机阻止，ADMIT分别提升3.50和3.33个百分点。规则跨18个检索管道和5个数据集保持零污染。",
+    "why": "工程向。通过写入门控规则缓解记忆复用中的错误传播，但方法本质上是启发式过滤，未解决根本的答案验证问题。"
    }
   },
   {
@@ -1929,9 +1888,9 @@
    },
    "score": 6.0,
    "brief": {
-    "title_cn": "OmniMemory：统一多模记忆框架支持长视野交互助手",
-    "summary_cn": "长视野交互助手需要在超出上下文窗口的音视频经验中反复推理，现有记忆方法常忽视丰富的听觉线索。OmniMemory提出训练无关的框架，通过统一多模模型构建演进的音视频记忆，包括渐进式构建情节记忆（保留视觉事件、说话人关联、言语副语言属性、环境声和音乐）、回溯审计修正早期身份识别、以及知识蒸馏到核心记忆。查询路由在必要时重用文本记忆或重访原始音视频。在M3-Bench-Robot、M3-Bench-Web和VideoOdyssey-AV上取得最高精度，音乐和声音问题相比基线有显著提升。",
-    "why": "扩展记忆到统一多模，但验证主要在视频QA而非真实交互场景，工程向。"
+    "title_cn": "OmniMemory：统一多模态记忆框架用于长序列交互助手",
+    "summary_cn": "长序列交互助手需要在超出上下文窗口的视听经验中反复推理，现有方法常忽视丰富的听觉线索和碎片化的上下文。OmniMemory 提出无需训练的统一多模态记忆框架：递进构建 Episodic Memory 保留视觉事件、说话人关联、言语特征和环境声音；回溯审计使用后续证据修订早期身份识别；整合蒸馏形成 Core Memory。在 M3-Bench-Robot、M3-Bench-Web 和 VideoOdyssey-AV 上达到最高精度，在声音和音乐问题上对比基线有显著提升。",
+    "why": "工程向：多模态记忆融合方案，缺少新的关键算法或范式创新。"
    }
   },
   {
@@ -2176,9 +2135,9 @@
    },
    "score": 4.0,
    "brief": {
-    "title_cn": "核岭回归中的遗忘：固定核心集分析",
-    "summary_cn": "研究持续学习中核岭回归的灾难性遗忘问题。通过投影几何框架分析，证明循环重访任务时学习器收敛到全数据最小范数插值点，遗忘消失。引入固定规模的核心集表示后，任务最优拟合不再共享收敛点，学习器进入T个函数的周期循环。证明逐任务构建的核心集能将此周期控制在最小范数插值点附近。",
-    "why": "理论增量：扩展线性回归遗忘分析到核岭回归，核心集下的几何变化有新意，但实验验证不足。"
+    "title_cn": "核岭回归中的遗忘：固定核心集下的收敛分析",
+    "summary_cn": "研究连续学习中的灾难性遗忘问题。通过核岭回归扩展了线性回归的正交投影分析框架，证明了循环重访任务时学习器以几何速率收敛到全数据最小范数插值，遗忘消失。对于使用m个数据点的核心集学习器，证明了核心集的限制改变了任务空间几何结构，使学习器不再收敛而进入T个函数的循环。逐任务构建的核心集能将此循环保持在最小范数插值的邻域内。",
+    "why": "从几何角度刻画核方法的遗忘，核心集约束下的循环行为是新发现，但缺乏实验验证和实用指导。"
    }
   },
   {
@@ -2602,8 +2561,8 @@
    ],
    "announce_type": "cross",
    "also_in": [
-    "cs.AI",
-    "cs.LG"
+    "cs.LG",
+    "cs.AI"
    ],
    "dims": [
     "long_context"

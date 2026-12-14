@@ -36,6 +36,8 @@
 | 去重 | `src/common.py:dedupe` | arXiv id 优先，其次标题指纹；合并来源、保留更长摘要 |
 | 分类 | `src/classify.py` | strong/weak 两档关键词；标题权重 ×2 |
 | 内容 | `src/annotate.py` | 点睛锐评 + 置信度 + 每日跨源札记 |
+| 内容 | `src/brief.py` | 中文速递：意译标题 + 摘要转述（聚焦 memory，多模态排后） |
+| 目录 | `src/build_catalog.py` | 编译 `config/datasets.yaml` / `benchmarks.yaml` → `catalog.json` |
 | 编排 | `src/main.py` | 串起全流程，写 `data/*.json` |
 
 ## 本地运行
@@ -104,3 +106,28 @@ python src/check_llm.py -m gpt-4o-mini  # 指定模型名
 ## License
 
 MIT
+
+## 点睛 vs 中文速递
+
+两者服务不同场景，别混：
+
+| | 中文速递（`#/brief`） | 点睛（卡片内） |
+|---|---|---|
+| 回答什么 | 这篇**讲了什么** | 这篇**值不值得信** |
+| 语气 | 中性转述，保留关键数字 | 批判，指出非显然的缺口 |
+| 用途 | 30 秒扫标题决定要不要精读 | 决定是否把结论当真 |
+| 数量 | 每日 10 篇（memory 优先） | 每日 12 篇（全维度） |
+
+速递会**把多模态论文排到队尾**（不硬排除，因为部分多模态记忆工作的方法仍可借鉴）。
+判定规则在 `src/brief.py:_is_multimodal`，命中 2 个以上多模态标记词即视为多模态。
+
+## 本地调试的坑
+
+`python src/main.py --no-llm` 会**覆盖** `data/daily/*.json`，把已生成的点睛和速递抹掉。
+本地调完如果只想推代码，记得先还原数据：
+
+```bash
+git checkout -- data/
+```
+
+否则会把线上带解读的版本换成无解读版本。`data/catalog.json` 不受影响，可保留。

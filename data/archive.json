@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-15",
+   "count": 136,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "PoliRAG-Bench: A Multi-Domain Benchmark for Citation-Aware Retrieval-Augmented Generation in Polish",
+     "url": "https://arxiv.org/abs/2612.19069"
+    },
+    {
+     "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+     "url": "https://arxiv.org/abs/2612.22688"
+    },
+    {
+     "title": "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving",
+     "url": "https://arxiv.org/abs/2612.22714"
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "count": 61,
    "has_digest": true,
@@ -115,5 +134,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-14 19:17"
+ "updated_at": "2026-12-15 23:02"
 }

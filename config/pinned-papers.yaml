@@ -1,0 +1,93 @@
+# 精读清单：手工常驻。不随每日流水线轮换，只能手动增删。
+# 用于「现在正在读的几篇」，和自动收集的 papers.json 是两套数据。
+
+note: >
+  这四篇凑在一起不是巧合——都在做「把记忆塞进参数/架构」这件事，
+  是检索式 agent memory（RAG、超图、记忆折叠）之外的另一条线：
+  MemOnce 把 KV cache 本身变成可学习状态，Cortex 把情境固化进 LoRA/FFN，
+  Some Memories Must Fade 给参数记忆加了显式遗忘策略，MemFolder 则是
+  检索侧的记忆折叠，刚好做个对照。两条线共同的问题是一样的：
+  记什么、记多久、怎么判断该忘。
+
+pinned:
+  - id: "2611.27973"
+    title: "MemOnce: A Scalable Memory Architecture for Large Language Models"
+    title_cn: "MemOnce：可扩展的大模型记忆架构"
+    authors: [Chang Nie, Chaoyou Fu, Songlin Liu, Yiqing Hu, Caifeng Shan]
+    date: "2026-11-20"
+    url: "https://arxiv.org/abs/2611.27973"
+    pdf_url: "https://arxiv.org/pdf/2611.27973"
+    venue: cs.CL
+    summary_cn: >
+      标准 Transformer 的 KV cache 随上下文线性增长、注意力计算二次增长；
+      线性架构压成定长状态又丢细节。MemOnce 只缓存末层隐状态的一小部分作为
+      compact memory，用时动态解码回 KV；稀疏索引在所有层只算一次，解码与
+      检索解耦。在 Qwen3.5-4B 上适配后，1M 上下文的 memory cache 降 1313 倍、
+      prefill 延迟降 6.9 倍，吞吐提升 3.5 倍，整体效果仍 +5.77%。
+    verdict: 新范式
+    why: 把"要不要留细节"和"怎么存"拆成两个独立设计，不是在老架构上打补丁
+    note: 常驻理由：参数化记忆这条线里架构设计最干净的一篇，数字也最硬核。
+    added_at: "2026-12-14"
+
+  - id: "2611.26427"
+    title: "MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management"
+    title_cn: "MemFolder：按结构折叠记忆，省检索又省上下文"
+    authors: [Xuyang Liu, Chenwen Lu, Junxi Wang, Siyu Ren, Xinying Lin, Siteng Huang, Hongli Sun, Linfeng Zhang, Honggang Chen]
+    date: "2026-11-19"
+    url: "https://arxiv.org/abs/2611.26427"
+    pdf_url: "https://arxiv.org/pdf/2611.26427"
+    venue: cs.CL / cs.CV
+    summary_cn: >
+      长期 agent 记忆的两个代价是耦合的：记录数越多检索开销越大，检索出的上下文
+      越长 prefill 和解码开销越大。剪枝会丢证据，合并又会产出更少但更长的检索单元。
+      MemFolder 用 RecordFolder 按语义+实体+时间链把兼容记录合并成更少的检索单元，
+      再用 ContextFolder 把合并组编码成紧凑文本，靠验证反馈修正编码失真。
+      在 LoCoMo / PersonaMem / LongMemEval 三个文本基准和两个多模态基准上验证，
+      Mem0 底座下 RecordFolder 记录数减半仍保留 99.0% 性能，比最强基线高 1.9 个点。
+    verdict: 增量
+    why: 用跨记录结构做合并的思路扎实，但本质仍是检索侧压缩，范式未变
+    note: 常驻理由：检索式记忆压缩这条线目前做得最系统的一篇，benchmark 覆盖也全。
+    added_at: "2026-12-14"
+
+  - id: "2611.25235"
+    title: "Some Memories Must Fade: Persistence and Decay of User Memories in Model Parameters"
+    title_cn: "有些记忆必须褪色：参数记忆的保留与衰减"
+    authors: [Sanidhya Vijayvargiya, Rahul Lokesh]
+    date: "2026-11-18"
+    url: "https://arxiv.org/abs/2611.25235"
+    pdf_url: "https://arxiv.org/pdf/2611.25235"
+    venue: cs.LG / cs.AI
+    summary_cn: >
+      参数化记忆现有做法基本照搬持续学习的目标——无限期保留信息，但这既不可持续
+      也不够用：记忆系统要能稳定事实长留、重复出现的观察被强化、变化的信念被更新、
+      瞬时信息自然褪色。本文用定容量 LoRA（k-hot rank 组合）做存储底座，每个事实
+      独立可控衰减；再训一个轻量控制器，针对每条新事件决定记多深、记多久。
+      构造了一个信念会随时间变化的长周期用户轨迹数据集，测试"有效期内能召回、
+      过期后会拒答"。策略达到 oracle 性能的 86%，而 CL 和 RAG 基线基本只会
+      偏向"一直记得"或"一直不太记得"中的一种。
+    verdict: 新范式
+    why: 把"该忘记什么"做成和"该记住什么"同等地位的显式目标，而非默认全记
+    note: 常驻理由：和 APRIL 的记忆演化/遗忘角度直接相关，是目前看到对"遗忘"
+      最认真的形式化。
+    added_at: "2026-12-14"
+
+  - id: "2610.20399"
+    title: "Cortex: Consolidating Context into Parametric Memory"
+    title_cn: "Cortex：把上下文固化进参数记忆"
+    authors: [Jintian Zhang, Feng He, Xinnian Liang, Ziwen Xu, Haoming Xu, Haojing Huang, Shuangzhi Wu, Ningyu Zhang]
+    date: "2026-10-14"
+    url: "https://arxiv.org/abs/2610.20399"
+    pdf_url: "https://arxiv.org/pdf/2610.20399"
+    venue: cs.CL / cs.AI / cs.CV / cs.LG / cs.MA
+    summary_cn: >
+      上下文能提升效果，但移除上下文后增益也随之消失。本文借鉴生物系统巩固过程，
+      把"记忆巩固"形式化为：在保留增益的同时不损害其他能力，并用同一个目标把
+      情境编辑、技能学习、行为引导三件事统一起来。Cortex 生成前瞻性 query 预判
+      上下文未来会被怎么用，再把情境条件化输出蒸馏成可合并的低秩或结构化 FFN
+      更新。横跨 4B–120B 稠密与 MoE、纯文本与多模态模型测试，多数场景下处于
+      "巩固—保留"帕累托前沿；14B 模型连续 50 次事实编辑后，仍能恢复 88.9%
+      的上下文增益，同时保留 99.8% 的原有非目标能力。
+    verdict: 新范式
+    why: 把情境编辑、技能学习、行为引导三个此前分开研究的问题收进同一个目标函数
+    note: 常驻理由：技术报告写得厚实，术语和框架值得借用，即便不采用其具体方法。
+    added_at: "2026-12-14"

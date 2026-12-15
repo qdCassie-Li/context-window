@@ -136,6 +136,35 @@ MIT
 速递会**把多模态论文排到队尾**（不硬排除，因为部分多模态记忆工作的方法仍可借鉴）。
 判定规则在 `src/brief.py:_is_multimodal`，命中 2 个以上多模态标记词即视为多模态。
 
+## 常驻精读清单与收藏
+
+### 精读清单（学习路径页 `#/learn`）
+
+`config/pinned-papers.yaml` 手工维护「正在读」的几篇 paper，由 `src/build_catalog.py`
+编译进 `data/catalog.json` 的 `pinned` 字段，在 `#/learn` 顶部常驻展示。
+它和每日抓取的 `papers.json` 是两套数据：前者不随流水线轮换，只手动增删。
+新增一篇就往 YAML 的 `pinned` 列表里加一条，重跑 `python src/build_catalog.py` 即可。
+
+### 收藏（`#/favorites`）
+
+收藏按钮挂在「中文速递」和「Daily」卡片上。写入路径：
+
+1. 点 ☆ → 若本机没有 token，弹出配置框；
+2. token 存在浏览器 `localStorage`（键 `cw_gh_token`），不进代码、不上传第三方；
+3. 前端 `GET /repos/{owner}/{repo}/contents/data/favorites.json` 拿当前 `sha` 和 base64 内容；
+4. 增删后 `PUT` 回去，带 `sha` 和 commit message。
+
+**权限边界**：写操作依赖 GitHub 仓库写权限——classic token 勾 `public_repo`，
+或 fine-grained token 给本仓库 Contents: write。别人没有有效 token 时 PUT 会被 GitHub
+返回 401/403，所以「只有本人能收藏」由 GitHub 权限体系保证，不是前端硬编码判断。
+token 在 GitHub → Settings → Developer settings → Personal access tokens 生成。
+
+**为什么走 Contents API 而不是静态 JSON**：GitHub Pages 从 main 分支 serve 文件，
+commit 后有部署延迟；Contents API 读的是仓库当前状态，收藏后即时可见。
+
+**隐私边界**：`favorites.json` 在 public 仓库里，收藏列表对所有访客只读可见，
+只有增删需要 token。若希望列表也仅自己可见，把读取路径同样改为带 token 的 API 请求即可。
+
 ## 本地调试的坑
 
 `python src/main.py --no-llm` 会**覆盖** `data/daily/*.json`，把已生成的点睛和速递抹掉。

@@ -211,6 +211,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:30px 24px 60px}
 .prose table{border-collapse:collapse;font-size:12.5px;min-width:100%}
 .prose th,.prose td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
 .prose th{background:var(--line-2);font-weight:600;color:var(--ink);white-space:nowrap}
+.pin-note{font-size:12px;color:var(--ink-3);margin:-4px 0 10px;font-style:italic;
+  padding-left:9px;border-left:2px solid var(--line)}
 
 /* ---------- 中文速递 ---------- */
 .brieflist{display:flex;flex-direction:column;gap:12px}
@@ -238,3 +240,40 @@ main{max-width:var(--maxw);margin:0 auto;padding:30px 24px 60px}
 .brief-why.v-doubt b{color:var(--low)}
 .brief-why.v-inc{background:var(--line-2)}
 .brief-why.v-inc b{color:var(--ink-3)}
+
+/* ---------- 收藏（仅本人可写） ---------- */
+.fav-btn{font-size:11.5px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-3);cursor:pointer;transition:.12s;
+  white-space:nowrap;line-height:1.5;font-family:inherit}
+.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fav-btn.on{background:var(--mid-bg);border-color:transparent;color:var(--mid)}
+.fav-btn:disabled{opacity:.5;cursor:wait}
+.fav-cfg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;
+  margin-bottom:18px;border:1px dashed var(--line);border-radius:var(--radius);
+  font-size:13px;color:var(--ink-2);background:var(--surface)}
+.fav-cfg.ok{border-style:solid;border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.fav-cfg .btn{margin-left:auto}
+
+/* token 配置弹层 */
+.fav-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;
+  justify-content:center;padding:20px}
+.fav-modal.hidden{display:none}
+.fav-modal-bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.fav-modal-box{position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:24px;max-width:460px;width:100%;
+  box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.fav-modal-box h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.fav-modal-box p{margin:0 0 15px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.fav-modal-box code{font-family:var(--mono);font-size:12px;background:var(--line-2);
+  padding:1px 5px;border-radius:4px;color:var(--ink)}
+.fav-modal-box input{width:100%;padding:9px 12px;border:1px solid var(--line);
+  border-radius:8px;background:var(--bg);color:var(--ink);
+  font-family:var(--mono);font-size:13px;outline:none}
+.fav-modal-box input:focus{border-color:var(--accent)}
+.fav-modal-err{min-height:18px;margin-top:6px;font-size:12px;color:var(--low)}
+.fav-modal-act{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:var(--low);color:#fff}

@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app');
-  const S = { meta: null, today: null, archive: null, papers: null, catalog: null };
+  const S = { meta: null, today: null, archive: null, papers: null, catalog: null, favorites: null };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +37,7 @@
       <div class="card-top">${conf}<span class="chip src">${esc(it.source_name)}</span>${up}</div>
       <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
       ${ins || `<p class="card-abs">${esc(it.abstract).slice(0, 220)}</p>`}
-      <div class="card-foot">${chipDims(it.dims)}<span style="margin-left:auto">${esc(it.date)}${repo}</span></div>
+      <div class="card-foot">${chipDims(it.dims)}${favBtn(it)}<span style="margin-left:auto">${esc(it.date)}${repo}</span></div>
     </article>`;
   }
 
@@ -280,6 +280,235 @@
   }
 
 
+  /* ---------- 收藏（仅本人可写：GitHub 仓库写权限即权限边界） ---------- */
+  const GH = {
+    owner: 'qdCassie-Li', repo: 'context-window',
+    branch: 'main', path: 'data/favorites.json',
+  };
+  const TOKEN_KEY = 'cw_gh_token';
+  const favReg = {};   // key -> 卡片原始 item，点击收藏时取用
+  const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
+  const setToken = (t) => t
+    ? localStorage.setItem(TOKEN_KEY, t)
+    : localStorage.removeItem(TOKEN_KEY);
+  const favKey = (it) => String(it?.url || it?.pdf_url || it?.title || '')
+    .replace(/^https?:\/\//, '').replace(/\/+$/, '').toLowerCase();
+
+  const b64encode = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin);
+  };
+  const b64decode = (b64) => {
+    const bin = atob(String(b64 || '').replace(/\s/g, ''));
+    return new TextDecoder('utf-8').decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  };
+  const apiURL = () =>
+    `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}?ref=${GH.branch}&t=${Date.now()}`;
+
+  async function favReadRemote(token) {
+    const headers = { 'Accept': 'application/vnd.github+json' };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const r = await fetch(apiURL(), { headers });
+    if (r.status === 404) return { data: { items: [], updated_at: null }, sha: null };
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    return { data: JSON.parse(b64decode(j.content)), sha: j.sha };
+  }
+
+  async function favWriteRemote(token, data, sha) {
+    const body = {
+      message: `fav: ${data.items.length} favorites (${new Date().toISOString()})`,
+      content: b64encode(JSON.stringify(data, null, 2) + '\n'),
+      branch: GH.branch,
+    };
+    if (sha) body.sha = sha;
+    const r = await fetch(apiURL(), {
+      method: 'PUT',
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) {
+      let msg = '';
+      try { msg = (await r.json()).message || ''; } catch { /* ignore */ }
+      throw new Error(`HTTP ${r.status}${msg ? ' · ' + msg : ''}`);
+    }
+  }
+
+  async function loadFavorites() {
+    // 优先读 Contents API：写入后即时可见，无 GitHub Pages 部署延迟
+    try {
+      const { data } = await favReadRemote(getToken());
+      S.favorites = (data && Array.isArray(data.items))
+        ? data : { items: [], updated_at: null };
+    } catch {
+      const j = await getJSON('./data/favorites.json');
+      S.favorites = (j && Array.isArray(j.items)) ? j : { items: [], updated_at: null };
+    }
+  }
+
+  function normalizeFav(it) {
+    const b = it.brief || {};
+    return {
+      key: favKey(it),
+      id: it.id || b.id || '',
+      url: it.url || b.url || '',
+      pdf_url: it.pdf_url || (it.id ? `https://arxiv.org/pdf/${it.id}` : ''),
+      title: it.title || '',
+      title_cn: b.title_cn || it.title_cn || '',
+      summary_cn: b.summary_cn || it.summary_cn || '',
+      abstract: it.abstract || '',
+      insight: it.insight || '',
+      why: b.why || '',
+      verdict: b.verdict || '',
+      dims: it.dims || [],
+      source_name: it.source_name || '',
+      date: it.date || '',
+      added_at: new Date().toISOString(),
+    };
+  }
+
+  function favBtn(it) {
+    const key = favKey(it);
+    if (key) favReg[key] = it;
+    const on = (S.favorites?.items || []).some(x => favKey(x) === key);
+    return `<button class="fav-btn${on ? ' on' : ''}" data-fav="${esc(key)}"
+      title="${on ? '取消收藏' : '收藏（仅本人可操作）'}">${on ? '★ 已收藏' : '☆ 收藏'}</button>`;
+  }
+
+  let toastTimer;
+  function toast(msg, bad) {
+    let el = $('#toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast'; }, 2400);
+  }
+
+  async function toggleFavorite(it, btn) {
+    const token = getToken();
+    if (!token) {
+      openTokenModal(() => toggleFavorite(it, btn));
+      return;
+    }
+    btn.disabled = true;
+    try {
+      const { data, sha } = await favReadRemote(token);
+      const items = Array.isArray(data.items) ? data.items : [];
+      const key = favKey(it);
+      const idx = items.findIndex(x => favKey(x) === key);
+      let action;
+      if (idx >= 0) { items.splice(idx, 1); action = '已取消收藏'; }
+      else { items.unshift(normalizeFav(it)); action = '已收藏'; }
+      data.items = items;
+      data.updated_at = new Date().toISOString();
+      await favWriteRemote(token, data, sha);
+      S.favorites = data;
+      toast(action);
+      render();
+    } catch (e) {
+      toast('收藏失败：' + e.message, true);
+      if (btn.isConnected) btn.disabled = false;
+    }
+  }
+
+  let pendingFavAction = null;
+  function ensureTokenModal() {
+    let el = $('#fav-modal');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'fav-modal';
+    el.className = 'fav-modal hidden';
+    el.innerHTML = `
+      <div class="fav-modal-bd"></div>
+      <div class="fav-modal-box" role="dialog" aria-modal="true">
+        <h3>配置收藏权限</h3>
+        <p>收藏需要你本人的 GitHub token，对该仓库有 Contents 写权限：classic token 勾 <code>public_repo</code>，或 fine-grained token 给 Contents: write。token 只保存在这台浏览器，不会上传第三方。</p>
+        <input type="password" id="fav-token-input" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false">
+        <div class="fav-modal-err" id="fav-modal-err"></div>
+        <div class="fav-modal-act">
+          <button class="btn" id="fav-modal-cancel">取消</button>
+          <button class="btn primary" id="fav-modal-save">保存</button>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+    $('.fav-modal-bd', el).onclick = closeTokenModal;
+    $('#fav-modal-cancel', el).onclick = closeTokenModal;
+    $('#fav-modal-save', el).onclick = saveToken;
+    $('#fav-token-input', el).onkeydown = (e) => { if (e.key === 'Enter') saveToken(); };
+    return el;
+  }
+  function openTokenModal(after) {
+    pendingFavAction = after || null;
+    const el = ensureTokenModal();
+    el.classList.remove('hidden');
+    const inp = $('#fav-token-input', el);
+    inp.value = getToken();
+    $('#fav-modal-err', el).textContent = '';
+    setTimeout(() => inp.focus(), 0);
+  }
+  function closeTokenModal() {
+    $('#fav-modal')?.classList.add('hidden');
+    pendingFavAction = null;
+  }
+  async function saveToken() {
+    const inp = $('#fav-token-input');
+    const t = inp.value.trim();
+    if (!t) { $('#fav-modal-err').textContent = '请输入 token'; return; }
+    const after = pendingFavAction;
+    setToken(t);
+    closeTokenModal();
+    toast('token 已保存到本机浏览器');
+    await loadFavorites();
+    render();
+    if (after) await after();
+  }
+
+  function viewFavorites() {
+    const token = getToken();
+    const items = S.favorites?.items || [];
+    const cfg = token
+      ? `<div class="fav-cfg ok"><span>✓ 已配置本人 token（仅存本机浏览器；写权限由 GitHub 仓库校验）</span>
+           <button class="btn" id="fav-logout">移除 token</button></div>`
+      : `<div class="fav-cfg"><span>收藏只有你能增删：需你本人的 GitHub token 才能写入仓库。</span>
+           <button class="btn primary" id="fav-login">配置 token</button></div>`;
+    const cards = items.map(f => {
+      const key = favKey(f);
+      favReg[key] = f;
+      const v = f.verdict || '';
+      const au = String(f.authors || '').split(',').slice(0, 3).join(',');
+      return `<article class="brief">
+        <div class="brief-h">
+          ${v ? `<span class="vtag ${vCls[v] || 'v-inc'}">${esc(v)}</span>` : ''}
+          <h3><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title_cn || f.title)}</a></h3>
+          <span class="chip src">${esc(f.source_name || '')}</span>
+        </div>
+        <div class="brief-orig">${esc(f.title)}${au ? ' · ' + esc(au) : ''} · ${esc(f.date)}</div>
+        <p class="brief-s">${esc(f.summary_cn || f.abstract || '')}</p>
+        ${f.why ? `<div class="brief-why ${vCls[v] || 'v-inc'}"><b>判断</b>${esc(f.why)}</div>` : ''}
+        <div class="card-foot">${chipDims(f.dims)}${favBtn(f)}
+          <span style="margin-left:auto">收藏于 ${esc((f.added_at || '').slice(0, 10))}</span></div>
+      </article>`;
+    }).join('');
+    return `<div class="sec-head"><h2>收藏 · ${items.length} 篇</h2><a href="#/">← 首页</a></div>
+      <p class="lede">收藏夹只你一人可增删：写入经由 GitHub 仓库权限校验；列表对所有访客只读可见。
+        在「中文速递 / Daily」卡片上点 ☆ 收藏，再从这里找回。</p>
+      ${cfg}
+      ${cards ? `<div class="brieflist">${cards}</div>`
+        : '<div class="empty">还没有收藏。去「中文速递」或「Daily」点 ☆ 收藏一篇试试。</div>'}`;
+  }
+
   /* ---------- 学习路径（轻量 Markdown 渲染） ---------- */
   function md2html(md) {
     const lines = md.split('\n');
@@ -323,11 +552,41 @@
     return out.join('\n');
   }
 
+  const vCls = { '新范式': 'v-new', '增量': 'v-inc', '存疑': 'v-doubt' };
+
   function viewLearn() {
+    const pin = S.catalog?.pinned;
+    const pinSec = (pin?.items || []).length ? `
+      <section class="sec">
+        <div class="sec-head"><h2>精读清单 · 常驻 ${pin.items.length} 篇</h2>
+          <span style="font-size:12.5px;color:var(--ink-3)">手工维护，不随每日轮换</span></div>
+        <p class="lede">${esc(pin.note || '')}</p>
+        <div class="brieflist">${pin.items.map(p => {
+          const v = p.verdict || '增量';
+          const au = (p.authors || []).slice(0, 3).join(', ')
+            + ((p.authors || []).length > 3 ? ' et al.' : '');
+          return `<article class="brief">
+            <div class="brief-h">
+              <span class="vtag ${vCls[v] || 'v-inc'}">${esc(v)}</span>
+              <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title_cn || p.title)}</a></h3>
+              <span class="chip src">${esc(p.venue || '')}</span>
+            </div>
+            <div class="brief-orig">${esc(p.title)} · ${esc(au)} · ${esc(p.date)}</div>
+            <p class="brief-s">${esc(p.summary_cn)}</p>
+            ${p.why ? `<div class="brief-why ${vCls[v] || 'v-inc'}"><b>判断</b>${esc(p.why)}</div>` : ''}
+            ${p.note ? `<div class="pin-note">${esc(p.note)}</div>` : ''}
+            <div class="card-foot"><span class="chip">常驻精读</span>
+              <a class="dl" href="${esc(p.pdf_url)}" target="_blank" rel="noopener">PDF</a>
+              <span style="margin-left:auto">${esc(p.added_at || '')}</span></div>
+          </article>`;
+        }).join('')}</div>
+      </section>` : '';
     const md = S.pathMd;
-    if (!md) return `<div class="empty">学习路径尚未生成。</div>`;
+    if (!md && !pinSec) return `<div class="empty">学习路径尚未生成。</div>`;
     return `<div class="sec-head"><h2>Agentic RL 学习路径</h2><a href="#/">← 首页</a></div>
-      <article class="prose">${md2html(md)}</article>`;
+      ${pinSec}
+      ${md ? `<section class="sec"><div class="sec-head"><h2>路径正文</h2></div>
+        <article class="prose">${md2html(md)}</article></section>` : ''}`;
   }
 
 
@@ -360,7 +619,7 @@
         <div class="brief-orig">${esc(it.title)}</div>
         <p class="brief-s">${esc(b.summary_cn)}</p>
         ${b.why ? `<div class="brief-why ${vCls[v] || 'v-inc'}"><b>判断</b>${esc(b.why)}</div>` : ''}
-        <div class="card-foot">${dims}<span style="margin-left:auto">${esc(it.date)}</span></div>
+        <div class="card-foot">${dims}${favBtn(it)}<span style="margin-left:auto">${esc(it.date)}</span></div>
       </article>`;
     }).join('');
     const vSummary = ['新范式', '存疑', '增量']
@@ -378,6 +637,7 @@
     '': viewHome, '/': viewHome, '/papers': viewPapers,
     '/daily': viewDaily, '/dims': viewDims, '/archive': viewArchive,
     '/data': viewData, '/benchmarks': viewBench, '/learn': viewLearn, '/brief': viewBrief,
+    '/favorites': viewFavorites,
   };
 
   function render() {
@@ -400,6 +660,17 @@
     app.querySelectorAll('[data-kind]').forEach(el => {
       el.onclick = () => { bflt.kind = el.dataset.kind; render(); };
     });
+    app.querySelectorAll('[data-fav]').forEach(el => {
+      el.onclick = () => toggleFavorite(favReg[el.dataset.fav] || { url: el.dataset.fav }, el);
+    });
+    const login = $('#fav-login');
+    if (login) login.onclick = () => openTokenModal(async () => { await loadFavorites(); render(); });
+    const logout = $('#fav-logout');
+    if (logout) logout.onclick = () => {
+      setToken('');
+      toast('已移除本机 token（收藏列表仍可公开查看）');
+      render();
+    };
     const q = $('#q');
     if (q) {
       q.oninput = (e) => {
@@ -415,6 +686,7 @@
     S.archive = await getJSON('./data/archive.json');
     S.papers = await getJSON('./data/papers.json');
     S.catalog = await getJSON('./data/catalog.json');
+    await loadFavorites();
     try { const r = await fetch('./config/agentic-rl-path.md'); S.pathMd = r.ok ? await r.text() : ''; }
     catch { S.pathMd = ''; }
     const latest = S.archive?.days?.[0]?.date;

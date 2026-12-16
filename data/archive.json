@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-16",
+   "count": 71,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+     "url": "https://huggingface.co/papers/2612.24625"
+    },
+    {
+     "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
+     "url": "https://arxiv.org/abs/2612.22966"
+    },
+    {
+     "title": "MobiWeaver: A Multi-Agent Framework for Human Mobility Generation with Action-Level Credit Assignment",
+     "url": "https://arxiv.org/abs/2612.24434"
+    }
+   ]
+  },
+  {
    "date": "2026-12-15",
    "count": 136,
    "has_digest": false,
@@ -134,5 +153,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-15 23:02"
+ "updated_at": "2026-12-16 17:16"
 }

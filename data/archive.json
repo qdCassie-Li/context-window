@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-18",
+   "count": 65,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "Sentence Filtering for Adaptive Retrieval-Augmented Generation in Multi-Hop Question Answering",
+     "url": "https://arxiv.org/abs/2612.25581"
+    },
+    {
+     "title": "SALT: Salience-Aware Lexical Trie for Long-Context Compression",
+     "url": "https://arxiv.org/abs/2607.17486"
+    },
+    {
+     "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+     "url": "https://arxiv.org/abs/2612.25873"
+    }
+   ]
+  },
+  {
    "date": "2026-12-17",
    "count": 70,
    "has_digest": false,
@@ -172,5 +191,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-17 09:30"
+ "updated_at": "2026-12-18 07:45"
 }

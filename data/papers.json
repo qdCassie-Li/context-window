@@ -1,6 +1,52 @@
 {
  "items": [
   {
+   "id": "2612.24939",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation",
+   "abstract": "Coding agents iterate rapidly by testing programs in cheap, resettable sandboxes. On a robot, trial and error in the real scene can be costly and irreversible. We introduce RehearseBot, a multi-agent framework that reconstructs observed scenes into physical sandboxes, environments isolated from the real world in which a robot rehearses a program, predicts its outcome, and receives feedback before acting. A shared formal task specification unifies task-relevant modeling, deterministic checks of task conditions and safety constraints during rehearsal, and vision-corroborated progress assessment; fast-slow synchronization updates object poses and asynchronously refines physics to curb drift; and repairs that work become skills for later episodes. We evaluate RehearseBot on eight long-horizon tasks and twelve safety tasks across three simulated benchmarks. On the long-horizon tasks, it achieves 75% task success versus 40% for the strongest baseline, while requiring 27% fewer robot executions per completed subtask than a no-sandbox variant. Formal task specifications improve rehearsal feedback and task success over natural-language specifications in these experiments. On ManiGuard, RehearseBot achieves 68.3% safe success versus 11.7% for the best fine-tuned policy.",
+   "url": "https://huggingface.co/papers/2612.24939",
+   "date": "2026-12-16",
+   "authors": [
+    "Jixin Yan",
+    "Simon Sinong Zhan",
+    "Yiyan Peng",
+    "Feishi Wang",
+    "Changhe Chen",
+    "Xiangyu Shi",
+    "Philip Wang",
+    "Ruohan Zhang",
+    "Manling Li",
+    "Qi Zhu"
+   ],
+   "categories": [],
+   "upvotes": 1,
+   "num_comments": 2,
+   "github_repo": "",
+   "project_page": "https://rehearsebot.github.io/",
+   "arxiv_url": "https://arxiv.org/abs/2612.24939",
+   "also_in": [],
+   "dims": [
+    "multi_agent"
+   ],
+   "primary_dims": [
+    "multi_agent"
+   ],
+   "dim_detail": {
+    "multi_agent": {
+     "score": 4.0,
+     "matched": [
+      "agent framework",
+      "multi-agent"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 8.0,
+   "first_seen": "2026-12-17"
+  },
+  {
    "id": "2612.24625",
    "source": "hf_daily",
    "source_name": "HF Daily",
@@ -19,8 +65,8 @@
     "Kui Ren"
    ],
    "categories": [],
-   "upvotes": 3,
-   "num_comments": 1,
+   "upvotes": 9,
+   "num_comments": 4,
    "github_repo": "",
    "project_page": "",
    "arxiv_url": "https://arxiv.org/abs/2612.24625",
@@ -44,7 +90,7 @@
      "role": "primary"
     }
    },
-   "score": 25.7,
+   "score": 27.0,
    "first_seen": "2026-12-16"
   },
   {
@@ -397,6 +443,49 @@
    "first_seen": "2026-12-16"
   },
   {
+   "id": "2612.20844",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+   "abstract": "Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present Delta-Softmax Attention, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking 0.0 B/tok 3{:}1 hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves 8times super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with 0.38% added parameters, outperforming full memory on LongBench v2 (54.87% vs.\\ 53.28% in 2048 MB) and compressing 262K-token state by 12.0times to 689 MB at 0.0 B/tok.",
+   "url": "https://huggingface.co/papers/2612.20844",
+   "date": "2026-12-16",
+   "authors": [
+    "Ping Guo",
+    "Tiantian Zhang",
+    "Rui Zhang",
+    "Xiaotian Song",
+    "Xi Lin",
+    "Mingxuan Yuan"
+   ],
+   "categories": [],
+   "upvotes": 12,
+   "num_comments": 2,
+   "github_repo": "https://github.com/pgg3/delta-softmax",
+   "project_page": "https://papers.guo-ping.com/delta-softmax/",
+   "arxiv_url": "https://arxiv.org/abs/2612.20844",
+   "also_in": [],
+   "dims": [
+    "long_context"
+   ],
+   "primary_dims": [
+    "long_context"
+   ],
+   "dim_detail": {
+    "long_context": {
+     "score": 7.0,
+     "matched": [
+      "long context",
+      "long-context",
+      "rope"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 13.5,
+   "first_seen": "2026-12-16"
+  },
+  {
    "id": "2612.24958",
    "source": "arxiv",
    "source_name": "cs.AI",
@@ -564,49 +653,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "2612.20844",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
-   "abstract": "Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present Delta-Softmax Attention, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking 0.0 B/tok 3{:}1 hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves 8times super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with 0.38% added parameters, outperforming full memory on LongBench v2 (54.87% vs.\\ 53.28% in 2048 MB) and compressing 262K-token state by 12.0times to 689 MB at 0.0 B/tok.",
-   "url": "https://huggingface.co/papers/2612.20844",
-   "date": "2026-12-16",
-   "authors": [
-    "Ping Guo",
-    "Tiantian Zhang",
-    "Rui Zhang",
-    "Xiaotian Song",
-    "Xi Lin",
-    "Mingxuan Yuan"
-   ],
-   "categories": [],
-   "upvotes": 8,
-   "num_comments": 1,
-   "github_repo": "https://github.com/pgg3/delta-softmax",
-   "project_page": "https://papers.guo-ping.com/delta-softmax/",
-   "arxiv_url": "https://arxiv.org/abs/2612.20844",
-   "also_in": [],
-   "dims": [
-    "long_context"
-   ],
-   "primary_dims": [
-    "long_context"
-   ],
-   "dim_detail": {
-    "long_context": {
-     "score": 7.0,
-     "matched": [
-      "long context",
-      "long-context",
-      "rope"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 12.8,
-   "first_seen": "2026-12-16"
-  },
-  {
    "id": "2612.04978",
    "source": "hf_daily",
    "source_name": "HF Daily",
@@ -624,7 +670,7 @@
     "Stefano Soatto"
    ],
    "categories": [],
-   "upvotes": 1,
+   "upvotes": 2,
    "num_comments": 2,
    "github_repo": "",
    "project_page": "",
@@ -646,7 +692,7 @@
      "role": "primary"
     }
    },
-   "score": 12.0,
+   "score": 12.4,
    "first_seen": "2026-12-16"
   },
   {
@@ -942,8 +988,8 @@
    ],
    "announce_type": "new",
    "also_in": [
-    "cs.AI",
-    "cs.IR"
+    "cs.IR",
+    "cs.AI"
    ],
    "dims": [
     "memory",
@@ -1213,8 +1259,8 @@
     "Lizi Liao"
    ],
    "categories": [],
-   "upvotes": 6,
-   "num_comments": 1,
+   "upvotes": 8,
+   "num_comments": 3,
    "github_repo": "https://github.com/chrisx599/EVA",
    "project_page": "https://liang-zhengyang.github.io/eva/",
    "arxiv_url": "https://arxiv.org/abs/2612.21700",
@@ -1234,7 +1280,7 @@
      "role": "primary"
     }
    },
-   "score": 8.4,
+   "score": 8.8,
    "first_seen": "2026-12-16"
   },
   {
@@ -1255,7 +1301,7 @@
     "Pan Zhou"
    ],
    "categories": [],
-   "upvotes": 3,
+   "upvotes": 5,
    "num_comments": 2,
    "github_repo": "",
    "project_page": "",
@@ -1276,7 +1322,7 @@
      "role": "primary"
     }
    },
-   "score": 7.7,
+   "score": 8.2,
    "first_seen": "2026-12-16"
   },
   {
@@ -1297,8 +1343,8 @@
     "Rao Muhammad Anwer"
    ],
    "categories": [],
-   "upvotes": 5,
-   "num_comments": 1,
+   "upvotes": 8,
+   "num_comments": 2,
    "github_repo": "",
    "project_page": "https://www.recursci.com/astrowm/",
    "arxiv_url": "https://arxiv.org/abs/2612.24370",
@@ -1321,7 +1367,7 @@
      "role": "primary"
     }
    },
-   "score": 7.2,
+   "score": 7.8,
    "first_seen": "2026-12-16"
   },
   {
@@ -3795,8 +3841,8 @@
     "Ziqi Chen"
    ],
    "categories": [],
-   "upvotes": 37,
-   "num_comments": 2,
+   "upvotes": 39,
+   "num_comments": 3,
    "github_repo": "https://github.com/camel-ai/camel",
    "project_page": "https://www.camel-ai.org/",
    "arxiv_url": "https://arxiv.org/abs/2612.18082",
@@ -4087,7 +4133,7 @@
     "Matei Zaharia"
    ],
    "categories": [],
-   "upvotes": 20,
+   "upvotes": 22,
    "num_comments": 2,
    "github_repo": "https://github.com/facebookresearch/ArtRL",
    "project_page": "https://artrl.ai/",
@@ -4108,7 +4154,7 @@
      "role": "primary"
     }
    },
-   "score": 10.5,
+   "score": 10.7,
    "first_seen": "2026-12-15"
   },
   {
@@ -24533,5 +24579,5 @@
    "first_seen": "2026-12-09"
   }
  ],
- "updated_at": "2026-12-16 17:16"
+ "updated_at": "2026-12-17 09:30"
 }

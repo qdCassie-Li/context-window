@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-19",
+   "count": 98,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "Faithful or Silent? Evaluating Retrieval Design and Abstention Behavior in Medical Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.28091"
+    },
+    {
+     "title": "QMMR: Quantum-Inspired Redundancy Control for Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.28510"
+    },
+    {
+     "title": "Fast Weight External Memory",
+     "url": "https://huggingface.co/papers/2612.27029"
+    }
+   ]
+  },
+  {
    "date": "2026-12-18",
    "count": 65,
    "has_digest": false,
@@ -191,5 +210,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-18 07:45"
+ "updated_at": "2026-12-19 07:49"
 }

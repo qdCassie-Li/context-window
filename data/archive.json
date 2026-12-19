@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-20",
+   "count": 141,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "QMMR: Quantum-Inspired Redundancy Control for Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.28510v1"
+    },
+    {
+     "title": "Sentence Filtering for Adaptive Retrieval-Augmented Generation in Multi-Hop Question Answering",
+     "url": "https://arxiv.org/abs/2612.25581v1"
+    },
+    {
+     "title": "A Four-Layer Neurosymbolic Hyperontology Architecture for Local Retrieval-Augmented Generation: Integrating Syntactic n-Grams, Soft Cosine Similarity, Meaning-Text Lexical Functions, and Arithmetic Congruence Indexing",
+     "url": "https://arxiv.org/abs/2612.16054v1"
+    }
+   ]
+  },
+  {
    "date": "2026-12-19",
    "count": 98,
    "has_digest": false,
@@ -210,5 +229,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-19 07:49"
+ "updated_at": "2026-12-20 07:16"
 }

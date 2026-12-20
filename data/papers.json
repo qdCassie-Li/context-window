@@ -1096,8 +1096,8 @@
     "Tianyang Gao"
    ],
    "categories": [],
-   "upvotes": 18,
-   "num_comments": 4,
+   "upvotes": 19,
+   "num_comments": 5,
    "github_repo": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench",
    "project_page": "https://speedai.com/research/codar-bio-bench",
    "arxiv_url": "https://arxiv.org/abs/2612.25928",
@@ -1119,7 +1119,49 @@
      "role": "primary"
     }
    },
-   "score": 10.2,
+   "score": 10.4,
+   "first_seen": "2026-12-20"
+  },
+  {
+   "id": "2612.23707",
+   "source": "hf_daily",
+   "source_name": "HF Daily",
+   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+   "abstract": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender's current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender's weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM judge penalizes over-refusal. Against X-Teaming, an adaptive multi-turn attack framework whose conversations are more than twice as long as our training games, PARRY-Shared reduces attack success rates by 31 to 47 percentage points across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a new state of the art in multi-turn safety as measured by X-Teaming. These results show that online self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations or a more capable attacker model.",
+   "url": "https://huggingface.co/papers/2612.23707",
+   "date": "2026-12-18",
+   "authors": [
+    "Mickel Liu",
+    "Arman Zharmagambetov",
+    "Liwei Jiang",
+    "Jacqueline He",
+    "Luke Zettlemoyer",
+    "Natasha Jaques"
+   ],
+   "categories": [],
+   "upvotes": 2,
+   "num_comments": 2,
+   "github_repo": "https://github.com/facebookresearch/parry",
+   "project_page": "https://mickelliu.github.io/parry",
+   "arxiv_url": "https://arxiv.org/abs/2612.23707",
+   "also_in": [],
+   "dims": [
+    "agent_rl"
+   ],
+   "primary_dims": [
+    "agent_rl"
+   ],
+   "dim_detail": {
+    "agent_rl": {
+     "score": 6.0,
+     "matched": [
+      "agent reinforcement learning",
+      "self-play"
+     ],
+     "role": "primary"
+    }
+   },
+   "score": 10.4,
    "first_seen": "2026-12-20"
   },
   {
@@ -1195,48 +1237,6 @@
      "matched": [
       "agent reinforcement learning",
       "policy optimization"
-     ],
-     "role": "primary"
-    }
-   },
-   "score": 10.0,
-   "first_seen": "2026-12-20"
-  },
-  {
-   "id": "2612.23707",
-   "source": "hf_daily",
-   "source_name": "HF Daily",
-   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
-   "abstract": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender's current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender's weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM judge penalizes over-refusal. Against X-Teaming, an adaptive multi-turn attack framework whose conversations are more than twice as long as our training games, PARRY-Shared reduces attack success rates by 31 to 47 percentage points across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a new state of the art in multi-turn safety as measured by X-Teaming. These results show that online self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations or a more capable attacker model.",
-   "url": "https://huggingface.co/papers/2612.23707",
-   "date": "2026-12-18",
-   "authors": [
-    "Mickel Liu",
-    "Arman Zharmagambetov",
-    "Liwei Jiang",
-    "Jacqueline He",
-    "Luke Zettlemoyer",
-    "Natasha Jaques"
-   ],
-   "categories": [],
-   "upvotes": 1,
-   "num_comments": 2,
-   "github_repo": "https://github.com/facebookresearch/parry",
-   "project_page": "https://mickelliu.github.io/parry",
-   "arxiv_url": "https://arxiv.org/abs/2612.23707",
-   "also_in": [],
-   "dims": [
-    "agent_rl"
-   ],
-   "primary_dims": [
-    "agent_rl"
-   ],
-   "dim_detail": {
-    "agent_rl": {
-     "score": 6.0,
-     "matched": [
-      "agent reinforcement learning",
-      "self-play"
      ],
      "role": "primary"
     }
@@ -5223,8 +5223,8 @@
     "Ting Yu"
    ],
    "categories": [],
-   "upvotes": 12,
-   "num_comments": 2,
+   "upvotes": 14,
+   "num_comments": 3,
    "github_repo": "https://github.com/cirrus-agents/cirrus-search",
    "project_page": "https://cirrus-agents.github.io/cirrus-search/",
    "arxiv_url": "https://arxiv.org/abs/2612.28290",
@@ -5247,7 +5247,7 @@
      "role": "primary"
     }
    },
-   "score": 9.5,
+   "score": 9.7,
    "first_seen": "2026-12-19"
   },
   {
@@ -5270,7 +5270,7 @@
    ],
    "categories": [],
    "upvotes": 10,
-   "num_comments": 1,
+   "num_comments": 2,
    "github_repo": "https://github.com/mazihan880/CodeVerifier",
    "project_page": "https://huggingface.co/MichaelErchi/CodeVerifier",
    "arxiv_url": "https://arxiv.org/abs/2612.29253",
@@ -5757,7 +5757,7 @@
    ],
    "categories": [],
    "upvotes": 4,
-   "num_comments": 1,
+   "num_comments": 2,
    "github_repo": "https://github.com/ShawnChenn/FaithProfileBench",
    "project_page": "",
    "arxiv_url": "https://arxiv.org/abs/2612.28814",
@@ -5802,7 +5802,7 @@
     "Bo An"
    ],
    "categories": [],
-   "upvotes": 3,
+   "upvotes": 4,
    "num_comments": 2,
    "github_repo": "https://github.com/R0k1e/vendor-onboarding",
    "project_page": "",
@@ -5823,7 +5823,7 @@
      "role": "primary"
     }
    },
-   "score": 7.7,
+   "score": 8.0,
    "first_seen": "2026-12-19"
   },
   {
@@ -8681,7 +8681,7 @@
     "Yining Zheng"
    ],
    "categories": [],
-   "upvotes": 105,
+   "upvotes": 108,
    "num_comments": 3,
    "github_repo": "https://github.com/Linxi000/attention-misalignment",
    "project_page": "",
@@ -35186,5 +35186,5 @@
    "first_seen": "2026-12-09"
   }
  ],
- "updated_at": "2026-12-20 07:16"
+ "updated_at": "2026-12-21 07:45"
 }

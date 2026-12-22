@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-22",
+   "count": 62,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "Training-Free Speedup for Retrieval-Augmented Generation with Staged Parallel Speculation",
+     "url": "https://arxiv.org/abs/2612.30830"
+    },
+    {
+     "title": "EvoLog: Tracking Knowledge Evolution with Logs for Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.30707"
+    },
+    {
+     "title": "MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay",
+     "url": "https://arxiv.org/abs/2612.30181"
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "count": 140,
    "has_digest": false,
@@ -248,5 +267,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-21 07:45"
+ "updated_at": "2026-12-22 10:17"
 }

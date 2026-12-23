@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-23",
+   "count": 150,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "ThreadAtlas: A Provenance-Preserving Knowledge Graph Framework for Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.33760"
+    },
+    {
+     "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation",
+     "url": "https://huggingface.co/papers/2612.32148"
+    },
+    {
+     "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+     "url": "https://arxiv.org/abs/2612.34253"
+    }
+   ]
+  },
+  {
    "date": "2026-12-22",
    "count": 62,
    "has_digest": false,
@@ -267,5 +286,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-22 10:17"
+ "updated_at": "2026-12-23 08:37"
 }

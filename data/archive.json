@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-24",
+   "count": 91,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "HAT-RAG: A Hierarchical Agentic Retrieval-Augmented Generation Framework for Reliable Industrial Knowledge Question Answering",
+     "url": "https://arxiv.org/abs/2612.37492"
+    },
+    {
+     "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+     "url": "https://huggingface.co/papers/2612.34253"
+    },
+    {
+     "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+     "url": "https://huggingface.co/papers/2612.35527"
+    }
+   ]
+  },
+  {
    "date": "2026-12-23",
    "count": 150,
    "has_digest": false,
@@ -286,5 +305,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-23 08:37"
+ "updated_at": "2026-12-24 08:36"
 }

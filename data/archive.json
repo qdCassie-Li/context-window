@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-25",
+   "count": 64,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "E-LongRAG: Adaptive Post-Retrieval Filtering for Efficient Long-Context Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.39410"
+    },
+    {
+     "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
+     "url": "https://arxiv.org/abs/2612.37853"
+    },
+    {
+     "title": "BayesianRAG: Community-Grounded Belief Propagation for Adaptive Multi-Hop Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.38516"
+    }
+   ]
+  },
+  {
    "date": "2026-12-24",
    "count": 91,
    "has_digest": false,
@@ -305,5 +324,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-24 08:36"
+ "updated_at": "2026-12-25 08:30"
 }

@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-26",
+   "count": 60,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+     "url": "https://huggingface.co/papers/2612.37124"
+    },
+    {
+     "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+     "url": "https://arxiv.org/abs/2612.41435"
+    },
+    {
+     "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+     "url": "https://arxiv.org/abs/2612.40094"
+    }
+   ]
+  },
+  {
    "date": "2026-12-25",
    "count": 64,
    "has_digest": false,
@@ -324,5 +343,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-25 08:30"
+ "updated_at": "2026-12-26 08:22"
 }

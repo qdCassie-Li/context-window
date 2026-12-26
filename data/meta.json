@@ -63,22 +63,22 @@
   }
  ],
  "stats": {
-  "total": 1205,
+  "total": 1326,
   "by_dim": {
-   "memory": 194,
-   "search": 149,
-   "rag": 220,
-   "embedding": 192,
-   "agent_rl": 250,
-   "long_context": 267,
-   "multi_agent": 121,
-   "eval": 37
+   "memory": 215,
+   "search": 169,
+   "rag": 253,
+   "embedding": 230,
+   "agent_rl": 260,
+   "long_context": 289,
+   "multi_agent": 131,
+   "eval": 40
   },
-  "updated_at": "2026-12-26 08:22"
+  "updated_at": "2026-12-27 07:52"
  },
  "today": {
-  "date": "2026-12-26",
-  "count": 60
+  "date": "2026-12-27",
+  "count": 161
  },
- "archive_days": 18
+ "archive_days": 19
 }

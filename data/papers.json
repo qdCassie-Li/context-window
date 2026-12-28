@@ -5358,8 +5358,8 @@
     "Lucian Bicsi"
    ],
    "categories": [],
-   "upvotes": 13,
-   "num_comments": 4,
+   "upvotes": 14,
+   "num_comments": 5,
    "github_repo": "https://github.com/hashgrid-labs/kvbits",
    "project_page": "",
    "arxiv_url": "https://arxiv.org/abs/2612.40502",
@@ -5384,7 +5384,7 @@
      "role": "primary"
     }
    },
-   "score": 21.6,
+   "score": 21.7,
    "first_seen": "2026-12-26"
   },
   {
@@ -5620,7 +5620,7 @@
     "Zhuo Cai"
    ],
    "categories": [],
-   "upvotes": 77,
+   "upvotes": 78,
    "num_comments": 2,
    "github_repo": "",
    "project_page": "",
@@ -5771,8 +5771,8 @@
     "Jiaxuan Lu"
    ],
    "categories": [],
-   "upvotes": 59,
-   "num_comments": 2,
+   "upvotes": 62,
+   "num_comments": 3,
    "github_repo": "https://github.com/NoetixAI/awesome-org-agi",
    "project_page": "",
    "arxiv_url": "https://arxiv.org/abs/2612.31967",
@@ -5872,7 +5872,7 @@
     "Furu Wei"
    ],
    "categories": [],
-   "upvotes": 13,
+   "upvotes": 14,
    "num_comments": 2,
    "github_repo": "https://github.com/callsys/NPO",
    "project_page": "",
@@ -5898,7 +5898,7 @@
      "role": "primary"
     }
    },
-   "score": 13.6,
+   "score": 13.7,
    "first_seen": "2026-12-26"
   },
   {
@@ -7954,7 +7954,7 @@
    ],
    "categories": [],
    "upvotes": 216,
-   "num_comments": 9,
+   "num_comments": 11,
    "github_repo": "",
    "project_page": "https://www.memoraxai.com/",
    "arxiv_url": "https://arxiv.org/abs/2612.37536",
@@ -8260,7 +8260,7 @@
     "Yitao Duan"
    ],
    "categories": [],
-   "upvotes": 51,
+   "upvotes": 54,
    "num_comments": 2,
    "github_repo": "https://github.com/netease-youdao/Confucius4-T3PO",
    "project_page": "https://github.com/netease-youdao/Confucius4-T3PO",
@@ -56959,5 +56959,5 @@
    "first_seen": "2026-12-09"
   }
  ],
- "updated_at": "2026-12-27 07:52"
+ "updated_at": "2026-12-28 08:06"
 }

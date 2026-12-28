@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-28",
+   "count": 161,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "E-LongRAG: Adaptive Post-Retrieval Filtering for Efficient Long-Context Retrieval-Augmented Generation",
+     "url": "https://arxiv.org/abs/2612.39410v1"
+    },
+    {
+     "title": "HAT-RAG: A Hierarchical Agentic Retrieval-Augmented Generation Framework for Reliable Industrial Knowledge Question Answering",
+     "url": "https://arxiv.org/abs/2612.37492v1"
+    },
+    {
+     "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
+     "url": "https://arxiv.org/abs/2612.37853v1"
+    }
+   ]
+  },
+  {
    "date": "2026-12-27",
    "count": 161,
    "has_digest": false,
@@ -362,5 +381,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-27 07:52"
+ "updated_at": "2026-12-28 08:06"
 }

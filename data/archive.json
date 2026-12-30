@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-30",
+   "count": 121,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+     "url": "https://huggingface.co/papers/2612.45079"
+    },
+    {
+     "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+     "url": "https://arxiv.org/abs/2612.43880"
+    },
+    {
+     "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+     "url": "https://huggingface.co/papers/2612.40502"
+    }
+   ]
+  },
+  {
    "date": "2026-12-29",
    "count": 159,
    "has_digest": false,
@@ -400,5 +419,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-29 11:07"
+ "updated_at": "2026-12-30 09:26"
 }

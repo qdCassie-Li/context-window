@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2026-12-31",
+   "count": 57,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+     "url": "https://huggingface.co/papers/2609.35806"
+    },
+    {
+     "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+     "url": "https://huggingface.co/papers/2612.37570"
+    },
+    {
+     "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+     "url": "https://huggingface.co/papers/2612.45079"
+    }
+   ]
+  },
+  {
    "date": "2026-12-30",
    "count": 121,
    "has_digest": false,
@@ -419,5 +438,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-30 09:26"
+ "updated_at": "2026-12-31 09:12"
 }

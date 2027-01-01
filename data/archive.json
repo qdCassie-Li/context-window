@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2027-01-01",
+   "count": 73,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+     "url": "https://huggingface.co/papers/2609.35806"
+    },
+    {
+     "title": "xSleep-RAG: Retrieval-Augmented Generation for Explainable Sleep Foundation Models",
+     "url": "https://arxiv.org/abs/2612.47513"
+    },
+    {
+     "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+     "url": "https://huggingface.co/papers/2612.37570"
+    }
+   ]
+  },
+  {
    "date": "2026-12-31",
    "count": 57,
    "has_digest": false,
@@ -438,5 +457,5 @@
    ]
   }
  ],
- "updated_at": "2026-12-31 09:12"
+ "updated_at": "2027-01-01 09:30"
 }

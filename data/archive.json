@@ -1,6 +1,25 @@
 {
  "days": [
   {
+   "date": "2027-01-02",
+   "count": 78,
+   "has_digest": false,
+   "top": [
+    {
+     "title": "Retrieval Is Not Enough: Rethinking Retrieval-Augmented Generation for Agentic High-Level Synthesis Optimization",
+     "url": "https://arxiv.org/abs/2612.49805"
+    },
+    {
+     "title": "Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access",
+     "url": "https://arxiv.org/abs/2612.51072"
+    },
+    {
+     "title": "GainRank: Marginal-Gain Reranking for Deep-Research Agents",
+     "url": "https://arxiv.org/abs/2612.49492"
+    }
+   ]
+  },
+  {
    "date": "2027-01-01",
    "count": 73,
    "has_digest": false,
@@ -457,5 +476,5 @@
    ]
   }
  ],
- "updated_at": "2027-01-01 09:30"
+ "updated_at": "2027-01-02 09:25"
 }
